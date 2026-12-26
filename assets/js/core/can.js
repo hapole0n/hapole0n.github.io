@@ -46,7 +46,7 @@ export function readFrame(bits) {
     return out.length < head ? 99 : head + 8 * Math.min(8, fromBits(out.slice(head - 4, head))) + 15;
   };
   for (const b of bits) {
-    if (skip) { if (b === last) throw new Error("six equal bits"); run = 1; last = b; skip = false; continue; }
+    if (skip) { if (b === last) throw new Error("six equal bits"); run = 1; last = b; skip = false; if (out.length === need()) break; continue; }
     out.push(b);
     run = b === last ? run + 1 : 1;
     last = b;
