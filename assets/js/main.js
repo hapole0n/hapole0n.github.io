@@ -6,16 +6,6 @@ import { openAbout, openContact, openPhotos, openPrograms, openProject, openProj
 import { hint, openHome, places } from "./apps/home.js";
 import { openHackathons } from "./apps/hackathons.js";
 import { openBook } from "./apps/book.js";
-import { openArm } from "./apps/arm.js";
-import { openAes } from "./apps/aes.js";
-import { openBcm } from "./apps/bcm.js";
-import { openLock } from "./apps/lock.js";
-import { openEar } from "./apps/ear.js";
-import { openRoom } from "./apps/room.js";
-import { openPaint } from "./apps/paint.js";
-import { openGuestbook } from "./apps/guestbook.js";
-import { openRadar } from "./apps/radar.js";
-import { openMotor } from "./apps/motor.js";
 import { openPlayer } from "./apps/player.js";
 
 const store = { // the page also works where the browser refuses storage
@@ -29,7 +19,7 @@ document.documentElement.classList.add("js");
 /** One pixel of 1995 is a whole number of real pixels, so letters stay sharp. */
 function fit() {
   const dpr = window.devicePixelRatio || 1, w = window.innerWidth, touch = window.matchMedia("(pointer: coarse)").matches;
-  const m = Math.max(1, Math.floor((w * dpr) / (w < 700 ? 340 : touch && w < 1100 ? 600 : 900))), k = m / dpr;
+  const m = Math.max(1, Math.floor((w * dpr) / (w < 700 ? 340 : touch && w < 900 ? 600 : 900))), k = m / dpr;
   root.style.zoom = k;
   root.style.width = Math.floor(w / k) + "px";
   root.style.height = Math.floor(window.innerHeight / k) + "px";
@@ -51,10 +41,12 @@ const wm = new Manager(root, desk, tasks);
 const projects = await fetch("data/projects.json").then((r) => r.json()).catch(() => []);
 const FIRST = ["home", "player", "photo", "list"];
 
+/** A program is fetched when somebody opens it for the first time, so the first view stays small. */
+const load = (file, open) => (c) => import(`./apps/${file}.js`).then((m) => m[open](c), () => hint(ctx, root, 158, 96, t("noNetwork")));
 /** Every program of the page: id, icon, name under the shortcut, how to open it. */
 const PROGRAMS = [
-  ["bcm", "bcm", () => "bcm stand", (c) => openBcm(c)], ["lock", "lock", () => "lock.exe", (c) => openLock(c)], ["ear", "wave", () => "drone ear", (c) => openEar(c)], ["room", "lamp", () => "room.exe", (c) => openRoom(c)], ["paint", "paint", () => "Paint", (c) => openPaint(c)], ["guestbook", "guests", () => t("guestbook"), (c) => openGuestbook(c)],
-  ["aes", "key", () => "power attack", (c) => openAes(c)], ["arm", "robot", () => "arm.exe", (c) => openArm(c)], ["radar", "radar", () => "drone radar", (c) => openRadar(c)], ["motor", "motor", () => "motor.exe", (c) => openMotor(c)],
+  ["bcm", "bcm", () => "bcm stand", load("bcm", "openBcm")], ["lock", "lock", () => "lock.exe", load("lock", "openLock")], ["ear", "wave", () => "drone ear", load("ear", "openEar")], ["room", "lamp", () => "room.exe", load("room", "openRoom")], ["paint", "paint", () => "Paint", load("paint", "openPaint")], ["guestbook", "guests", () => t("guestbook"), load("guestbook", "openGuestbook")],
+  ["aes", "key", () => "power attack", load("aes", "openAes")], ["arm", "robot", () => "arm.exe", load("arm", "openArm")], ["radar", "radar", () => "drone radar", load("radar", "openRadar")], ["motor", "motor", () => "motor.exe", load("motor", "openMotor")],
   ["player", "player", () => t("video"), (c) => openPlayer(c)],
 ];
 const ctx = {
@@ -134,7 +126,7 @@ window.addEventListener("keydown", (e) => {
   if (e.key === "Escape") { if (root.querySelector(".startmenu")) menu(false); else if (wm.active) wm.close(wm.active); }
 });
 
-function setLang(l) {
+async function setLang(l) {
   lang = l;
   store.set("lang", l);
   document.documentElement.lang = l;
@@ -144,7 +136,7 @@ function setLang(l) {
   icons();
   tray();
   if (open.some((id) => FIRST.includes(id))) home();
-  open.filter((id) => !FIRST.includes(id)).forEach((id) => run(id));
+  for (const id of open) if (!FIRST.includes(id)) await run(id);
 }
 function tray() {
   $("start").querySelector("span").textContent = t("start");

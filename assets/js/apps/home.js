@@ -10,10 +10,10 @@ export function places(W, H, small) {
     return { page: { x: 0, y: 0, w: W, h: 156 }, film: { x: 0, y: 156, w: W, h: fh }, icons: 156 + fh };
   }
   const L = 154, gap = 6;
-  const fw = Math.round(Math.min((W - L - 2 * gap) * (W < 900 ? 1 : .6), (H - 134 - 91) * 402 / 273 + 12)), fh = playerHeight(fw);
+  const fw = Math.round(Math.min((W - L - 2 * gap) * (W < 900 ? 1 : .6), (H - (H < 480 ? 106 : 134) - 91) * 402 / 273 + 12)), fh = playerHeight(fw);
   const film = { x: L, y: gap, w: fw, h: fh }, x = L + fw + gap, w = W - x - gap;
   if (w < 200) return { film, page: { x: L, y: fh + 2 * gap, w: W - L - gap, h: Math.min(240, H - fh - 3 * gap) } };
-  const ph = Math.max(196, Math.min(240, Math.round((H - 3 * gap) * .46)));
+  const ph = Math.max(224, Math.min(240, Math.round((H - 3 * gap) * .46)));
   return { film, page: { x, y: gap, w, h: ph }, photo: { x, y: ph + 2 * gap, w, h: H - ph - 3 * gap }, list: { x: L, y: fh + 2 * gap, w: fw, h: H - fh - 3 * gap } };
 }
 
@@ -74,7 +74,7 @@ function openList(ctx, place) {
       box.replaceChildren(...(event ? hackathons : works).map((x) => {
         const clip = clips.find((k) => (event ? k.event : k.work) === x.id);
         return el("button", { "data-id": x.id, onclick: () => (clip ? ctx.player()?.win.load(clip.id) : ctx.run("hackathon:" + x.id)) },
-          el("b", {}, event ? (x.place ? t("nth")(x.place) : "") : x[l][0]), el("span", {}, event ? `${x.event}, ${x.short || x.city[n]}` : x[l][1]), el("small", {}, x.date));
+          el("b", {}, event ? (x.place ? t("nth")(x.place) : "") : x[l][0]), el("span", {}, event ? `${x.brief || x.event}, ${x.short || x.city[n]}` : x[l][1]), el("small", {}, x.date));
       }));
       box.classList.toggle("events", event);
     }
@@ -97,8 +97,8 @@ export function openHome(ctx, first) {
 }
 
 /** A yellow note next to the shortcuts, only until the first click. */
-export function hint(ctx, root, x, y) {
-  const note = el("div", { class: "balloon", role: "status", style: { left: x + "px", top: y + "px" } }, img("info", true), ctx.t("hint"));
+export function hint(ctx, root, x, y, text = ctx.t("hint")) {
+  const note = el("div", { class: "balloon", role: "status", style: { left: x + "px", top: y + "px" } }, img("info", true), text);
   root.append(note);
   const end = () => { note.remove(); clearTimeout(timer); root.removeEventListener("pointerdown", end, true); };
   const timer = setTimeout(end, 9000);

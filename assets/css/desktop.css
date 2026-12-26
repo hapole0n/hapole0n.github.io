@@ -152,7 +152,7 @@ button.shot > img { display: block; width: 100%; height: 100%; object-fit: cover
 button.shot.drawing { background: #fff; }
 button.shot.drawing > img { object-fit: contain; }
 .rows { background: #fff; padding: 3px; }
-.rows button { display: grid; grid-template-columns: 122px 1fr auto; gap: 4px; width: 100%; min-height: 18px; border: 0; padding: 1px 6px; background: none; text-align: left; font: 12px/15px "Okna Mono", "Liberation Mono", monospace; align-items: center; }
+.rows button { display: grid; grid-template-columns: 103px 1fr auto; gap: 4px; width: 100%; min-height: 18px; border: 0; padding: 1px 6px; background: none; text-align: left; font: 12px/15px "Okna Mono", "Liberation Mono", monospace; align-items: center; }
 .rows.events button { grid-template-columns: 32px 1fr auto; }
 .rows b { color: var(--navy); white-space: nowrap; overflow: hidden; }
 .rows span { white-space: nowrap; overflow: hidden; }

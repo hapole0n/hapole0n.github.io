@@ -43,7 +43,7 @@ for (const [name, options] of Object.entries(DEVICES)) {
     const list = [...PAPERS, ...ids].filter((x) => !only.length || only.includes(x));
     for (const app of list) {
       window = app;
-      await page.evaluate((a) => { cebularz.wm.closeAll(); cebularz.run(a); }, app);
+      await page.evaluate((a) => { cebularz.wm.closeAll(); return Promise.resolve(cebularz.run(a)).then(() => 0); }, app); // programs are fetched when they are opened
       await page.waitForTimeout(app.includes(":") ? 80 : 400);
       const state = await page.evaluate(() => {
         const w = cebularz.wm.active?.node, r = w?.getBoundingClientRect();
@@ -78,6 +78,36 @@ for (const [name, options] of Object.entries(DEVICES)) {
     console.log(here, list.length, "windows");
     await context.close();
   }
+}
+{ // the first view on many screens: nothing is cut, nothing lies outside
+  for (const [width, height, deviceScaleFactor, touch] of [[960, 500, 1, false], [1366, 650, 1, false], [1440, 790, 2, false], [1920, 970, 1, false], [2560, 1300, 1, false], [768, 1024, 2, true], [1024, 700, 2, true], [360, 640, 3, true], [412, 860, 2.6, true]]) {
+    for (const locale of ["en-US", "pl-PL"]) {
+      const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor, isMobile: touch, hasTouch: touch, locale }), page = await context.newPage(), here = `${width} x ${height} ${locale}`;
+      await page.goto(url);
+      await page.waitForFunction(() => window.cebularz);
+      await page.waitForTimeout(500);
+      const wrong = await page.evaluate(() => {
+        const out = [], box = (n) => n.getBoundingClientRect(), shown = cebularz.wm.wins.map((w) => box(w.node)), page = document.querySelector(".oleh");
+        for (const r of shown) if (r.left < -1 || r.top < -1 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1) out.push("a window leaves the screen");
+        shown.forEach((a, i) => shown.slice(i + 1).forEach((b) => { if (a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) out.push("two windows overlap"); }));
+        const line = parseFloat(getComputedStyle(document.querySelector(".typed")).lineHeight), free = page.clientHeight - document.querySelector(".typed").offsetTop + page.offsetTop;
+        if (free < 5 * line) out.push(`no room for five lines: ${free} of ${5 * line}`);
+        for (const l of cebularz.ctx.t("pages").flat()) { const s = document.createElement("span"); s.textContent = "> " + l; document.querySelector(".typed").append(s); if (s.offsetWidth > page.clientWidth - 18) out.push("too long: " + l); s.remove(); }
+        const icons = [...document.querySelectorAll(".shortcut")].map(box).filter((r) => r.top < innerHeight - 60);
+        if (icons.length < 8) out.push(`only ${icons.length} icons`);
+        return out;
+      });
+      const rows = await page.evaluate(() => { // both lists, every row
+        const out = [];
+        for (const id of ["bcm", "spectacles"]) { cebularz.ctx.player()?.win.load(id); for (const n of document.querySelectorAll(".rows span, .rows b")) if (n.scrollWidth > n.clientWidth + 1) out.push("cut: " + n.textContent); }
+        return out;
+      });
+      for (const x of [...wrong, ...rows]) errors.push(`${here}: ${x}`);
+      if (shots) await page.screenshot({ path: join(shots, `first_${width}_${locale.slice(0, 2)}.png`) });
+      await context.close();
+    }
+  }
+  console.log("first view on 9 screens");
 }
 { // whoever does not want movement gets a page that stands still
   const page = await (await browser.newContext({ ...DEVICES.desktop, reducedMotion: "reduce" })).newPage();

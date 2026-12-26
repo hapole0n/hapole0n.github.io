@@ -10,7 +10,7 @@ export function openHackathons(ctx, first) {
   const { wm, t, hackathons, run, lang } = ctx, n = lang() === "pl" ? 1 : 0, p = new Pix(W, H);
   const old = wm.wins.find((w) => w.id === "hackathons");
   if (old) { wm.open({ id: "hackathons" }); if (first) old.show(first); return old; }
-  const rows = el("div", { class: "rows events down" }, hackathons.map((h) => el("button", { "data-id": h.id, onclick: () => show(h.id, true) }, el("b", {}, h.place ? t("nth")(h.place) : ""), el("span", {}, h.event), el("small", {}, h.date))));
+  const rows = el("div", { class: "rows events down" }, hackathons.map((h) => el("button", { "data-id": h.id, onclick: () => show(h.id, true) }, el("b", {}, h.place ? t("nth")(h.place) : ""), el("span", {}, h.brief || h.event), el("small", {}, h.date))));
   const detail = el("div", { class: "detail" });
   const body = el("div", { class: "hacks scroll" }, el("div", { class: "side" }, el("div", { class: "down screen" }, p.c), rows), detail);
   const win = wm.open({ id: "hackathons", title: t("hackathons"), icon: "globe", w: Math.min(790, wm.desk.offsetWidth - 20), h: Math.min(590, wm.desk.offsetHeight - 4), x: 100, y: 4, body, status: [t("hackCount"), t("hackNote")] });
