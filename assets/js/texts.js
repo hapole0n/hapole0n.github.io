@@ -32,7 +32,7 @@ export const TEXTS = {
     guestbook: "Guest book",
     guests: {
       loading: "Opening the book...", empty: "Nobody has signed yet. The first line is free.", offline: "The book lies on GitHub and I cannot reach it now. The rest of the page works without it.", retry: "Try again", write: "Your line, plain text", sign: "Sign on GitHub",
-      how: "I read every entry before it appears", count: (n) => (n === 1 ? "1 entry" : `${n} entries`),
+      open: "Your entry becomes a public issue on GitHub, at once and with the name of your account. On this page it appears after I have read it.", how: "Shown here after I have read it", count: (n) => (n === 1 ? "1 entry" : `${n} entries`),
     },
     room: {
       room: "A room at night with a window, a cat in an armchair and a lamp", write: "Write to the lamp", send: "Send", same: "same grammar as telegram-lamp-bot", privacy: "everything happens on this page",
@@ -103,7 +103,7 @@ export const TEXTS = {
     guestbook: "Księga gości",
     guests: {
       loading: "Otwieram księgę...", empty: "Nikt się jeszcze nie wpisał. Pierwsza linijka jest wolna.", offline: "Księga leży na GitHubie i teraz nie mogę do niej sięgnąć. Reszta strony działa bez niej.", retry: "Spróbuj ponownie", write: "Twój wpis, zwykły tekst", sign: "Wpisz się na GitHubie",
-      how: "Czytam każdy wpis, zanim się pojawi", count: (n) => (n === 1 ? "1 wpis" : n % 10 > 1 && n % 10 < 5 && (n % 100 < 12 || n % 100 > 14) ? `${n} wpisy` : `${n} wpisów`),
+      open: "Wpis od razu staje się publicznym zgłoszeniem na GitHubie, z nazwą Twojego konta. Na tej stronie pojawi się, gdy go przeczytam.", how: "Tutaj widoczne po przeczytaniu", count: (n) => (n === 1 ? "1 wpis" : n % 10 > 1 && n % 10 < 5 && (n % 100 < 12 || n % 100 > 14) ? `${n} wpisy` : `${n} wpisów`),
     },
     room: {
       room: "Pokój nocą z oknem, kotem na fotelu i lampą", write: "Napisz do lampy", send: "Wyślij", same: "gramatyka jak w telegram-lamp-bot", privacy: "wszystko dzieje się na tej stronie",

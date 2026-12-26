@@ -12,7 +12,7 @@ export function openGuestbook(ctx) {
   count();
   const sign = el("button", { class: "btn", onclick: () => window.open(formUrl(text.value), "_blank", "noopener") }, img("guests", true), words.sign);
   const win = wm.open({ id: "guestbook", title: t("guestbook"), icon: "guests", w: 430, h: Math.min(410, wm.desk.offsetHeight - 6), x: 230, y: 24, status: ["", words.how],
-    body: el("div", { class: "guests" }, el("div", { class: "down scroll frame grow" }, book), text, el("div", { class: "row" }, sign, el("span", { class: "grow" }), left)) });
+    body: el("div", { class: "guests" }, el("div", { class: "down scroll frame grow" }, book), text, el("p", { class: "open" }, words.open), el("div", { class: "row" }, sign, el("span", { class: "grow" }), left)) });
   const show = (list) => {
     win.status.firstChild.textContent = words.count(list.length);
     book.replaceChildren(...(list.length ? list.map((e) => el("article", {}, el("p", {}, e.message), el("footer", {}, el("b", {}, e.name), e.town ? `, ${e.town}` : "", el("time", {}, e.date)))) : [el("p", { class: "quiet" }, words.empty)]));

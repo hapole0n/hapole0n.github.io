@@ -20,7 +20,7 @@
 | `arm.exe` | a robot arm with inverse kinematics that sorts trash, alone or with your mouse |
 | `drone radar` | finds a drone from the differences of arrival times at four microphones |
 | `motor.exe` | a DC motor with three controllers in cascade, or with the one from my report of 2024 |
-| Guest book | entries are issues of this repository, I read them before they appear |
+| Guest book | an entry becomes a public issue of this repository, at once and with the name of the account. On the page it appears after I have read it |
 
 ![A lamp from the car electronics stand is broken, the second byte of a frame names it](docs/assets/bcm.webp)
 

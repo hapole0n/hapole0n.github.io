@@ -20,7 +20,7 @@
 | `arm.exe` | ramię robota z kinematyką odwrotną sortuje śmieci, samo albo pod Twoją myszką |
 | `drone radar` | znajduje drona z różnic czasu dotarcia dźwięku do czterech mikrofonów |
 | `motor.exe` | silnik prądu stałego z trzema regulatorami w kaskadzie albo z tym z mojego sprawozdania z 2024 roku |
-| Księga gości | wpisy to zgłoszenia w tym repozytorium, czytam je, zanim się pojawią |
+| Księga gości | wpis od razu staje się publicznym zgłoszeniem w tym repozytorium, z nazwą konta. Na stronie pojawia się, gdy go przeczytam |
 
 ![Lampa na stanowisku ma przerwany obwód, drugi bajt ramki ją wskazuje](docs/assets/bcm.webp)
 

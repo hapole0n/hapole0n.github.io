@@ -335,6 +335,7 @@ span.bit { box-shadow: none; font: 11px/20px "Okna Small", Arial, sans-serif; co
 .swatches button { height: 17px; border: 0; padding: 0; }
 
 .guests { display: flex; flex-direction: column; gap: 4px; height: 100%; }
+.guests .open { margin: 0 3px; flex: none; user-select: text; -webkit-user-select: text; }
 .guests .frame { height: auto; min-height: 0; }
 .area { height: 56px; width: 100%; resize: none; user-select: text; -webkit-user-select: text; flex: none; }
 .book-page { min-height: 100%; padding: 6px 12px 6px 34px; background: linear-gradient(90deg, transparent 25px, #e08080 25px 26px, transparent 26px), repeating-linear-gradient(#fffef4 0 18px, #b8cce8 18px 19px); line-height: 19px; user-select: text; -webkit-user-select: text; }
