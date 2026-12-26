@@ -4,12 +4,14 @@ The banners of the repositories are drawn with Liberation fonts without antialia
 switch antialiasing off, so every glyph is rendered here as a one bit picture and written back as an
 outline made of squares. At the right font size each square is exactly one pixel of the page.
 Liberation is under the SIL Open Font License, the derived fonts have other names and the same licence.
+VT323 and Jersey 10 are pixel fonts already, they are only cut down to the letters of the page.
 """
 from __future__ import annotations
 
 import sys
 from pathlib import Path
 
+from fontTools import subset
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from PIL import ImageFont
@@ -97,7 +99,20 @@ def build(family, style, file, size):
     print(path.name, len(cmap), "glyphs", path.stat().st_size, "bytes")
 
 
+def cut(file, chars):
+    options = subset.Options(flavor="woff2", layout_features=[])
+    font = subset.load_font(str(SRC / file), options)
+    s = subset.Subsetter(options)
+    s.populate(unicodes=chars)
+    s.subset(font)
+    path = OUT / f"{Path(file).stem}.woff2"
+    subset.save_font(font, str(path), options)
+    print(path.name, path.stat().st_size, "bytes")
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     for face in FACES:
         build(*face)
+    cut("VT323-Regular.ttf", [c for c in CHARS if c < 0x400])
+    cut("Jersey10-Regular.ttf", range(0x20, 0x7F))

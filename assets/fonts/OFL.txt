@@ -3,6 +3,9 @@ with Reserved Font Arimo, Tinos and Cousine.
 Copyright (c) 2012 Red Hat, Inc.
 with Reserved Font Name Liberation.
 The fonts named "Okna" in this folder are modified versions of Liberation Sans and Liberation Mono.
+VT323: Copyright 2011, The VT323 Project Authors (peter.hull@oikoi.com).
+Jersey 10: Copyright 2023, The Soft Type Project Authors (https://github.com/scfried/soft-type-jersey).
+Both are cut down to the letters that the page needs.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
