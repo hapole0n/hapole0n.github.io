@@ -5,7 +5,7 @@
 [![CI](https://github.com/hapole0n/hapole0n.github.io/actions/workflows/ci.yml/badge.svg)](https://github.com/hapole0n/hapole0n.github.io/actions/workflows/ci.yml)
 [![Licencja: MIT](https://img.shields.io/badge/licencja-MIT-000080)](LICENSE)
 
-**[hapole0n.github.io](https://hapole0n.github.io)** to moja strona: pulpit z 1995 roku, na nim 33 filmy, 60 zdjęć i obrazków, dziewięć hackathonów na mapie i dziesięć programów. Programy liczą to, co pokazują, w przeglądarce, po polsku i po angielsku. Strona działa też na telefonie.
+**[hapole0n.github.io](https://hapole0n.github.io)** to moja strona: pulpit z 1995 roku, na nim 34 filmy, 64 zdjęcia i obrazki, dziewięć hackathonów na mapie i dziesięć programów. Programy liczą to, co pokazują, w przeglądarce, po polsku i po angielsku. Strona działa też na telefonie.
 
 ## Programy
 
@@ -28,6 +28,7 @@
 
 - `bcm stand`: identyfikatory, długości i zawartość ramek odczytałem ze zdjęć prawdziwego stanowiska. Przyciski, odstępy czasu i bity uszkodzonych lamp w `1020C040` wymyśliłem na potrzeby strony. Program stanowiska nie jest publiczny.
 - `drone ear` to demo do nauki, nie kod DDDS. Dźwięki, odległość i głośność to prosty model. Dźwięk z mikrofonu zostaje w przeglądarce.
+- Punkt nasłuchowy DDDS, w `3d_model.avi` i na czterech obrazkach, to model 3D: w planach, jeszcze nie zbudowany. Projekt 3D punktu nasłuchowego na EDTH w Warszawie: Kateryna Zinchuk. Ten model: Blender, grudzień 2026, na podstawie rysunku technicznego, który wykonał Ihor Paukov.
 - `lock.exe` ma losowe kody, nigdy te z ćwiczenia na uczelni.
 - Atak na AES działa na przebiegach z symulacji.
 
@@ -44,7 +45,7 @@ data/projects.json    lista projektów, tools/make_page.py wpisuje ją także do
 tools/            czcionki, mapa, filmy, zdjęcia i obrazki na tej stronie
 ```
 
-Odnośnik do repozytorium pojawia się tylko wtedy, gdy repozytorium jest w `data/projects.json`: jeden wpis włącza przycisk we wszystkich oknach.
+Odnośnik do repozytorium pojawia się tylko wtedy, gdy repozytorium jest w `data/projects.json`: jeden wpis włącza przycisk we wszystkich oknach. DDDS ma własne okno, do tego czasu bez odnośnika.
 
 Pierwszy widok ma około 0,7 MB, programy i filmy wczytują się przy otwarciu. Gdy ktoś prosi w systemie o mniej ruchu, pierwszy widok stoi w miejscu. Programy ruszają się po otwarciu.
 
@@ -52,7 +53,7 @@ Pierwszy widok ma około 0,7 MB, programy i filmy wczytują się przy otwarciu. 
 
 ```bash
 npm ci
-npm test                      # 30 testów bez przeglądarki
+npm test                      # 31 testów bez przeglądarki
 npx playwright install chromium
 npm run test:browser          # każde okno na komputerze i na telefonie, w obu językach
 npm run serve                 # http://localhost:8770
@@ -78,9 +79,11 @@ Czego nie sprawdziłem: Safari i Firefoksa programem, prawdziwego drona przed mi
 | pola wyboru w jednym programie wyglądały na puste, bo wartość prawda zapisywała się jako pusty tekst | zobaczyłem to na zrzucie ekranu |
 | na tablecie litery były o połowę za małe | rozmiar zależy od rodzaju wskaźnika |
 | tekst obok filmu był ucięty na niektórych ekranach | test mierzy go na dziewięciu rozmiarach |
+| w konsoli był błąd, gdy telefon zmienił rozmiar strony w trakcie wczytywania | strona czeka, aż będzie gotowa, test wysyła listę projektów z opóźnieniem i obraca telefon |
+| pod dwoma filmami był przycisk, który donikąd nie prowadził | jest ukryty, test sprawdza każdy film |
 
 ## Licencja
 
-Kod: [MIT](LICENSE). Czcionki: Liberation w zmienionym kształcie, VT323 i Jersey 10, [SIL Open Font License](assets/fonts/OFL.txt). Mapa: Natural Earth, domena publiczna. Filmy i zdjęcia nie są objęte licencją kodu: należą do mnie i moich zespołów, a te z podpisem do European Defense Tech Hub, CASSINI Hackathon Wrocław, Ultrahack i PRIvE, WEiI Politechnika Lubelska. Wszelkie prawa zastrzeżone.
+Kod: [MIT](LICENSE). Czcionki: Liberation w zmienionym kształcie, VT323 i Jersey 10, [SIL Open Font License](assets/fonts/OFL.txt). Mapa: Natural Earth, domena publiczna. Filmy, zdjęcia i obrazki modelu 3D nie są objęte licencją kodu: należą do mnie i moich zespołów, a te z podpisem do European Defense Tech Hub, CASSINI Hackathon Wrocław, Ultrahack i PRIvE, WEiI Politechnika Lubelska. Wszelkie prawa zastrzeżone.
 
 Kontakt: mail@kropyva.com

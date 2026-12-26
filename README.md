@@ -5,7 +5,7 @@
 [![CI](https://github.com/hapole0n/hapole0n.github.io/actions/workflows/ci.yml/badge.svg)](https://github.com/hapole0n/hapole0n.github.io/actions/workflows/ci.yml)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-000080)](LICENSE)
 
-**[hapole0n.github.io](https://hapole0n.github.io)** is my page: a desktop from 1995 with 33 films, 60 photos and pictures, nine hackathons on a map and ten programs. The programs compute what they show, in the browser, in English and in Polish. It works on a phone too.
+**[hapole0n.github.io](https://hapole0n.github.io)** is my page: a desktop from 1995 with 34 films, 64 photos and pictures, nine hackathons on a map and ten programs. The programs compute what they show, in the browser, in English and in Polish. It works on a phone too.
 
 ## Programs
 
@@ -28,6 +28,7 @@
 
 - `bcm stand`: identifiers, lengths and contents of the frames were read from photos of the real stand. The buttons, the timing and the bits for broken lamps in `1020C040` are mine for this page. The program of the stand is not public.
 - `drone ear` is a teaching demo, not the code of DDDS. Sounds, distance and loudness are a simple model. The sound of the microphone stays in the browser.
+- The listening post of DDDS, in `3d_model.avi` and on four pictures, is a 3D model: planned, not built yet. 3D design of the post at EDTH in Warsaw: Kateryna Zinchuk. This model: Blender, December 2026, after the blueprint by Ihor Paukov.
 - `lock.exe` has random codes, never those of the exercise at the university.
 - The power attack works on simulated traces.
 
@@ -44,7 +45,7 @@ data/projects.json    list of projects, tools/make_page.py writes it into index.
 tools/            fonts, map, films, photos and the pictures on this page
 ```
 
-A repository is linked only when it is in `data/projects.json`: one line there switches on the button in every window.
+A repository is linked only when it is in `data/projects.json`: one line there switches on the button in every window. DDDS has a window of its own, without a link until then.
 
 The first view is about 0.7 MB, programs and films are loaded when they are opened. For somebody who has asked the system for less movement the first view stands still. Programs move after they are opened.
 
@@ -52,7 +53,7 @@ The first view is about 0.7 MB, programs and films are loaded when they are open
 
 ```bash
 npm ci
-npm test                      # 30 tests without a browser
+npm test                      # 31 tests without a browser
 npx playwright install chromium
 npm run test:browser          # every window on a desktop and on a phone, in both languages
 npm run serve                 # http://localhost:8770
@@ -78,9 +79,11 @@ What is not tested: Safari and Firefox by a program, a real drone in front of th
 | checkboxes in one program looked empty, because a true value was written as empty text | found on a screenshot |
 | on a tablet the letters were half as large as planned | the size depends on the kind of pointer |
 | the text beside the film was cut on some screens | a test measures it on nine sizes |
+| an error in the console when a phone changed the size of the page while it was still loading | the page waits until it is ready, a test sends the list of projects late and turns the phone |
+| under two films there was a button that led nowhere | it is hidden, a test looks at every film |
 
 ## Licence
 
-Code: [MIT](LICENSE). Fonts: Liberation, reshaped, VT323 and Jersey 10, [SIL Open Font License](assets/fonts/OFL.txt). Map: Natural Earth, public domain. Films and photos are not under the licence of the code: they belong to me and my teams, those with a credit line to European Defense Tech Hub, CASSINI Hackathon Wrocław, Ultrahack and PRIvE, WEiI Politechnika Lubelska. All rights reserved.
+Code: [MIT](LICENSE). Fonts: Liberation, reshaped, VT323 and Jersey 10, [SIL Open Font License](assets/fonts/OFL.txt). Map: Natural Earth, public domain. Films, photos and the pictures of the 3D model are not under the licence of the code: they belong to me and my teams, those with a credit line to European Defense Tech Hub, CASSINI Hackathon Wrocław, Ultrahack and PRIvE, WEiI Politechnika Lubelska. All rights reserved.
 
 Contact: mail@kropyva.com
