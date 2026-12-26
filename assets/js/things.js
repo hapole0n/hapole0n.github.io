@@ -159,7 +159,7 @@ export const DRAWINGS = {
 };
 
 export const JOBS = [
-  { when: "10.2022 - 10.2026", where: "SAHIB, Lublin", en: "part-time, diagnostics and repair of car electronics", pl: "część etatu, diagnostyka i naprawa elektroniki samochodowej" },
+  { when: "10.2022 - 10.2026", where: "SAHIB, Lublin", en: "part-time, diagnostics and repair of car electronics", pl: "w niepełnym wymiarze godzin, diagnostyka i naprawa elektroniki samochodowej" },
   { when: ["summer 2026", "lato 2026"], where: "Toyota Auto Park, Lublin", en: "diagnostics and repair of car electrics, hybrids", pl: "diagnostyka i naprawa elektryki samochodowej, hybrydy" },
   { when: ["summer 2025", "lato 2025"], where: "CRH Żagiel Auto (Škoda), Lublin", en: "internship in the workshop of a dealer", pl: "praktyka w serwisie dealera" },
   { when: ["autumn 2024", "jesień 2024"], where: "PZL-Świdnik", en: "internship, design work in CATIA", pl: "praktyka, projektowanie w programie CATIA" },

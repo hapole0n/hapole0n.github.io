@@ -35,14 +35,16 @@ export function openPrograms(ctx) {
 export function openProject(ctx, id) {
   const { wm, t, projects, run, lang } = ctx, p = projects.find((x) => x.id === id || x.repo === id);
   if (!p) return null;
+  // the entry may name a program and a film, otherwise the ones that belong to the same work are taken
+  const work = ctx.works.find((w) => w.repo === p.repo), app = p.app || work?.app, clip = ctx.clips.find((c) => c.id === p.clip) || ctx.clips.find((c) => work && c.work === work.id) || ctx.clips.find((c) => ctx.hackathons.find((h) => h.id === c.event)?.repo === p.repo);
   const url = `https://github.com/hapole0n/${p.repo}`, d = p[lang()];
   const shot = el("img", { alt: "", src: p.banner, loading: "eager" });
   shot.addEventListener("error", () => { shot.replaceWith(el("div", { class: "nopic" }, img(p.icon))); });
   const body = el("div", { class: "project pad scroll", style: { height: "100%" } }, el("div", { class: "shot down" }, shot), el("h2", {}, p.name), el("p", {}, d.text),
     d.facts.length ? el("div", { class: "down", style: { padding: "2px" } }, el("table", {}, d.facts.map(([k, v]) => el("tr", {}, el("td", {}, k), el("td", {}, v))))) : null,
     el("div", { class: "row wrap", style: { marginTop: "8px" } }, el("a", { class: "btn", href: url, target: "_blank", rel: "noopener" }, img("globe", true), t("openRepo")),
-      ctx.has(p.app) ? el("button", { class: "btn", onclick: () => run(p.app) }, img("joystick", true), t("runDemo")) : null,
-      ctx.clips.some((c) => c.id === p.clip) ? el("button", { class: "btn", onclick: () => run("clip:" + p.clip) }, img("player", true), t("watch")) : null));
+      ctx.has(app) ? el("button", { class: "btn", onclick: () => run(app) }, img("joystick", true), t("runDemo")) : null,
+      clip ? el("button", { class: "btn", onclick: () => run("clip:" + clip.id) }, img("player", true), t("watch")) : null));
   return wm.open({ id: "project:" + p.id, title: p.name, icon: p.icon, w: 448, h: wm.small ? undefined : Math.min(410, wm.desk.offsetHeight - 6), x: 260, y: 8, body, status: [p.date, "hapole0n/" + p.repo] });
 }
 
@@ -55,6 +57,7 @@ export function openAbout(ctx) {
     el("h2", {}, t("jobs")), el("table", { class: "facts" }, jobs.map((j) => el("tr", {}, el("th", {}, Array.isArray(j.when) ? j.when[n] : j.when), el("td", {}, el("b", {}, j.where), ": ", j[lang()])))),
     el("h2", {}, t("studies")), el("table", { class: "facts" }, t("studyRows").map(([a, b]) => el("tr", {}, el("th", {}, a), el("td", {}, b)))),
     el("h2", {}, "PRIvE"), el("p", {}, t("prive")), el("div", { class: "trio" }, ["prive-stand", "prive-car", "prive-team"].map(photo)),
+    el("p", {}, el("a", { class: "btn", href: "https://weii.pollub.pl/aktualnosci/aktywni-studenci-w-kole-naukowym-elektroniki-samochodowej-i-uzytkowej-prive-619.html", target: "_blank", rel: "noopener" }, img("globe", true), t("priveLink"))),
     t("aboutMore").map(([h, ...ps]) => [el("h2", {}, h), ...ps.map((x) => el("p", {}, x))]));
   return wm.open({ id: "about", title: t("aboutTitle"), icon: "info", w: 560, h: Math.min(446, wm.desk.offsetHeight - 6), x: 200, y: 10, body: el("div", { class: "down scroll frame" }, paper) });
 }
