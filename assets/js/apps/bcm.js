@@ -63,8 +63,8 @@ function drawPanel(p, s, traffic) {
 export function openBcm(ctx) {
   const { wm, t } = ctx, words = t("bcm"), s = new Stand();
   const p = new Pix(W, H), o = new Pix(SW, SH);
-  const spot = (x, y, w, h, name, act) => el("button", { class: "spot", "aria-label": name, title: name, "aria-pressed": "false", style: { left: (x - w / 2) / W * 100 + "%", top: (y - h / 2) / H * 100 + "%", width: w / W * 100 + "%", height: h / H * 100 + "%" }, onclick: (e) => { act(); e.currentTarget.setAttribute("aria-pressed", e.currentTarget.getAttribute("aria-pressed") !== "true"); touched = true; tell(); } });
-  let touched = false;
+  const spot = (x, y, w, h, name, act) => el("button", { class: "spot", "aria-label": name, title: name, "aria-pressed": "false", style: { left: (x - w / 2) / W * 100 + "%", top: (y - h / 2) / H * 100 + "%", width: w / W * 100 + "%", height: h / H * 100 + "%" }, onclick: (e) => { act(); e.currentTarget.setAttribute("aria-pressed", e.currentTarget.getAttribute("aria-pressed") !== "true"); touched = pressed = true; tell(); } });
+  let touched = false, pressed = false;
   const spots = [...BUTTONS.map((k, i) => { const [x, y] = button(i); return spot(x, y - 5, 32, 28, words.buttons[i], () => s.press(k)); }), ...ROCKERS.map((name, i) => { const [x, y] = rocker(i); return spot(x, y + 2, 32, 40, `${words.breaks} ${name}`, () => s.rock(name)); })];
   const panel = el("div", { class: "down screen panel" }, p.c, spots);
   const keys = el("div", { class: "row wrap keys" }, BUTTONS.map((k, i) => el("button", { class: "btn", onclick: () => spots[i].click() }, `SW${i + 1} ${words.buttons[i]}`)));
@@ -100,6 +100,7 @@ export function openBcm(ctx) {
       const c = cells.find((x) => x.b === b && x.i === i), data = s.sent[b][i].data;
       data.forEach((v, k) => { if (c.old[k] !== v) { c.bytes[k].textContent = hex(v); c.at[k] = s.time; } });
       c.old = [...data];
+      if (pressed && b === 1 && i === 0) { pressed = false; if (sel.join() === "1,0") catchFrame(); } // the scope shows the answer to a button at once
     }
     for (const c of cells) { const data = s.sent[c.b][c.i].data; c.bytes.forEach((n, k) => n.classList.toggle("set", c.b ? data[k] > 0 : s.time - c.at[k] < .1)); }
     if (shown < bits.length) shown = Math.min(bits.length, shown + dt * (ctx.calm() ? 1e4 : 90)); else if ((wait -= dt) < 0) catchFrame();
@@ -140,6 +141,6 @@ export function openBcm(ctx) {
   pick(1, 0);
   tell();
   win.onclose = loop((dt) => { update(dt); drawPanel(p, s, traffic); scope(); keys.childNodes.forEach((n, i) => n.classList.toggle("on", s.on.has(BUTTONS[i]))); }, () => wm.visible(win), 30);
-  win.test = { state: () => ({ lit: LAMPS.filter((l) => s.lit(l.name)).map((l) => l.name), lamps: s.sent[1][0].data, text: say.textContent, bits: bits.length }) };
+  win.test = { state: () => ({ lit: LAMPS.filter((l) => s.lit(l.name)).map((l) => l.name), lamps: s.sent[1][0].data, text: say.textContent, bits: bits.length, scope: [0, 1].map((k) => fromBits(bits.filter((x) => x.field === "D" + k && !x.stuffed).map((x) => x.bit))) }) };
   return win;
 }

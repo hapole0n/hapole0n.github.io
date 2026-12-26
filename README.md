@@ -46,7 +46,7 @@ tools/            fonts, map, films, photos and the pictures on this page
 
 A repository is linked only when it is in `data/projects.json`: one line there switches on the button in every window.
 
-The first view is about 0.7 MB, programs and films are loaded when they are opened. Who has asked the system for less movement gets a page that stands still.
+The first view is about 0.7 MB, programs and films are loaded when they are opened. For somebody who has asked the system for less movement the first view stands still. Programs move after they are opened.
 
 ## Tests
 

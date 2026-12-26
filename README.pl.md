@@ -46,7 +46,7 @@ tools/            czcionki, mapa, filmy, zdjęcia i obrazki na tej stronie
 
 Odnośnik do repozytorium pojawia się tylko wtedy, gdy repozytorium jest w `data/projects.json`: jeden wpis włącza przycisk we wszystkich oknach.
 
-Pierwszy widok ma około 0,7 MB, programy i filmy wczytują się przy otwarciu. Kto w systemie prosi o mniej ruchu, dostaje stronę, która stoi w miejscu.
+Pierwszy widok ma około 0,7 MB, programy i filmy wczytują się przy otwarciu. Gdy ktoś prosi w systemie o mniej ruchu, pierwszy widok stoi w miejscu. Programy ruszają się po otwarciu.
 
 ## Testy
 

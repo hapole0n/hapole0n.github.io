@@ -110,6 +110,12 @@ for (const [name, options] of Object.entries(DEVICES)) {
   }
   console.log("first view on 9 screens");
 }
+{ // a damaged address still opens the desktop
+  const page = await (await browser.newContext(DEVICES.desktop)).newPage();
+  page.on("pageerror", (e) => errors.push(`damaged address: ${e.message}`));
+  await page.goto(url + "#%E0%A4%A");
+  await page.waitForFunction(() => window.cebularz?.wm.wins.length === 4, null, { timeout: 8000 }).catch(() => errors.push("damaged address: no desktop"));
+}
 { // whoever does not want movement gets a page that stands still
   const page = await (await browser.newContext({ ...DEVICES.desktop, reducedMotion: "reduce" })).newPage();
   await page.goto(url);

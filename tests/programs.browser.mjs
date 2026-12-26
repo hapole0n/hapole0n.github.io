@@ -15,7 +15,7 @@ export const programs = {
     await page.locator(".spot").nth(5).click(); // the switch of L2
     await page.waitForFunction(() => cebularz.wm.active.test.state().lit.includes("L1") && cebularz.wm.active.test.state().lamps[1] === 2);
     const s = await state(page);
-    assert.deepEqual([s.lit.includes("L2"), s.lamps[1]], [false, 2]);
+    assert.deepEqual([s.lit.includes("L2"), s.lamps[1], ...s.scope], [false, 2, 1, 2]); // the oscilloscope has the same bytes
     assert.match(s.text, /L2/);
   },
   async lock(page) {

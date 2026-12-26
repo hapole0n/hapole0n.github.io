@@ -177,19 +177,21 @@ let timer;
 function idle() { clearTimeout(timer); if (!reduced.matches) timer = setTimeout(saver, 150000); }
 ["pointermove", "pointerdown", "keydown", "wheel"].forEach((n) => window.addEventListener(n, idle, { passive: true }));
 
+/** The part after #. A damaged address opens the desktop. */
+const address = () => { try { return decodeURIComponent(location.hash.slice(1)); } catch { return ""; } };
 function home() {
   const now = wm.wins.find((w) => w.id === "player")?.test.clip();
   for (const w of wm.wins.filter((x) => FIRST.includes(x.id))) wm.close(w);
   openHome(ctx, now || "bcm");
 }
 function hello() {
-  const h = decodeURIComponent(location.hash.slice(1));
+  const h = address();
   home();
   if (h) run(projects.some((p) => p.id === h) ? "project:" + h : h);
   else hint(ctx, root, wm.small ? 30 : 158, wm.small ? Math.max(60, places(root.offsetWidth, desk.offsetHeight, true).icons - 44) : 96);
   idle();
 }
-window.addEventListener("hashchange", () => { const h = decodeURIComponent(location.hash.slice(1)); if (h) run(projects.some((p) => p.id === h) ? "project:" + h : h); });
+window.addEventListener("hashchange", () => { const h = address(); if (h) run(projects.some((p) => p.id === h) ? "project:" + h : h); });
 
 async function boot() {
   let seen = false;
