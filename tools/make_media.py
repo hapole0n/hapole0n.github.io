@@ -3,7 +3,8 @@
 python tools/make_media.py FOLDER_WITH_ORIGINALS [icons] [photos] [clips] [name of one clip or photo ...]
 
 Films are 804 x 546 pixels, twice the size of the picture in the window, H.264 without sound. Every film has a first frame as
-WebP. Photos are saved with 1200 pixels on the longer side and as a small picture of 144 x 108. No file carries metadata.
+WebP. Photos are saved with 1200 pixels on the longer side (drawings with words with 2000) and as a small picture of 144 x 108.
+No file carries metadata.
 """
 from __future__ import annotations
 
@@ -42,7 +43,8 @@ CLIPS = {  # name: frames per second, [(file, start, seconds, crop)] or the name
     "alarm": (10, [("V50.mp4", 4.8, 7.0, dict(cy=.30))]),
     "two_am": (10, [("N2_*", 0, 3.7, S)]),
     "night": (10, [("V51.mp4", 0, 6.9, {})]),
-    "spectrogram": (10, [("V90_*", 1.2, 2.8, dict(cx=.6, cy=1.0, zoom=2.0, wolniej=1.3, **S))]),  # only the plot, no names of files
+    "model": (24, [("DDDS_orbit.mp4", 0, 12, dict(eq="contrast=1", denoise="null", ostrosc=0))]),  # a 3D model, sharp and clean as it is
+    "spectrogram": (10, [("V90_krakow_czysty.mp4", 0, 3.0, S)]),
     "map": (10, [("N11_krakow_mapa_czysta.mp4", 0, 3.7, S)]),
     "krakow": (10, [("V91_krakow_czysty.mp4", 0, 3.4, dict(wolniej=1.3, **S))]),
     "capybara": (10, [("N3_*", 0, 3.6, dict(cx=.5, cy=1.0, zoom=1.16, **S))]),
@@ -57,7 +59,10 @@ CLIPS = {  # name: frames per second, [(file, start, seconds, crop)] or the name
     "aes": (7, "aes"), "bus_lock": (7, "bus_lock"), "kropka": (7, "kropka"), "motor": (7, "silnik"), "lamp": (7, "lampa"),
     "games": (7, "gry"), "skin": (7, "kora"), "petryk": (7, "zajac"), "tesla": (7, "cewka"),
 }
+CODER = {"model": ("-crf", "25", "-aq-mode", "3")}  # fog needs more bits than people and rooms
 HIDE = {"tampere-award": (.262, .265, .307, .33)}   # a code on a poster, painted over, after the crop
+FINE = 93                             # quality of the renders: fog shows every step of a coarse picture
+BIG = {"ddds-exploded": 2000}          # pictures with words keep more pixels, the page opens them large
 PHOTOS = {  # name: file, crop as fractions left, top, right, bottom
     "rzeszow-team": ("uczelnia/rzeszow_1*",), "rzeszow-pitch": ("uczelnia/rzeszow_2*", 0, 0, .655, 1), "rzeszow-hall": ("uczelnia/rzeszow_4*",), "rzeszow-radar": ("webp/049_*", 0, 0, 1, .86),
     "rzeszow-night": ("webp/051_*",),
@@ -72,6 +77,7 @@ PHOTOS = {  # name: file, crop as fractions left, top, right, bottom
     "stage": ("webp/002_*",), "hacknation-lectern": ("webp/000_*",), "hacknation-mascot": ("webp/004_*",), "hacknation-hall": ("webp/005_*",),
     "bcm-lamps": ("webp/068_*",), "bcm-can": ("webp/061_*",), "bcm-panel": ("webp/057_*",), "bcm-wiring": ("webp/059_*",), "bcm-scope": ("webp/101_*",), "bcm-first": ("webp/080_*", 0, 0, 1, .60),
     "bcm-interface": ("webp/065_*",), "bcm-night": ("webp/063_*",),
+    "ddds-box": ("ddds_3d/DDDS_enclosure.png",), "ddds-exploded": ("ddds_3d/DDDS_exploded.png",), "ddds-post": ("ddds_3d/DDDS_sunrise.png",), "ddds-microphones": ("ddds_3d/DDDS_microphones.png",),
     "launchpads": ("webp/092_*",), "tesla-coil": ("mail/tesla_1*",), "tesla-team": ("mail/tesla_2*",), "motor-team": ("mail/bldc_1*",), "drone": ("webp/107_*",),
     "energetics": ("energetics_2025_trybuna.jpg",), "prive-stand": ("uczelnia/prive_2*",), "prive-car": ("uczelnia/prive_3*",), "prive-team": ("uczelnia/prive_1*",),
     "aes": ("projekty/aes.png",), "motor": ("projekty/silnik.png",), "skin": ("projekty/kora.png",), "petryk": ("projekty/zajac.png",), "lamp": ("projekty/lampa.png",), "games": ("projekty/gry.png",),
@@ -105,7 +111,7 @@ def clips(only=()):
             continue
         ims, path = frames(film, fps), out / f"{name}.mp4"
         p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{2 * CW}x{2 * CH}", "-r", str(fps), "-i", "-", "-an",
-                              "-vf", "scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p", "-c:v", "libx264", "-preset", "slow", "-crf", "27", "-g", str(4 * fps),
+                              "-vf", "scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p", "-c:v", "libx264", "-preset", "slow", *CODER.get(name, ("-crf", "27")), "-g", str(4 * fps),
                               "-color_primaries", "bt709", "-color_trc", "iec61966-2-1", "-colorspace", "bt709", "-color_range", "tv",
                               "-map_metadata", "-1", "-fflags", "+bitexact", "-flags:v", "+bitexact", "-movflags", "+faststart", str(path)], stdin=subprocess.PIPE)
         for im in ims:
@@ -129,8 +135,8 @@ def photos(only=()):
             b = tuple(round(v * s) for v, s in zip(HIDE[name], (*im.size, *im.size), strict=True))
             im.paste(im.crop(b).resize((3, 3), Image.BOX).resize((b[2] - b[0], b[3] - b[1]), Image.BICUBIC), b)
         small = ImageOps.fit(im, (144, 108), Image.LANCZOS, centering=(.5, .4))
-        im.thumbnail((1200, 1200), Image.LANCZOS)
-        im.save(out / f"{name}.webp", quality=78, method=6)
+        im.thumbnail((BIG.get(name, 1200),) * 2, Image.LANCZOS)
+        im.save(out / f"{name}.webp", quality=FINE if pattern.startswith("ddds_3d/") else 78, method=6)
         small.save(out / f"{name}-t.webp", quality=70, method=6)
         print(name, im.size, (out / f"{name}.webp").stat().st_size // 1024, "KB", flush=True)
 

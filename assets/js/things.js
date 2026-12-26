@@ -6,6 +6,11 @@ export const WORKS = [
   { id: "bcm", repo: "bcm-can-stand", date: "11.2025", en: ["BCM stand", "a real car module on CAN"], pl: ["Stanowisko BCM", "moduł z auta na CAN"], app: "bcm" },
   { id: "aes", repo: "aes128-power-attack", date: "12.2026", en: ["AES attack", "key from 600 traces"], pl: ["Atak na AES", "klucz z 600 przebiegów"], app: "aes" },
   { id: "lock", repo: "bus-lock", date: "11.2026", en: ["Bus Lock", "UART, SPI, CAN, Modbus"], pl: ["Bus Lock", "UART, SPI, CAN, Modbus"], app: "lock" },
+  { id: "ddds", repo: "ddds", icon: "radar", date: "06.2026", en: ["DDDS", "hears small drones"], pl: ["DDDS", "słyszy małe drony"], clips: ["radar", "model"], photos: ["ddds-box", "ddds-exploded"],
+    page: { // the window of DDDS until its repository is in data/projects.json
+      en: { text: "My own development: microphones and a neural network recognise a drone by its sound and show the direction on a radar. 2nd of 16 in Rzeszów, 2nd place in the counter-UAS challenge in Tampere together with AeroRozum. I am looking for people for sound and neural networks, for hardware and circuit boards, for C and C++, and for investors.", facts: [["Rzeszów", "2nd of 16"], ["Tampere, with AeroRozum", "2nd of 18"]] },
+      pl: { text: "Moja własna praca: mikrofony i sieć neuronowa rozpoznają drona po dźwięku i pokazują kierunek na radarze. 2. miejsce z 16 w Rzeszowie, 2. miejsce w zadaniu counter-UAS w Tampere razem z AeroRozum. Szukam ludzi do dźwięku i sieci neuronowych, do sprzętu i płytek, do C i C++, a także inwestorów.", facts: [["Rzeszów", "2. z 16"], ["Tampere, z AeroRozum", "2. z 18"]] },
+    } },
   { id: "motor", repo: "motor-control-labs", date: "12.2024", en: ["Motor lab", "H bridge, cascade"], pl: ["Silnik", "mostek H, kaskada"], app: "motor" },
   { id: "skin", repo: "npz-zmiany-skorne", date: "12.2026", en: ["Skin lesions", "5 classes, 17 features"], pl: ["Zmiany skórne", "pięć klas, 17 cech"] },
   { id: "petryk", repo: "petryk", date: "12.2026", en: ["Petryk", "a hare in the taskbar"], pl: ["Petryk", "zając w pasku zadań"] },
@@ -13,6 +18,11 @@ export const WORKS = [
   { id: "games", repo: "java-swing-games", date: "06.2025", en: ["Swing games", "five games, one desktop"], pl: ["Gry w Swingu", "pięć gier, jeden pulpit"] },
   { id: "tesla", repo: "tesla-coil", date: "06.2025", en: ["Tesla coil", "light without wires"], pl: ["Cewka Tesli", "świeci bez kabli"] },
 ];
+
+/** The listening post of DDDS is a plan. Every caption of the 3D model says so, a test looks after it. */
+const POST = ["3D design of the post at EDTH in Warsaw: Kateryna Zinchuk. This model: Blender, December 2026, after the blueprint by Ihor Paukov.",
+  "Projekt 3D punktu nasłuchowego na EDTH w Warszawie: Kateryna Zinchuk. Ten model: Blender, grudzień 2026, na podstawie rysunku technicznego, który wykonał Ihor Paukov."];
+const PLANNED = ["3D model, planned, not built yet", "punkt nasłuchowy, w planach, jeszcze nie zbudowany"];
 
 const EDTH = "Photo: European Defense Tech Hub", CASSINI = "Photo: CASSINI Hackathon Wrocław", ULTRA = "Photo: Ultrahack", PRIVE = "Photo: PRIvE, WEiI Politechnika Lubelska";
 
@@ -57,11 +67,12 @@ export const HACKATHONS = [
     photos: [], clips: [], links: [["hohohack.pl", "https://hohohack.pl/"]] },
 ];
 
-/** Films in the order of the first view. photo: shown next to the film, at: hackathon or row of projects.txt. */
+/** Films in the order of the first view. photo: shown next to the film, event or work: hackathon or row of projects.txt, date: when it is not the date of that row. */
 export const CLIPS = [
   { id: "bcm", file: "switches.avi", icon: "bcm", photo: "bcm-lamps", work: "bcm", en: "My engineer's thesis. Every switch cuts off one lamp.", pl: "Moja praca inżynierska. Każdy przełącznik odłącza jedną lampę." },
   { id: "spectacles", file: "glasses.avi", icon: "robot", photo: "alien-humanoid", event: "alien", en: "TrashDrop, the view from inside the Snap Spectacles: a pinch closes the gripper.", pl: "TrashDrop, widok z okularów Snap Spectacles: ściśnięcie palców zamyka chwytak." },
   { id: "radar", file: "radar.avi", icon: "radar", photo: "rzeszow-team", event: "rzeszow", en: "The radar of DDDS hears a drone and turns from blue to magenta.", pl: "Radar DDDS słyszy drona i zmienia kolor z niebieskiego na purpurowy." },
+  { id: "model", file: "3d_model.avi", icon: "post", photo: "ddds-box", work: "ddds", date: "12.2026", en: "The listening post of DDDS. 3D model, planned, not built yet.", pl: "DDDS, model 3D: punkt nasłuchowy, w planach, jeszcze nie zbudowany." },
   { id: "cassini", file: "cassini.avi", icon: "flood", photo: "cassini-stage", event: "wroclaw", en: "The stage of CASSINI in Wrocław, Space for Water.", pl: "Scena CASSINI we Wrocławiu, Space for Water." },
   { id: "arena", file: "nokia_arena.avi", icon: "camera", photo: "tampere-detectors", event: "tampere", en: "A small drone in Nokia Arena, found by the motion detector of the joint team.", pl: "Mały dron w Nokia Arena, znaleziony przez detektor ruchu połączonego zespołu." },
   { id: "kropka", file: "kropka.avi", icon: "kropka", photo: "stage", event: "bydgoszcz", en: "KROPKA at work: from a name to addresses and back, on invented data.", pl: "KROPKA przy pracy: od nazwy do adresów i z powrotem, na wymyślonych danych." },
@@ -94,7 +105,7 @@ export const CLIPS = [
   { id: "night", file: "night_shift.avi", icon: "computer", photo: "rzeszow-night", event: "rzeszow", en: "The second night of a hackathon looks like this.", pl: "Tak wygląda druga noc hackathonu." },
 ];
 
-/** id, English, Polish, credit of the photographer. */
+/** id, English, Polish, credit (one text or one for each language), more: big = words in the picture, opens large; file and short = title and status line on the first view. */
 export const PHOTOS = [
   ["stage", "On the stage of HackNation, Bydgoszcz, November 2026.", "Na scenie HackNation w Bydgoszczy, listopad 2026."],
   ["hacknation-lectern", "KROPKA in three minutes, HackNation.", "KROPKA w trzy minuty, HackNation."],
@@ -133,6 +144,10 @@ export const PHOTOS = [
   ["rzeszow-hall", "A sports hall for two days.", "Hala sportowa na dwa dni.", EDTH],
   ["rzeszow-radar", "The radar before the alarm.", "Radar przed alarmem."],
   ["rzeszow-night", "Rzeszów, three in the morning.", "Rzeszów, trzecia w nocy."],
+  ["ddds-post", "The listening post of DDDS in the morning fog. 3D model, planned, not built yet.", "DDDS w porannej mgle. Model 3D: punkt nasłuchowy, w planach, jeszcze nie zbudowany.", POST],
+  ["ddds-microphones", "Four microphones and a wind sensor. 3D model, planned, not built yet.", "Cztery mikrofony i czujnik wiatru. Model 3D: punkt nasłuchowy, w planach, jeszcze nie zbudowany.", POST],
+  ["ddds-box", "The box for the electronics with a solar panel and a weather sensor. 3D model, planned, not built yet.", "Skrzynka na elektronikę, panel słoneczny i czujnik pogody. Model 3D: punkt nasłuchowy, w planach, jeszcze nie zbudowany.", POST, { file: "post_box.png", short: PLANNED }],
+  ["ddds-exploded", "The listening post in 27 named parts. 3D model, planned, not built yet.", "27 części z nazwami po angielsku. Model 3D: punkt nasłuchowy, w planach, jeszcze nie zbudowany.", POST, { big: true }],
   ["bcm-lamps", "The BCM stand with the first lamps on, 25 November 2025.", "Stanowisko BCM z pierwszymi światłami, 25 listopada 2025."],
   ["bcm-panel", "The finished panel with labels.", "Gotowy panel z opisami."],
   ["bcm-can", "Presses a switch, looks at the oscilloscope.", "Naciska przełącznik i patrzy na oscyloskop."],
@@ -150,7 +165,7 @@ export const PHOTOS = [
   ["prive-stand", "PRIvE at a car fair, 2023.", "PRIvE na targach motoryzacyjnych, 2023.", PRIVE],
   ["prive-car", "A car, a tester and balloons, 2023.", "Samochód, tester i balony, 2023.", PRIVE],
   ["prive-team", "PRIvE at the fair, 2023.", "PRIvE na targach, 2023.", PRIVE],
-].map(([id, en, pl, credit]) => ({ id, en, pl, credit }));
+].map(([id, en, pl, credit, more]) => ({ id, en, pl, credit, ...more }));
 
 /** Pictures next to films that are drawings, not photos. */
 export const DRAWINGS = {

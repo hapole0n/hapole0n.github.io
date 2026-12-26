@@ -29,7 +29,7 @@ export function openHackathons(ctx, first) {
       const x = ctx.photos.find((q) => q.id === h.photos[pic]);
       photo.src = `assets/photos/${x.id}.webp`;
       photo.alt = x[lang()];
-      note.replaceChildren(x[lang()], x.credit ? el("small", {}, x.credit) : "");
+      note.replaceChildren(x[lang()], x.credit ? el("small", {}, ctx.credit(x)) : "");
       [...strip.children].forEach((b, i) => b.classList.toggle("on", i === pic));
     };
     strip.append(...h.photos.map((x, i) => el("button", { "aria-label": ctx.photos.find((q) => q.id === x)[lang()], onclick: () => turn(i) }, el("img", { src: `assets/photos/${x}-t.webp`, alt: "", loading: "lazy" }))));

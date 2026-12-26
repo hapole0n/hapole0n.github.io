@@ -78,6 +78,11 @@ test("every film knows its photo and its event", () => {
     assert.ok(c.event ? one(HACKATHONS, c.event) : one(WORKS, c.work), c.id);
     assert.ok(has(`assets/media/${c.id}.mp4`) && has(`assets/media/${c.id}.webp`) && has(`assets/icons/${c.icon}-16.png`), c.id);
   }
+  for (const w of WORKS) {
+    for (const x of w.photos || []) assert.ok(one(PHOTOS, x), x);
+    for (const x of w.clips || []) assert.ok(one(CLIPS, x), x);
+    if (w.page) assert.ok(has(`assets/icons/${w.icon}.png`) && w.page.en.text && w.page.pl.text && w.page.en.facts.length === w.page.pl.facts.length, w.id);
+  }
   for (const h of HACKATHONS) {
     for (const x of h.photos) assert.ok(one(PHOTOS, x), x);
     for (const x of h.clips) assert.equal(CLIPS.find((c) => c.id === x)?.event, h.id, x);
@@ -85,6 +90,17 @@ test("every film knows its photo and its event", () => {
     assert.ok(x > 0 && x < 264 && y > 0 && y < 246, `${h.event} is not on the map`);
   }
   for (const x of [...PHOTOS.map((q) => q.id), ...Object.keys(DRAWINGS)]) assert.ok(has(`assets/photos/${x}.webp`) && has(`assets/photos/${x}-t.webp`), x);
+});
+
+test("every caption of the 3D model says that the listening post is planned and not built yet", () => {
+  const model = [...PHOTOS.filter((p) => p.id.startsWith("ddds-")), ...CLIPS.filter((c) => c.photo.startsWith("ddds-"))];
+  assert.equal(model.length, 5);
+  for (const x of model) {
+    assert.match(x.en, /3D model, planned, not built yet/, x.id);
+    assert.match(x.pl, /[Mm]odel 3D: punkt nasłuchowy, w planach, jeszcze nie zbudowany/, x.id);
+    if (x.credit) assert.ok(x.credit.length === 2 && x.credit.every((c) => /Kateryna Zinchuk/.test(c) && /Ihor Paukov/.test(c) && /Blender/.test(c)), x.id);
+  }
+  assert.equal(model.filter((x) => x.credit).length, 4);
 });
 
 test("Tampere is north of Bydgoszcz, Rzeszów is east of Wrocław", () => {

@@ -32,21 +32,28 @@ export function openPrograms(ctx) {
   return folder(ctx, { id: "programs", title: t("demos"), icon: "joystick", w: 420, h: 290, groups: [["all", t("demos"), "joystick", programs.map(([id, icon, name]) => [icon, name(), t("programs")[id], () => run(id)])]] });
 }
 
+/** Window of a project: banner, text, facts, buttons and pictures. Before its repository is public there is no banner and no link. */
 export function openProject(ctx, id) {
-  const { wm, t, projects, run, lang } = ctx, p = projects.find((x) => x.id === id || x.repo === id);
+  const { wm, t, run, lang, clips } = ctx, p = ctx.project(id);
   if (!p) return null;
   // the entry may name a program and a film, otherwise the ones that belong to the same work are taken
-  const work = ctx.works.find((w) => w.repo === p.repo), app = p.app || work?.app, clip = ctx.clips.find((c) => c.id === p.clip) || ctx.clips.find((c) => work && c.work === work.id) || ctx.clips.find((c) => ctx.hackathons.find((h) => h.id === c.event)?.repo === p.repo);
-  const url = `https://github.com/hapole0n/${p.repo}`, d = p[lang()];
-  const shot = el("img", { alt: "", src: p.banner, loading: "eager" });
-  const tries = [p.banner.replace(/\.gif$/, ".webp"), p.banner.replace(/\.webp$/, ".gif")].filter((x) => x !== p.banner); // a new banner may have the other format
-  shot.addEventListener("error", () => { const next = tries.shift(); if (next) shot.src = next; else shot.replaceWith(el("div", { class: "nopic" }, img(p.icon))); });
-  const body = el("div", { class: "project pad scroll", style: { height: "100%" } }, el("div", { class: "shot down" }, shot), el("h2", {}, p.name), el("p", {}, d.text),
+  const work = ctx.works.find((w) => (p.repo ? w.repo === p.repo : w.id === p.id)), app = p.app || work?.app, d = p[lang()];
+  const one = clips.find((c) => c.id === p.clip) || clips.find((c) => work && c.work === work.id) || clips.find((c) => ctx.hackathons.find((h) => h.id === c.event)?.repo === p.repo);
+  const films = work?.clips ? work.clips.map((x) => clips.find((c) => c.id === x)) : one ? [one] : [], pictures = (work?.photos || []).map((x) => ctx.photos.find((q) => q.id === x));
+  let top = null;
+  if (p.banner) {
+    const shot = el("img", { alt: "", src: p.banner, loading: "eager" }), tries = [p.banner.replace(/\.gif$/, ".webp"), p.banner.replace(/\.webp$/, ".gif")].filter((x) => x !== p.banner); // a new banner may have the other format
+    shot.addEventListener("error", () => { const next = tries.shift(); if (next) shot.src = next; else shot.replaceWith(el("div", { class: "nopic" }, img(p.icon))); });
+    top = el("div", { class: "shot down" }, shot);
+  }
+  const body = el("div", { class: "project pad scroll", style: { height: "100%" } }, top, el("h2", {}, p.name), el("p", {}, d.text),
     d.facts.length ? el("div", { class: "down", style: { padding: "2px" } }, el("table", {}, d.facts.map(([k, v]) => el("tr", {}, el("td", {}, k), el("td", {}, v))))) : null,
-    el("div", { class: "row wrap", style: { marginTop: "8px" } }, el("a", { class: "btn", href: url, target: "_blank", rel: "noopener" }, img("globe", true), t("openRepo")),
+    el("div", { class: "row wrap", style: { marginTop: "8px" } }, p.repo ? el("a", { class: "btn", href: `https://github.com/hapole0n/${p.repo}`, target: "_blank", rel: "noopener" }, img("globe", true), t("openRepo")) : null,
       ctx.has(app) ? el("button", { class: "btn", onclick: () => run(app) }, img("joystick", true), t("runDemo")) : null,
-      clip ? el("button", { class: "btn", onclick: () => run("clip:" + clip.id) }, img("player", true), t("watch")) : null));
-  return wm.open({ id: "project:" + p.id, title: p.name, icon: p.icon, w: 448, h: wm.small ? undefined : Math.min(410, wm.desk.offsetHeight - 6), x: 260, y: 8, body, status: [p.date, "hapole0n/" + p.repo] });
+      films.map((c) => el("button", { class: "btn", title: c[lang()], onclick: () => run("clip:" + c.id) }, img("player", true), films.length > 1 ? c.file : t("watch")))),
+    pictures.length ? el("div", { class: "pair" }, pictures.map((q) => el("figure", {}, el("button", { class: "down", "aria-label": `${t("open")}: ${q[lang()]}`, onclick: () => run("photo:" + q.id) }, el("img", { class: "smooth", src: `assets/photos/${q.id}.webp`, alt: "" })), el("figcaption", {}, q[lang()])))) : null,
+    [...new Set(pictures.map(ctx.credit))].filter(Boolean).map((x) => el("p", { class: "credit" }, x)));
+  return wm.open({ id: "project:" + p.id, title: p.name, icon: p.icon, w: 448, h: wm.small ? undefined : Math.min(!pictures.length ? 410 : p.banner ? 590 : 504, wm.desk.offsetHeight - 6), x: 260, y: 8, body, status: [p.date, p.repo ? "hapole0n/" + p.repo : t("codePrivate")] });
 }
 
 export function openAbout(ctx) {
@@ -71,29 +78,56 @@ export function openContact(ctx) {
   return wm.open({ id: "contact", title: t("contact"), icon: "mail", w: 310, x: 330, y: 90, fixed: true, body: el("div", { class: "pad" }, rows, done) });
 }
 
+const READABLE = 760; // pixels of the screen: a drawing with words is never narrower than this when it is large
+
 export function openPhotos(ctx, first) {
   const { wm, t, photos, lang } = ctx;
   const old = wm.wins.find((w) => w.id === "photos");
-  if (old) { wm.open({ id: "photos" }); if (first) old.show(photos.findIndex((p) => p.id === first)); return old; }
-  let i = 0;
-  const pic = el("img", { alt: "", class: "smooth" }), note = el("div", { class: "note" }, "");
+  if (old) { wm.open({ id: "photos" }); if (first) old.visit(first); return old; }
+  let i = 0, large = false, full = false;
+  const pic = el("img", { alt: "", class: "smooth", onload: () => size() }), turn = el("button", { class: "pic", onclick: () => (photos[i].big ? grow(!large) : show(i + 1)) }, pic), view = el("div", { class: "view down scroll" }, turn);
+  const note = el("div", { class: "note" }, ""), count = el("span", {}, ""), more = el("button", { class: "btn", "aria-pressed": "false", onclick: () => grow(!large) }, t("large"));
   const strip = el("div", { class: "strip" }, photos.map((p, k) => el("button", { onclick: () => show(k), "aria-label": p[lang()] }, el("img", { src: `assets/photos/${p.id}-t.webp`, alt: "", loading: "lazy", width: "48", height: "36" }))));
-  const count = el("span", {}, "");
   const show = (k) => {
     i = (k + photos.length) % photos.length;
     const p = photos[i];
     pic.src = `assets/photos/${p.id}.webp`;
     pic.alt = p[lang()];
-    note.replaceChildren(p[lang()], p.credit ? el("small", {}, p.credit) : "");
+    turn.setAttribute("aria-label", t(p.big ? "large" : "next"));
+    more.hidden = wm.small && !p.big; // on a phone every window is as large as it gets
+    note.replaceChildren(p[lang()], p.credit ? el("small", {}, ctx.credit(p)) : "");
     count.textContent = `${i + 1} / ${photos.length}`;
     [...strip.children].forEach((b, n) => b.classList.toggle("on", n === i));
     strip.scrollLeft = strip.children[i].offsetLeft - strip.clientWidth / 2 + 26;
+    size();
   };
-  const body = el("div", { class: "photos" }, el("button", { class: "view down", "aria-label": t("next"), onclick: () => show(i + 1) }, pic), note, strip,
-    el("div", { class: "row" }, el("button", { class: "btn", "aria-label": t("back"), onclick: () => show(i - 1) }, "<"), el("button", { class: "btn", "aria-label": t("next"), onclick: () => show(i + 1) }, ">"), el("span", { class: "grow" }), count));
+  /** The picture fits into the window. A large one with words may be wider, then it can be scrolled. */
+  const size = () => {
+    const fitting = Math.min(view.offsetWidth, view.offsetHeight * pic.naturalWidth / pic.naturalHeight || 0);
+    pic.style.width = large && fitting ? Math.floor(photos[i].big ? Math.max(fitting, READABLE / wm.scale) : fitting) + "px" : "";
+  };
+  const grow = (on) => {
+    if (on !== large && on) full = win.node.classList.contains("full");
+    large = on;
+    win.node.classList.toggle("full", on || full);
+    body.classList.toggle("large", on);
+    more.classList.toggle("on", on);
+    more.setAttribute("aria-pressed", String(on));
+    size();
+  };
+  const body = el("div", { class: "photos" }, view, note, strip,
+    el("div", { class: "row" }, el("button", { class: "btn", "aria-label": t("back"), onclick: () => show(i - 1) }, "<"), el("button", { class: "btn", "aria-label": t("next"), onclick: () => show(i + 1) }, ">"), more, el("span", { class: "grow" }), count));
   const win = wm.open({ id: "photos", title: t("photos"), icon: "photos", w: Math.min(560, wm.desk.offsetWidth - 10), h: Math.min(520, wm.desk.offsetHeight - 4), x: 220, y: 2, body });
-  win.node.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") show(i + 1); if (e.key === "ArrowLeft") show(i - 1); });
+  const watch = new ResizeObserver(() => size());
+  watch.observe(view);
+  win.onclose = () => watch.disconnect();
+  win.node.addEventListener("keydown", (e) => {
+    if (large && photos[i].big) return; // the arrows move the picture
+    if (e.key === "ArrowRight") show(i + 1);
+    if (e.key === "ArrowLeft") show(i - 1);
+  });
   win.show = show;
-  show(first ? Math.max(0, photos.findIndex((p) => p.id === first)) : 0);
+  win.visit = (id) => { show(Math.max(0, photos.findIndex((p) => p.id === id))); grow(!!photos[i].big); };
+  if (first) win.visit(first); else show(0);
   return win;
 }

@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.1.0, 26 December 2026
+
+Added
+- A film and four pictures of a 3D model of the DDDS listening post, which is planned and not built yet. The film is one of those on the first view. 3D design of the post at EDTH in Warsaw: Kateryna Zinchuk. This model: Blender, December 2026, after the blueprint by Ihor Paukov.
+- A window of DDDS with what it does, results, pictures and two films. The link to GitHub appears in it together with the repository.
+- "Large" in the photo window. The view of the post in 27 named parts opens large, on a phone it can be moved with a finger.
+
+Changed
+- The film with the spectrogram shows the hall in Kraków as well, one line on the screen is blurred.
+
+Fixed
+- An error when the size of the page changed while it was still loading, which phones do.
+- A button without a target under the films `petryk.avi` and `coil.avi`.
+
 ## 2.0.0, 26 December 2026
 
 Added

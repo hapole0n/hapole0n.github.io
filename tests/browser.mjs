@@ -40,7 +40,7 @@ for (const [name, options] of Object.entries(DEVICES)) {
     if (bytes > 2e6) bad(`first view: ${bytes} bytes`);
     console.log(here, `the first film plays after ${Date.now() - before} ms, ${Math.round(bytes / 1024)} KB`);
     const ids = await page.evaluate(() => [...cebularz.ctx.programs.map((p) => p[0]), ...cebularz.ctx.projects.slice(0, 40).map((p) => "project:" + p.id), ...cebularz.ctx.hackathons.map((h) => "hackathon:" + h.id)]);
-    const list = [...PAPERS, ...ids].filter((x) => !only.length || only.includes(x));
+    const list = [...new Set([...PAPERS, ...ids, "project:ddds", "photo:ddds-exploded"])].filter((x) => !only.length || only.includes(x));
     for (const app of list) {
       window = app;
       await page.evaluate((a) => { cebularz.wm.closeAll(); return Promise.resolve(cebularz.run(a)).then(() => 0); }, app); // programs are fetched when they are opened
@@ -64,7 +64,7 @@ for (const [name, options] of Object.entries(DEVICES)) {
         cebularz.wm.closeAll();
         cebularz.run("home");
         const win = cebularz.wm.wins.find((w) => w.id === "player"), out = [];
-        for (const c of cebularz.ctx.clips) { win.load(c.id); await new Promise((r) => setTimeout(r, 15)); const n = win.node.querySelector(".caption"); if (n.scrollHeight > n.clientHeight + 1) out.push(c.id); }
+        for (const c of cebularz.ctx.clips) { win.load(c.id); await new Promise((r) => setTimeout(r, 15)); const n = win.node.querySelector(".caption"); if (n.scrollHeight > n.clientHeight + 1) out.push(c.id); const b = win.node.querySelector(".under .btn"); if (b.hidden && b.offsetParent) out.push(c.id + " has a button that goes nowhere"); }
         return out;
       });
       if (long.length) bad(`too long: ${long.join(", ")}`);
@@ -100,7 +100,9 @@ for (const [name, options] of Object.entries(DEVICES)) {
       });
       const rows = await page.evaluate(() => { // both lists, every row
         const out = [];
-        for (const id of ["bcm", "spectacles"]) { cebularz.ctx.player()?.win.load(id); for (const n of document.querySelectorAll(".rows span, .rows b")) if (n.scrollWidth > n.clientWidth + 1) out.push("cut: " + n.textContent); }
+        for (const id of ["bcm", "spectacles", "model"]) { cebularz.ctx.player()?.win.load(id); for (const n of document.querySelectorAll(".rows span, .rows b")) if (n.scrollWidth > n.clientWidth + 1) out.push("cut: " + n.textContent); }
+        const status = cebularz.wm.wins.find((w) => w.id === "photo")?.status.lastChild; // the 3D model: the words that it is only planned have to be there
+        if (status && (status.scrollWidth > status.clientWidth + 1 || !/planned|w planach/.test(status.textContent))) out.push("status of the photo: " + status.textContent);
         return out;
       });
       for (const x of [...wrong, ...rows]) errors.push(`${here}: ${x}`);
@@ -109,6 +111,27 @@ for (const [name, options] of Object.entries(DEVICES)) {
     }
   }
   console.log("first view on 9 screens");
+}
+{ // the size changes while the list of projects is still on its way, as on a phone that hides its address bar
+  for (const [device, from, to] of [["phone", [390, 660], [390, 780]], ["phone", [780, 390], [390, 780]], ["desktop", [900, 600], [1280, 720]]]) {
+    const size = ([width, height]) => ({ width, height }), page = await (await browser.newContext({ ...DEVICES[device], viewport: size(from) })).newPage(), here = `slow list, ${from} to ${to}`;
+    page.on("pageerror", (e) => errors.push(`${here}: ${e.message}`));
+    let send;
+    const late = new Promise((r) => { send = r; });
+    await page.route("**/data/projects.json", async (r) => { await late; await r.continue(); });
+    await page.goto(url, { waitUntil: "commit" });
+    await page.waitForFunction(() => document.documentElement.classList.contains("js"));
+    await page.setViewportSize(size(to));
+    await page.waitForTimeout(200);
+    send();
+    await page.waitForFunction(() => window.cebularz, null, { timeout: 8000 }).catch(() => errors.push(`${here}: the page did not start`));
+    const wrong = await page.evaluate(() => {
+      const box = (n) => n.getBoundingClientRect(), all = cebularz.wm.wins.map((w) => box(w.node)), right = Math.max(...all.map((r) => r.right)), icons = document.querySelectorAll(".shortcut").length;
+      return all.length < 2 || icons < 10 || Math.abs(right - innerWidth) > 12 || all.some((r) => r.bottom > innerHeight + 1) ? `${all.length} windows up to ${Math.round(right)} of ${innerWidth}, ${icons} icons` : "";
+    }).catch((e) => e.message);
+    if (wrong) errors.push(`${here}: ${wrong}`);
+    await page.context().close();
+  }
 }
 { // a damaged address still opens the desktop
   const page = await (await browser.newContext(DEVICES.desktop)).newPage();

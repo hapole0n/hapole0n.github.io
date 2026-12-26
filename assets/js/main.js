@@ -26,9 +26,10 @@ function fit() {
   root.classList.toggle("small-screen", root.offsetWidth < 640);
 }
 fit();
-let last = root.offsetWidth;
+let last = root.offsetWidth, ready = false;
 window.addEventListener("resize", () => {
   fit();
+  if (!ready) return; // the list of projects is still on its way, what follows does not exist yet
   if (last !== (last = root.offsetWidth) && wm.wins.every((w) => FIRST.includes(w.id))) home(); // the first view is laid out again, open windows of the visitor are not touched
   else wm.inside();
   icons();
@@ -52,8 +53,13 @@ const PROGRAMS = [
 const ctx = {
   wm, t, run, projects, themes: THEMES, clips: CLIPS, photos: PHOTOS, hackathons: HACKATHONS, contacts: CONTACTS, works: WORKS, jobs: JOBS, programs: PROGRAMS,
   lang: () => lang, calm: () => reduced.matches, has: (app) => PROGRAMS.some((p) => p[0] === app),
-  /** The entry of data/projects.json, or nothing while the repository is not public. */
-  project: (name) => name && projects.find((p) => p.repo === name || p.id === name || p.repo === WORKS.find((w) => w.id === name)?.repo),
+  /** The entry of data/projects.json, or nothing while the repository is not public. A work with a page of its own then has a window without a link. */
+  project: (name) => {
+    const work = WORKS.find((w) => w.id === name || w.repo === name), p = name && projects.find((x) => x.repo === name || x.id === name || work && x.repo === work.repo);
+    return p || (work?.page ? { id: work.id, name: work.en[0], icon: work.icon, date: work.date, themes: [], ...work.page } : undefined);
+  },
+  /** The credit under a picture, in the language of the page. */
+  credit: (p) => (Array.isArray(p?.credit) ? p.credit[lang === "pl" ? 1 : 0] : p?.credit),
   player: () => null,
 };
 const PAPERS = {
@@ -184,14 +190,15 @@ function home() {
   for (const w of wm.wins.filter((x) => FIRST.includes(x.id))) wm.close(w);
   openHome(ctx, now || "bcm");
 }
+const visit = (h) => run(ctx.project(h)?.id === h ? "project:" + h : h);
 function hello() {
   const h = address();
   home();
-  if (h) run(projects.some((p) => p.id === h) ? "project:" + h : h);
+  if (h) visit(h);
   else hint(ctx, root, wm.small ? 30 : 158, wm.small ? Math.max(60, places(root.offsetWidth, desk.offsetHeight, true).icons - 44) : 96);
   idle();
 }
-window.addEventListener("hashchange", () => { const h = address(); if (h) run(projects.some((p) => p.id === h) ? "project:" + h : h); });
+window.addEventListener("hashchange", () => { const h = address(); if (h && ready) visit(h); });
 
 async function boot() {
   let seen = false;
@@ -213,8 +220,10 @@ async function boot() {
 
 document.documentElement.lang = lang;
 await Promise.all(['12px "Okna Sans"', '50px "Jersey 10"', '16px "VT323"'].map((f) => document.fonts.load(f))).catch(() => {});
-icons();
 tray();
 await boot();
+icons(); // only now: the size may have changed since the page began to load
+last = root.offsetWidth;
 hello();
+ready = true;
 window.cebularz = { run, wm, ctx };
