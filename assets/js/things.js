@@ -4,7 +4,7 @@
 /** The rows of projects.txt on the first view. */
 export const WORKS = [
   { id: "bcm", repo: "bcm-can-stand", date: "11.2025", en: ["BCM stand", "a real car module on CAN"], pl: ["Stanowisko BCM", "moduł z auta na CAN"], app: "bcm" },
-  { id: "aes", repo: "aes128-power-attack", date: "12.2026", en: ["AES attack", "key from 600 traces"], pl: ["Atak na AES", "klucz z 600 przebiegów"], app: "aes" },
+  { id: "aes", repo: "aes128-power-attack", date: "12.2026", en: ["AES attack", "key from 600 simulated traces"], pl: ["Atak na AES", "klucz z 600 symulacji"], app: "aes" },
   { id: "lock", repo: "bus-lock", date: "11.2026", en: ["Bus Lock", "UART, SPI, CAN, Modbus"], pl: ["Bus Lock", "UART, SPI, CAN, Modbus"], app: "lock" },
   { id: "ddds", repo: "ddds", icon: "radar", date: "06.2026", en: ["DDDS", "hears small drones"], pl: ["DDDS", "słyszy małe drony"], clips: ["radar", "model"], photos: ["ddds-box", "ddds-exploded"],
     page: { // the window of DDDS until its repository is in data/projects.json
