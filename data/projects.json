@@ -308,7 +308,7 @@
    ],
    "number": "10 klas, 1600 obrazów"
   },
-  "banner": "https://raw.githubusercontent.com/hapole0n/npz-tekstury-kylberg/main/docs/assets/banner.gif"
+  "banner": "https://raw.githubusercontent.com/hapole0n/npz-tekstury-kylberg/main/docs/assets/banner.webp"
  },
  {
   "repo": "cbsa_2026_docker_lab_pollub",
@@ -370,7 +370,7 @@
   "date": "06.2025",
   "en": {
    "line": "Five Java programs on one desktop, each can play itself.",
-   "text": "Five small Java programs from class in 2025, written again on one desktop: a sliding puzzle that solves itself in the fewest moves, a matching game, a picture that knows the time to the next corner, a runner and a calculator with repeating decimals.",
+   "text": "Five small Java programs from class in 2025, written again on one desktop with a start menu: a sliding puzzle that solves itself, a matching game, a round bread that knows the way to the next corner, a runner and a calculator with repeating decimals. One click and the computer plays all five.",
    "facts": [
     [
      "Language",
@@ -378,14 +378,18 @@
     ],
     [
      "Tests",
-     "40, without a display"
+     "62, without a display"
+    ],
+    [
+     "Bot of the runner",
+     "50 games of 60 minutes without a mistake"
     ]
    ],
-   "number": "the shortest solutions of the 15 puzzle, 40 tests"
+   "number": "50.1 % of plain shuffles cannot be solved, 62 tests"
   },
   "pl": {
    "line": "Pięć programów w Javie na jednym pulpicie, każdy umie grać sam.",
-   "text": "Pięć małych programów z zajęć z Javy z 2025 roku, napisanych od nowa na jednym pulpicie: piętnastka, która układa się w najmniejszej liczbie ruchów, gra w pary, obrazek, który zna czas do następnego rogu, biegacz i kalkulator z ułamkami okresowymi.",
+   "text": "Pięć małych programów z zajęć z Javy z 2025 roku, napisanych od nowa na jednym pulpicie z menu Start: układanka, która układa się sama, gra w pary, cebularz, który zna drogę do następnego rogu, biegnący kot i kalkulator z ułamkami okresowymi. Jedno kliknięcie i komputer gra we wszystkie pięć.",
    "facts": [
     [
      "Język",
@@ -393,10 +397,14 @@
     ],
     [
      "Testy",
-     "40, bez ekranu"
+     "62, bez ekranu"
+    ],
+    [
+     "Bot w biegu",
+     "50 gier po 60 minut bez błędu"
     ]
    ],
-   "number": "najkrótsze rozwiązania piętnastki, 40 testów"
+   "number": "50,1 % zwykłych tasowań nie ma rozwiązania, 62 testy"
   },
   "banner": "https://raw.githubusercontent.com/hapole0n/java-swing-games/main/docs/assets/banner.gif"
  },
