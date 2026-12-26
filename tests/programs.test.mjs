@@ -7,6 +7,8 @@ import { Drive } from "../assets/js/apps/motor.js";
 import { locate } from "../assets/js/apps/radar.js";
 import { TEXTS, THEMES } from "../assets/js/texts.js";
 import { CLIPS, DRAWINGS, HACKATHONS, JOBS, PHOTOS, WORKS } from "../assets/js/things.js";
+import { crc15, frameBits, hex, readFrame } from "../assets/js/core/can.js";
+import { BUSES, LAMPS, ROCKERS, Stand } from "../assets/js/core/stand.js";
 import { place } from "../assets/js/apps/hackathons.js";
 
 const root = new URL("../", import.meta.url), has = (p) => existsSync(new URL(p, root));
@@ -96,4 +98,52 @@ test("every file that the page asks for is there", () => {
 test("the plain list has every project", () => {
   const page = readFileSync(new URL("index.html", root), "utf8");
   for (const p of projects) assert.ok(page.includes(`https://github.com/hapole0n/${p.repo}"`), p.repo);
+});
+
+const vectors = (name) => JSON.parse(readFileSync(new URL(`tests/vectors/${name}.json`, root), "utf8"));
+const bytes = (text) => (text.match(/../g) || []).map((x) => parseInt(x, 16));
+test("CAN frames are bit for bit those of the Python package gmlan", () => {
+  for (const v of vectors("can")) {
+    const bits = frameBits(v.id, bytes(v.data)).map((b) => b.bit);
+    assert.equal(bits.join("").slice(0, v.bits.length), v.bits, v.id);
+    const back = readFrame(bits);
+    assert.deepEqual([back.id, back.data, hex(back.crc, 4), back.good], [v.id, bytes(v.data), v.crc, true]);
+  }
+});
+test("two checksums that were read from the screen of the oscilloscope", () => {
+  assert.equal(hex(readFrame(frameBits("10220040", new Array(8).fill(0)).map((b) => b.bit)).crc, 4), "53CE");
+  assert.equal(hex(readFrame(frameBits("102CC040", new Array(8).fill(0)).map((b) => b.bit)).crc, 4), "4D5F");
+});
+test("every single wrong bit in a frame is noticed", () => {
+  const bits = frameBits("1020C040", [11, 2, 0, 0, 0]).map((b) => b.bit), end = bits.length - 10;
+  let wrong = 0;
+  for (let i = 1; i < end; i++) { const x = [...bits]; x[i] ^= 1; try { const f = readFrame(x); if (f.good && f.id === "1020C040" && f.data.join() === "11,2,0,0,0") wrong++; } catch { /* six equal bits, or the frame got longer */ } }
+  assert.equal(wrong, 0);
+  assert.equal(crc15([]), 0);
+});
+
+test("the stand: a broken lamp stays dark, and the module knows it only while the lamp should shine", () => {
+  const s = new Stand(), run = (t) => { let any = false; for (let i = 0; i < t * 100; i++) { s.step(.01); any ||= s.lit("L2"); } return any; };
+  assert.deepEqual(s.lampBytes(), [0, 0, 0, 0, 0]);
+  s.press("turn");
+  assert.ok(run(1));
+  s.rock("L2");
+  assert.ok(!run(1));
+  assert.deepEqual(s.sent[1][0].data, [1, 2, 0, 0, 0]);
+  s.press("turn");
+  run(.5);
+  assert.deepEqual(s.sent[1][0].data, [0, 0, 0, 0, 0]);
+  assert.equal(ROCKERS.length, 8);
+  assert.equal(LAMPS.length, 12);
+});
+test("the turn signals blink 1.53 times a second and shine for 46 % of the time", () => {
+  const s = new Stand();
+  s.press("turn");
+  let on = 0, edges = 0, last = false;
+  for (let i = 0; i < 20000; i++) { s.step(.001); const now = s.lit("L1"); on += now; edges += now && !last; last = now; }
+  assert.ok(Math.abs(on / 20000 - .46) < .01 && Math.abs(edges / 20 - 1.53) < .06, `${on} ${edges}`);
+});
+test("the first bytes of 0F1 are the four that the monitor of the stand showed", () => {
+  const f = BUSES[0].frames[0];
+  assert.deepEqual([0, 1, 2, 3].map((n) => hex(f.data(n)[0])).sort(), ["8D", "99", "A5", "B1"]);
 });

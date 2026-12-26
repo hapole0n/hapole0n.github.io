@@ -9,6 +9,15 @@ export const programs = {
     assert.equal(await page.evaluate(() => cebularz.wm.active.test.now()), "alien");
     await page.waitForFunction(() => document.querySelector(".detail .view img").naturalWidth > 500);
   },
+  async bcm(page) {
+    await page.locator(".spot").nth(0).click(); // turn signals
+    await page.waitForFunction(() => cebularz.wm.active.test.state().lit.includes("L2"));
+    await page.locator(".spot").nth(5).click(); // the switch of L2
+    await page.waitForFunction(() => cebularz.wm.active.test.state().lit.includes("L1"));
+    const s = await state(page);
+    assert.deepEqual([s.lit.includes("L2"), s.lamps[1]], [false, 2]);
+    assert.match(s.text, /L2/);
+  },
   async aes(page) {
     await page.waitForFunction(() => cebularz.wm.active.test.state().n > 20);
   },
