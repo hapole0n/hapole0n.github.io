@@ -32,7 +32,7 @@ export function openPrograms(ctx) {
   return folder(ctx, { id: "programs", title: t("demos"), icon: "joystick", w: 420, h: 290, groups: [["all", t("demos"), "joystick", programs.map(([id, icon, name]) => [icon, name(), t("programs")[id], () => run(id)])]] });
 }
 
-/** Window of a project: banner, text, facts, pictures and films. Before its repository is public there is no banner and no link. */
+/** Window of a project: banner, text, facts, buttons and pictures. Before its repository is public there is no banner and no link. */
 export function openProject(ctx, id) {
   const { wm, t, run, lang, clips } = ctx, p = ctx.project(id);
   if (!p) return null;
@@ -48,11 +48,11 @@ export function openProject(ctx, id) {
   }
   const body = el("div", { class: "project pad scroll", style: { height: "100%" } }, top, el("h2", {}, p.name), el("p", {}, d.text),
     d.facts.length ? el("div", { class: "down", style: { padding: "2px" } }, el("table", {}, d.facts.map(([k, v]) => el("tr", {}, el("td", {}, k), el("td", {}, v))))) : null,
-    pictures.length ? el("div", { class: "pair" }, pictures.map((q) => el("figure", {}, el("button", { class: "down", "aria-label": `${t("open")}: ${q[lang()]}`, onclick: () => run("photo:" + q.id) }, el("img", { class: "smooth", src: `assets/photos/${q.id}.webp`, alt: "" })), el("figcaption", {}, q[lang()])))) : null,
-    [...new Set(pictures.map(ctx.credit))].filter(Boolean).map((x) => el("p", { class: "credit" }, x)),
     el("div", { class: "row wrap", style: { marginTop: "8px" } }, p.repo ? el("a", { class: "btn", href: `https://github.com/hapole0n/${p.repo}`, target: "_blank", rel: "noopener" }, img("globe", true), t("openRepo")) : null,
       ctx.has(app) ? el("button", { class: "btn", onclick: () => run(app) }, img("joystick", true), t("runDemo")) : null,
-      films.map((c) => el("button", { class: "btn", title: c[lang()], onclick: () => run("clip:" + c.id) }, img("player", true), films.length > 1 ? c.file : t("watch")))));
+      films.map((c) => el("button", { class: "btn", title: c[lang()], onclick: () => run("clip:" + c.id) }, img("player", true), films.length > 1 ? c.file : t("watch")))),
+    pictures.length ? el("div", { class: "pair" }, pictures.map((q) => el("figure", {}, el("button", { class: "down", "aria-label": `${t("open")}: ${q[lang()]}`, onclick: () => run("photo:" + q.id) }, el("img", { class: "smooth", src: `assets/photos/${q.id}.webp`, alt: "" })), el("figcaption", {}, q[lang()])))) : null,
+    [...new Set(pictures.map(ctx.credit))].filter(Boolean).map((x) => el("p", { class: "credit" }, x)));
   return wm.open({ id: "project:" + p.id, title: p.name, icon: p.icon, w: 448, h: wm.small ? undefined : Math.min(!pictures.length ? 410 : p.banner ? 590 : 504, wm.desk.offsetHeight - 6), x: 260, y: 8, body, status: [p.date, p.repo ? "hapole0n/" + p.repo : t("codePrivate")] });
 }
 
