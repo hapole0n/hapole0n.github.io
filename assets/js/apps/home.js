@@ -50,13 +50,13 @@ function openPhoto(ctx, place) {
   win.status.replaceChildren(when, where);
   win.show = (c, i) => {
     const drawing = DRAWINGS[c.photo], p = ctx.photos.find((x) => x.id === c.photo), n = lang() === "pl" ? 1 : 0;
-    const name = drawing ? drawing[0] : `photo_${String(i + 1).padStart(2, "0")}.jpg`, h = ctx.hackathons.find((x) => x.id === c.event), w = ctx.works.find((x) => x.id === c.work);
+    const name = drawing ? drawing[0] : p.file || `photo_${String(i + 1).padStart(2, "0")}.jpg`, h = ctx.hackathons.find((x) => x.id === c.event), w = ctx.works.find((x) => x.id === c.work);
     pic.src = `assets/photos/${c.photo}.webp`;
     pic.alt = drawing ? drawing[n + 1] : p[lang()];
     button.classList.toggle("drawing", !!drawing);
     win.rename(name, "photos");
-    when.textContent = (h || w).date;
-    where.textContent = p?.credit || (h ? `${h.event}, ${h.short || h.city[n]}` : w[lang()][0]);
+    when.textContent = c.date || (h || w).date;
+    where.textContent = p?.short?.[n] || ctx.credit(p) || (h ? `${h.event}, ${h.short || h.city[n]}` : w[lang()][0]);
     target = drawing ? (ctx.project(w.repo) ? "project:" + ctx.project(w.repo).id : w.app || "player") : "photo:" + c.photo;
     button.setAttribute("aria-label", `${t("open")}: ${pic.alt}`);
   };

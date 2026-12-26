@@ -9,6 +9,34 @@ export const programs = {
     assert.equal(await page.evaluate(() => cebularz.wm.active.test.now()), "alien");
     await page.waitForFunction(() => document.querySelector(".detail .view img").naturalWidth > 500);
   },
+  async "project:ddds"(page, { name, language }) {
+    const window = page.locator(".win.active"), captions = await window.locator("figcaption").allTextContents();
+    assert.equal(captions.length, 2);
+    for (const c of captions) assert.match(c, language === "pl" ? /punkt nasłuchowy, w planach, jeszcze nie zbudowany/ : /3D model, planned, not built yet/);
+    assert.match(await window.textContent(), /Kateryna Zinchuk.*Ihor Paukov/s);
+    const links = () => page.locator('.win.active a[href="https://github.com/hapole0n/ddds"]').count(), known = await page.evaluate(() => cebularz.ctx.projects.some((p) => p.repo === "ddds"));
+    assert.equal(await links(), known ? 1 : 0);
+    if (!known) { // one entry in data/projects.json switches the link on
+      await page.evaluate(() => {
+        const p = { id: "ddds", repo: "ddds", name: "DDDS", icon: "radar", themes: ["product"], date: "06.2026", app: null, clip: null, banner: "assets/photos/ddds-post.webp", en: { line: "-", text: "-", facts: [] }, pl: { line: "-", text: "-", facts: [] } };
+        cebularz.wm.closeAll();
+        cebularz.ctx.projects.push(p);
+        cebularz.run("project:ddds");
+      });
+      assert.equal(await links(), 1);
+      assert.equal(await page.locator(".win.active figcaption").count(), 2);
+      await page.evaluate(() => { cebularz.wm.closeAll(); cebularz.ctx.projects.pop(); cebularz.run("project:ddds"); });
+    }
+    await page.locator(".win.active figure button").nth(1).click(); // the exploded view opens large, its words can be read
+    await page.waitForFunction(() => document.querySelector(".photos.large .pic img")?.getBoundingClientRect().width >= 755);
+    if (name === "phone") { // and what does not fit can be reached
+      const far = await page.evaluate(() => { const v = document.querySelector(".photos.large .view"); v.scrollLeft = 1e5; return v.scrollLeft > 200; });
+      assert.ok(far, "the large picture cannot be scrolled");
+    }
+    await page.locator(".photos .row .btn").nth(2).click(); // back to the usual size
+    assert.ok(await page.evaluate(() => { const p = document.querySelector(".photos .pic img").getBoundingClientRect(), v = document.querySelector(".photos .view").getBoundingClientRect(); return p.width <= v.width && p.height <= v.height; }), "the picture is larger than its window");
+    await page.evaluate(() => { cebularz.wm.closeAll(); cebularz.run("project:ddds"); });
+  },
   async bcm(page) {
     await page.locator(".spot").nth(0).click(); // turn signals
     await page.waitForFunction(() => cebularz.wm.active.test.state().lit.includes("L2"));

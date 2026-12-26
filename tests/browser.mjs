@@ -40,7 +40,7 @@ for (const [name, options] of Object.entries(DEVICES)) {
     if (bytes > 2e6) bad(`first view: ${bytes} bytes`);
     console.log(here, `the first film plays after ${Date.now() - before} ms, ${Math.round(bytes / 1024)} KB`);
     const ids = await page.evaluate(() => [...cebularz.ctx.programs.map((p) => p[0]), ...cebularz.ctx.projects.slice(0, 40).map((p) => "project:" + p.id), ...cebularz.ctx.hackathons.map((h) => "hackathon:" + h.id)]);
-    const list = [...PAPERS, ...ids].filter((x) => !only.length || only.includes(x));
+    const list = [...new Set([...PAPERS, ...ids, "project:ddds", "photo:ddds-exploded"])].filter((x) => !only.length || only.includes(x));
     for (const app of list) {
       window = app;
       await page.evaluate((a) => { cebularz.wm.closeAll(); return Promise.resolve(cebularz.run(a)).then(() => 0); }, app); // programs are fetched when they are opened
@@ -100,7 +100,9 @@ for (const [name, options] of Object.entries(DEVICES)) {
       });
       const rows = await page.evaluate(() => { // both lists, every row
         const out = [];
-        for (const id of ["bcm", "spectacles"]) { cebularz.ctx.player()?.win.load(id); for (const n of document.querySelectorAll(".rows span, .rows b")) if (n.scrollWidth > n.clientWidth + 1) out.push("cut: " + n.textContent); }
+        for (const id of ["bcm", "spectacles", "model"]) { cebularz.ctx.player()?.win.load(id); for (const n of document.querySelectorAll(".rows span, .rows b")) if (n.scrollWidth > n.clientWidth + 1) out.push("cut: " + n.textContent); }
+        const status = cebularz.wm.wins.find((w) => w.id === "photo")?.status.lastChild; // the 3D model: the words that it is only planned have to be there
+        if (status && (status.scrollWidth > status.clientWidth + 1 || !/planned|w planach/.test(status.textContent))) out.push("status of the photo: " + status.textContent);
         return out;
       });
       for (const x of [...wrong, ...rows]) errors.push(`${here}: ${x}`);
