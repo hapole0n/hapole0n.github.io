@@ -1,0 +1,241 @@
+[
+ {
+  "id": "trashdrop",
+  "repo": "trashdrop",
+  "name": "TrashDrop",
+  "short": null,
+  "icon": "robot",
+  "themes": [
+   "robots",
+   "product"
+  ],
+  "date": "09.2026",
+  "app": "arm",
+  "clip": "spectacles",
+  "banner": "https://raw.githubusercontent.com/hapole0n/trashdrop/main/docs/assets/banner.gif",
+  "en": {
+   "line": "Pinch the air, and a robot arm follows your hand.",
+   "text": "Pinch the air, and a robot arm follows your hand. Snap Spectacles steer a reBot arm and two SO-101 arms, a camera and a classifier sort bottles, cans and paper. Built in two days at Alien Bazaar in Warsaw, 4th place of 20 teams.",
+   "facts": [
+    [
+     "Tests",
+     "476"
+    ],
+    [
+     "Arms",
+     "reBot B601-RS, 2 x SO-101"
+    ],
+    [
+     "Team",
+     "5 people"
+    ]
+   ]
+  },
+  "pl": {
+   "line": "Ściśnij palce w powietrzu, a ramię robota pójdzie za ręką.",
+   "text": "Ściśnij palce w powietrzu, a ramię robota pójdzie za ręką. Okulary Snap Spectacles sterują ramieniem reBot i dwoma ramionami SO-101, kamera i klasyfikator sortują butelki, puszki i papier. Powstało w dwa dni na Alien Bazaar w Warszawie, 4. miejsce z 20 zespołów.",
+   "facts": [
+    [
+     "Testy",
+     "476"
+    ],
+    [
+     "Ramiona",
+     "reBot B601-RS, 2 x SO-101"
+    ],
+    [
+     "Zespół",
+     "5 osób"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "bus-lock",
+  "repo": "bus-lock",
+  "name": "Bus Lock",
+  "short": null,
+  "icon": "lock",
+  "themes": [
+   "security",
+   "robots",
+   "study"
+  ],
+  "date": "11.2026",
+  "app": null,
+  "clip": null,
+  "banner": "https://raw.githubusercontent.com/hapole0n/bus-lock/main/docs/assets/banner.gif",
+  "en": {
+   "line": "A lock with four levels, opened by reading voltages.",
+   "text": "A lock with four levels, UART, SPI, CAN and Modbus RTU, that I first opened in class on two TI LaunchPad boards and then built again in software. Decoders start from raw samples, a solver opens the lock, and you can play it in the terminal.",
+   "facts": [
+    [
+     "Random locks opened",
+     "2,400 of 2,400"
+    ],
+    [
+     "Recordings of real devices",
+     "sigrok, 4 protocols"
+    ],
+    [
+     "Tests",
+     "399"
+    ]
+   ]
+  },
+  "pl": {
+   "line": "Zamek o czterech poziomach, otwierany przez odczyt napięć.",
+   "text": "Zamek o czterech poziomach: UART, SPI, CAN i Modbus RTU. Najpierw otworzyliśmy go na zajęciach na dwóch płytkach TI LaunchPad, potem zbudowałem go jeszcze raz w programie. Dekodery zaczynają od surowych próbek, solver otwiera zamek, a w terminalu można zagrać samemu.",
+   "facts": [
+    [
+     "Otwarte losowe zamki",
+     "2400 z 2400"
+    ],
+    [
+     "Nagrania prawdziwych urządzeń",
+     "sigrok, 4 protokoły"
+    ],
+    [
+     "Testy",
+     "399"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "motor-control-labs",
+  "repo": "motor-control-labs",
+  "name": "Motor control",
+  "short": null,
+  "icon": "motor",
+  "themes": [
+   "robots",
+   "study"
+  ],
+  "date": "12.2026",
+  "app": "motor",
+  "clip": null,
+  "banner": "https://raw.githubusercontent.com/hapole0n/motor-control-labs/main/docs/assets/banner.gif",
+  "en": {
+   "line": "A DC motor, an H bridge and three controllers in cascade.",
+   "text": "A DC motor, an H bridge and three controllers in cascade, simulated in C with every switching of the transistors. The new model lies on the curves of my Simulink reports from 2024 and found a mistake in one of them.",
+   "facts": [
+    [
+     "Start to 100 rad/s",
+     "0.13 s, at most 30 A"
+    ],
+    [
+     "Same controllers in integers",
+     "54 us on an ATmega328P"
+    ],
+    [
+     "Tests",
+     "47"
+    ]
+   ]
+  },
+  "pl": {
+   "line": "Silnik prądu stałego, mostek H i trzy regulatory w kaskadzie.",
+   "text": "Silnik prądu stałego, mostek H i trzy regulatory w kaskadzie. Symulacja w C liczy każde przełączenie tranzystorów. Nowy model pokrywa się z wykresami z moich sprawozdań z 2024 roku i znalazł błąd w jednym z nich.",
+   "facts": [
+    [
+     "Rozruch do 100 rad/s",
+     "0,13 s, najwyżej 30 A"
+    ],
+    [
+     "Te same regulatory na liczbach całkowitych",
+     "54 us na ATmega328P"
+    ],
+    [
+     "Testy",
+     "47"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "beamer-theme-desktop95",
+  "repo": "beamer-theme-desktop95",
+  "name": "Beamer theme Desktop 95",
+  "short": null,
+  "icon": "slides",
+  "themes": [
+   "product"
+  ],
+  "date": "12.2026",
+  "app": null,
+  "clip": null,
+  "banner": "https://raw.githubusercontent.com/hapole0n/beamer-theme-desktop95/main/docs/assets/banner.gif",
+  "en": {
+   "line": "A LaTeX theme that turns slides into a desktop from 1995.",
+   "text": "A Beamer theme that turns every slide into a desktop from 1995: windows, menus, a taskbar with the agenda, dialogs, terminals and 47 pixel icons. I use it for my talks at the university.",
+   "facts": [
+    [
+     "Engines",
+     "pdfLaTeX, XeLaTeX, LuaLaTeX"
+    ],
+    [
+     "Tests",
+     "9"
+    ]
+   ]
+  },
+  "pl": {
+   "line": "Motyw LaTeX, który zamienia slajdy w pulpit z 1995 roku.",
+   "text": "Motyw Beamera, który zamienia każdy slajd w pulpit z 1995 roku: okna, menu, pasek zadań z planem prezentacji, okna dialogowe, terminale i 47 pikselowych ikon. Używam go na uczelni.",
+   "facts": [
+    [
+     "Silniki",
+     "pdfLaTeX, XeLaTeX, LuaLaTeX"
+    ],
+    [
+     "Testy",
+     "9"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "java-swing-games",
+  "repo": "java-swing-games",
+  "name": "Desktop Games",
+  "short": null,
+  "icon": "joystick",
+  "themes": [
+   "study",
+   "product"
+  ],
+  "date": "06.2025",
+  "app": null,
+  "clip": null,
+  "banner": "https://raw.githubusercontent.com/hapole0n/java-swing-games/main/docs/assets/banner.gif",
+  "en": {
+   "line": "Five Java programs on one desktop, each can play itself.",
+   "text": "Five small Java programs from class in 2025, written again on one desktop: a sliding puzzle that solves itself in the fewest moves, a matching game, a picture that knows the time to the next corner, a runner and a calculator with repeating decimals.",
+   "facts": [
+    [
+     "Language",
+     "Java 21, no libraries"
+    ],
+    [
+     "Tests",
+     "40, without a display"
+    ]
+   ]
+  },
+  "pl": {
+   "line": "Pięć programów w Javie na jednym pulpicie, każdy umie grać sam.",
+   "text": "Pięć małych programów z zajęć z Javy z 2025 roku, napisanych od nowa na jednym pulpicie: piętnastka, która układa się w najmniejszej liczbie ruchów, gra w pary, obrazek, który zna czas do następnego rogu, biegacz i kalkulator z ułamkami okresowymi.",
+   "facts": [
+    [
+     "Język",
+     "Java 21, bez bibliotek"
+    ],
+    [
+     "Testy",
+     "40, bez ekranu"
+    ]
+   ]
+  }
+ }
+]
