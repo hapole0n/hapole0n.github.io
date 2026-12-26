@@ -39,7 +39,8 @@ export function openProject(ctx, id) {
   const work = ctx.works.find((w) => w.repo === p.repo), app = p.app || work?.app, clip = ctx.clips.find((c) => c.id === p.clip) || ctx.clips.find((c) => work && c.work === work.id) || ctx.clips.find((c) => ctx.hackathons.find((h) => h.id === c.event)?.repo === p.repo);
   const url = `https://github.com/hapole0n/${p.repo}`, d = p[lang()];
   const shot = el("img", { alt: "", src: p.banner, loading: "eager" });
-  shot.addEventListener("error", () => { shot.replaceWith(el("div", { class: "nopic" }, img(p.icon))); });
+  const tries = [p.banner.replace(/\.gif$/, ".webp"), p.banner.replace(/\.webp$/, ".gif")].filter((x) => x !== p.banner); // a new banner may have the other format
+  shot.addEventListener("error", () => { const next = tries.shift(); if (next) shot.src = next; else shot.replaceWith(el("div", { class: "nopic" }, img(p.icon))); });
   const body = el("div", { class: "project pad scroll", style: { height: "100%" } }, el("div", { class: "shot down" }, shot), el("h2", {}, p.name), el("p", {}, d.text),
     d.facts.length ? el("div", { class: "down", style: { padding: "2px" } }, el("table", {}, d.facts.map(([k, v]) => el("tr", {}, el("td", {}, k), el("td", {}, v))))) : null,
     el("div", { class: "row wrap", style: { marginTop: "8px" } }, el("a", { class: "btn", href: url, target: "_blank", rel: "noopener" }, img("globe", true), t("openRepo")),

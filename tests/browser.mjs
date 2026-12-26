@@ -54,6 +54,7 @@ for (const [name, options] of Object.entries(DEVICES)) {
       if (!state) { bad("did not open"); continue; }
       if (state.box[0] < -1 || state.box[1] < -1 || state.box[2] > state.box[3] + 1) bad(`leaves the screen ${state.box}`);
       if (state.cut.length) bad(`text is cut: ${state.cut.join(" | ")}`);
+      if (app.startsWith("project:") && !(await page.evaluate(() => { const w = cebularz.wm.active.body.getBoundingClientRect(); return cebularz.wm.active.node.querySelector("h2").getBoundingClientRect().bottom < w.bottom; }))) bad("the name of the project is below the edge");
       if (programs[app]) await programs[app](page, { name, language }).catch((e) => bad(e.message));
       if (shots) await page.screenshot({ path: join(shots, `${name}_${language}_${app.replace(/\W/g, "_")}.png`) });
     }
