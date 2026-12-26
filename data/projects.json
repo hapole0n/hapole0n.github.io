@@ -121,11 +121,11 @@
   "date": "09.2026",
   "en": {
    "line": "Pinch the air, and a robot arm follows your hand.",
-   "text": "Pinch the air, and a robot arm follows your hand. Snap Spectacles steer a reBot arm and two SO-101 arms, a camera and a classifier sort bottles, cans and paper. Built in two days at Alien Bazaar in Warsaw, 4th place of 20 teams.",
+   "text": "Snap Spectacles steer a six-axis reBot arm and two small SO-101 arms. A camera and a classifier let the small arms sort bottles, cans and paper. Built for Alien Bazaar in Warsaw, 4th place of 20 teams.",
    "facts": [
     [
      "Tests",
-     "476"
+     "486"
     ],
     [
      "Arms",
@@ -136,15 +136,15 @@
      "5 people"
     ]
    ],
-   "number": "4th place of 20 teams, 476 tests"
+   "number": "4th place of 20 teams, 486 tests"
   },
   "pl": {
-   "line": "Ściśnij palce w powietrzu, a ramię robota pójdzie za ręką.",
-   "text": "Ściśnij palce w powietrzu, a ramię robota pójdzie za ręką. Okulary Snap Spectacles sterują ramieniem reBot i dwoma ramionami SO-101, kamera i klasyfikator sortują butelki, puszki i papier. Powstało w dwa dni na Alien Bazaar w Warszawie, 4. miejsce z 20 zespołów.",
+   "line": "Złącz palce w powietrzu, a ramię robota pójdzie za ręką.",
+   "text": "Okulary Snap Spectacles sterują sześcioosiowym ramieniem reBot i dwoma małymi ramionami SO-101. Kamera i klasyfikator pozwalają małym ramionom sortować butelki, puszki i papier. Projekt na Alien Bazaar w Warszawie, 4. miejsce na 20 zespołów.",
    "facts": [
     [
      "Testy",
-     "476"
+     "486"
     ],
     [
      "Ramiona",
@@ -155,7 +155,7 @@
      "5 osób"
     ]
    ],
-   "number": "4. miejsce z 20 zespołów, 476 testów"
+   "number": "4. miejsce na 20 zespołów, testy: 486"
   },
   "banner": "https://raw.githubusercontent.com/hapole0n/trashdrop/main/docs/assets/banner.webp"
  },
