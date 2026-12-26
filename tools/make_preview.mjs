@@ -1,5 +1,6 @@
 // The picture for links in messengers and the film for the README, taken from the real page.
 // node tools/make_preview.mjs FOLDER writes FOLDER/preview.png and FOLDER/tour/0000.png ... (12 a second)
+// node tools/make_preview.mjs FOLDER preview writes only the picture
 import { spawn } from "node:child_process";
 import { mkdirSync } from "node:fs";
 import { chromium } from "playwright";
@@ -13,7 +14,11 @@ try {
   const page = await (await browser.newContext({ viewport: { width: 960, height: 504 }, deviceScaleFactor: 2, locale: "en-US" })).newPage();
   await page.goto(`http://127.0.0.1:${port}/`);
   await page.waitForFunction(() => window.cebularz && document.querySelector("video")?.currentTime > .3);
-  await page.evaluate(() => { document.querySelector(".balloon")?.remove(); const c = document.createElement("img"); c.id = "hand"; c.src = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="12" height="19" shape-rendering="crispEdges"><path d="M0 0h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1H7v2h1v2h1v2H6v-2H5v-2H4v-1H3v1H2v1H1v1H0z"/><path fill="#fff" d="M1 2h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1H6v3h1v2h1v2H7v-2H6v-2H5v-2H4v1H3v1H2v1H1z"/></svg>'); Object.assign(c.style, { position: "absolute", left: "0", top: "0", zIndex: 9999, pointerEvents: "none" }); document.getElementById("root").append(c); });
+  await page.evaluate(() => document.querySelector(".balloon")?.remove());
+  await page.waitForFunction(() => document.querySelector("video").currentTime > 6.6); // the text is typed, the first film still runs
+  await page.screenshot({ path: `${out}/preview.png` });
+  if (process.argv[3] === "preview") process.exitCode = 0; else {
+  await page.evaluate(() => { const c = document.createElement("img"); c.id = "hand"; c.src = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="12" height="19" shape-rendering="crispEdges"><path d="M0 0h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1H7v2h1v2h1v2H6v-2H5v-2H4v-1H3v1H2v1H1v1H0z"/><path fill="#fff" d="M1 2h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1H6v3h1v2h1v2H7v-2H6v-2H5v-2H4v1H3v1H2v1H1z"/></svg>'); Object.assign(c.style, { position: "absolute", left: "0", top: "0", zIndex: 9999, pointerEvents: "none" }); document.getElementById("root").append(c); });
   let frame = 0, x = 300, y = 380;
   const hand = (a, b) => page.evaluate(([p, q]) => { const s = document.getElementById("hand").style; s.left = p + "px"; s.top = q + "px"; }, [a, b]);
   const shoot = async (seconds) => { for (let i = 0; i < seconds * 12; i++) { const t = Date.now(); await page.screenshot({ path: `${out}/tour/${String(frame++).padStart(4, "0")}.png` }); await new Promise((r) => setTimeout(r, Math.max(0, 83 - (Date.now() - t)))); } };
@@ -21,7 +26,6 @@ try {
   const press = async (selector, n = 0) => { const r = await page.locator(selector).nth(n).boundingBox(); await go(r.x + r.width / 2, r.y + r.height / 2); await page.mouse.click(x, y); };
   await hand(x, y);
   await shoot(3);
-  await page.screenshot({ path: `${out}/preview.png` });
   await press(".shortcut[data-id=bcm]");
   await shoot(.8);
   await press(".spot", 0); await shoot(1);
@@ -39,6 +43,7 @@ try {
   for (const [colour, a, b] of [[13, 86, 98], [27, 142, 46], [10, 40, 125]]) { await press(".swatches button", colour); await go(c.x + a * k, c.y + b * k); await page.mouse.click(x, y); await shoot(.4); }
   await shoot(1);
   console.log(frame, "frames");
+  }
 } finally {
   await browser.close();
   server.kill();
