@@ -48,6 +48,16 @@ export const programs = {
     await page.locator(".ear .check").nth(0).click();
     await page.waitForFunction(() => cebularz.wm.active.test.state().alarm, null, { timeout: 15000 });
   },
+  async room(page) {
+    await page.locator(".room .field").fill("#00ff00");
+    await page.keyboard.press("Enter");
+    const s = await state(page);
+    assert.ok(s.light[1] > 100 && s.light[0] === 0, JSON.stringify(s));
+    assert.match(s.last, /#00ff00/);
+    await page.waitForFunction(() => { const c = document.querySelector(".room canvas"), d = c.getContext("2d").getImageData(196, 60, 1, 1).data; return d[1] > d[0] + 50; }); // the shade is green
+    await page.locator(".chips .btn").nth(8).click();
+    assert.equal((await state(page)).jobs, 1);
+  },
   async aes(page) {
     await page.waitForFunction(() => cebularz.wm.active.test.state().n > 20);
   },

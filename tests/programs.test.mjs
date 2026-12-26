@@ -11,6 +11,8 @@ import { crc15, frameBits, hex, readFrame } from "../assets/js/core/can.js";
 import { BUSES, LAMPS, ROCKERS, Stand } from "../assets/js/core/stand.js";
 import { Alarm, SIZE, Sounds, comb, fft, peaks, spectrum } from "../assets/js/core/ear.js";
 import { check, crc16, newLock, rows, uartBits, withCrc } from "../assets/js/core/lock.js";
+import { LampBot } from "../assets/js/core/lamp-bot.js";
+import { NotUnderstood, change, light, newLamp, parse, settle } from "../assets/js/core/lamp.js";
 import { place } from "../assets/js/apps/hackathons.js";
 
 const root = new URL("../", import.meta.url), has = (p) => existsSync(new URL(p, root));
@@ -204,4 +206,42 @@ test("a drone is heard and its rotor speed is right", () => {
 });
 test("silence, wind and a car do not raise the alarm", () => {
   for (const [levels, seed] of [[{}, 5], [{ wind: 1 }, 6], [{ car: 1 }, 7], [{ car: 1, wind: 1 }, 8]]) assert.equal(hear(levels, 16, seed).share, 0, JSON.stringify(levels));
+});
+
+test("the lamp understands the same orders as the bot in Python, and refuses the same ones", () => {
+  const v = vectors("lamp");
+  for (const { text, request, error } of v.orders) {
+    if (request) {
+      const got = Object.fromEntries(Object.entries(parse(text, v.lamps)).filter(([k, x]) => x !== null && x !== false && !(k === "language" && x === "en")));
+      assert.deepEqual(got, request, text);
+    } else assert.throws(() => parse(text, v.lamps), (e) => { assert.ok(e instanceof NotUnderstood, `${text}: ${e.stack}`); assert.deepEqual([e.reason, e.word, e.hint], error, text); return true; });
+  }
+});
+test("the lamp shines like the lamp in Python", () => {
+  const v = vectors("lamp");
+  for (const { texts, light: want } of v.runs) {
+    let lamp = newLamp();
+    texts.forEach((x, now) => { lamp = change(settle(lamp, now), parse(x, v.lamps), now); });
+    for (const [t, ...rgb] of want) light(lamp, t).forEach((c, i) => assert.ok(Math.abs(c - rgb[i]) <= 1, `${texts} at ${t} s: ${light(lamp, t)} and ${rgb}`));
+  }
+});
+
+test("a conversation with the lamp", () => {
+  const bot = new LampBot("en", () => new Date(2026, 11, 26, 23, 0, 0));
+  assert.equal(bot.message("on", 0), "lamp: on, 60%");
+  assert.equal(bot.message("party for 3 seconds", 1), "lamp: party for 3 s");
+  assert.equal(bot.lamp.mode, "party");
+  bot.tick(4.5);
+  assert.equal(bot.lamp.mode, "");
+  assert.equal(bot.message("sunset in 10 seconds", 5), "Number 1: lamp: sunset for 20 s, in 10 s");
+  assert.deepEqual(bot.tick(14.9), []);
+  assert.deepEqual(bot.tick(15), ["lamp: sunset for 20 s"]);
+  bot.tick(36);
+  assert.equal(bot.lamp.on, false);
+  assert.equal(bot.message("on every day at 7:00", 40), "Number 2: lamp: on, 60%, every day at 07:00");
+  assert.equal(bot.jobs[0].due, 40 + 8 * 3600);
+  assert.equal(bot.message("anuluj 2", 41), "Anulowane: 1");
+  assert.equal(bot.message("brightnes 40", 42), "I do not know the word: brightnes. Did you mean: brightness?");
+  for (const l of ["en", "pl"]) for (const [x] of TEXTS[l].room.script) assert.ok(!/know|znam/.test(new LampBot(l).message(x, 0)), x);
+  for (const l of ["en", "pl"]) for (const x of TEXTS[l].room.chips) assert.ok(!/know|znam/.test(new LampBot(l).message(x, 0)), x);
 });

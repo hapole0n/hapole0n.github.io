@@ -25,6 +25,12 @@ export const TEXTS = {
     bookIdea: "The control units of a car keep measuring how it works. We read these values with a diagnostic tester and used them to look for faults that the usual methods miss; the data come from real cars, a Ford and a Tesla.",
     bookAlt: "Drawing: four control units of a car send their values to a tester, one curve does not follow the others", bookWords: ["engine", "brakes", "body", "battery", "TESTER", "A drawing of the idea, the curves are invented"],
     energeticsAlt: "Oleh Kropyva speaks at ENERGETICS", energetics: "18-20 November 2025, trade fair, speaker.", sneii: "10 April 2025. How artificial intelligence is used in car diagnostics by Launch, with Valeryia Yurevich and Sofiia Metelska. The talk was in Polish: Ewolucja zastosowania sztucznej inteligencji w diagnostyce samochodowej, wprowadzana przez firmę Launch.",
+    room: {
+      room: "A room at night with a window, a cat in an armchair and a lamp", write: "Write to the lamp", send: "Send", same: "same grammar as telegram-lamp-bot", privacy: "everything happens on this page",
+      chips: ["on", "off", "brightness 40", "#ffb347", "party", "fire", "rainbow", "10% over 5 seconds", "sunset in 10 seconds"],
+      script: [["on", 2.5], ["party for 4 seconds", 5], ["#ffb347", 2.2], ["fire", 4.5], ["brightness 80", 2], ["10% over 5 seconds", 6]],
+      help: "on, off, 40%, brighter, darker 20\nwarm, #ffb347, 2700K, blue\nfire for 10 seconds, party, rainbow, breathe\nsunset in 10 seconds, 10% over 5 seconds\nstatus, list, cancel 1\nPolish works too: zachód za 10 sekund",
+    },
     ear: {
       drone: "drone", wind: "wind", car: "passing car", distance: "Distance", mic: "Listen with the microphone", stop: "Stop the microphone", quiet: "listening, no drone", alarm: (f) => `DRONE, rotor ${f} Hz`, threshold: "How well the comb fits. The red line is the threshold",
       spectrogram: "Spectrogram, 0 to 4 kHz", comb: "peaks and the comb of harmonics", privacy: "The sounds are computed and not played. With the microphone the sound stays in this browser, nothing is recorded or sent.", refused: "The microphone is not available. The computed sounds still work.",
@@ -44,7 +50,7 @@ export const TEXTS = {
       about: { brake: "brake pedal", wheel: "wheel buttons", counter: "two counters", unknown: "not identified", lamps: "state of the lamps", speed: "speed", yaw: "yaw rate", wheels: "wheels", battery: "battery", warning: "warning lamps", engine: "engine", ground: "wheel speed" },
       fields: { SOF: "start of the frame", ID: "identifier", CTRL: "control bit", DLC: "number of bytes", D: "data byte", CRC: "checksum", ACK: "somebody has heard it", END: "end of the frame" },
     },
-    programs: { bcm: "the panel of my thesis with a CAN bus", arm: "a robot arm sorts trash, alone or with your mouse", lock: "read bits from a wave and open four locks", ear: "hears a drone in a spectrogram, also with your microphone", aes: "reads a secret back from the power consumption", radar: "four microphones find a drone", motor: "a DC motor with three controllers", player: "33 films" },
+    programs: { bcm: "the panel of my thesis with a CAN bus", arm: "a robot arm sorts trash, alone or with your mouse", lock: "read bits from a wave and open four locks", ear: "hears a drone in a spectrogram, also with your microphone", room: "write to a lamp and watch the cat", aes: "reads a secret back from the power consumption", radar: "four microphones find a drone", motor: "a DC motor with three controllers", player: "33 films" },
     aboutTitle: "About", copy: "Copy", copied: "Address copied", mail: "Mail", site: "Site", language: "Polski", shut: "Shut down", bye: "You can close this tab now.\nClick to start again.",
     colFew: "125 colours", next: "next", position: "position",
     sorted: "sorted", wrong: "wrong", armAuto: "The arm works alone. Take over: move the pointer over it.", armManual: "Press to close the gripper, let go over the right bin.",
@@ -81,6 +87,12 @@ export const TEXTS = {
     bookIdea: "Sterowniki samochodu cały czas mierzą, jak on pracuje. Odczytaliśmy te wartości testerem diagnostycznym i na ich podstawie szukaliśmy usterek, których zwykłe metody nie pokazują; dane pochodzą z prawdziwych samochodów, Forda i Tesli.",
     bookAlt: "Rysunek: cztery sterowniki samochodu wysyłają swoje wartości do testera, jedna krzywa odstaje od pozostałych", bookWords: ["silnik", "hamulce", "nadwozie", "bateria", "TESTER", "Rysunek pomysłu, krzywe są wymyślone"],
     energeticsAlt: "Oleh Kropyva przemawia na targach ENERGETICS", energetics: "18-20 listopada 2025, targi, prelegent.", sneii: "10 kwietnia 2025. Ewolucja zastosowania sztucznej inteligencji w diagnostyce samochodowej, wprowadzana przez firmę Launch. Razem z Valeryią Yurevich i Sofiią Metelską.",
+    room: {
+      room: "Pokój nocą z oknem, kotem na fotelu i lampą", write: "Napisz do lampy", send: "Wyślij", same: "gramatyka jak w telegram-lamp-bot", privacy: "wszystko dzieje się na tej stronie",
+      chips: ["włącz", "zgaś", "jasność 40", "#ffb347", "impreza", "ogień", "tęcza", "10% przez 5 sekund", "zachód za 10 sekund"],
+      script: [["włącz", 2.5], ["impreza na 4 sekundy", 5], ["#ffb347", 2.2], ["ogień", 4.5], ["jasność 80", 2], ["10% przez 5 sekund", 6]],
+      help: "włącz, zgaś, 40%, jaśniej, ciemniej 20\nciepły, #ffb347, 2700K, niebieski\nogień na 10 sekund, impreza, tęcza, oddech\nzachód za 10 sekund, 10% przez 5 sekund\nstan, lista, anuluj 1\nPo angielsku też działa: sunset in 10 seconds",
+    },
     ear: {
       drone: "dron", wind: "wiatr", car: "przejeżdżający samochód", distance: "Odległość", mic: "Słuchaj mikrofonem", stop: "Wyłącz mikrofon", quiet: "słucham, brak drona", alarm: (f) => `DRON, wirnik ${f} Hz`, threshold: "Jak dobrze pasuje grzebień. Czerwona kreska to próg",
       spectrogram: "Spektrogram, od 0 do 4 kHz", comb: "piki i grzebień harmonicznych", privacy: "Dźwięki są liczone, a nie odtwarzane. Przy mikrofonie dźwięk zostaje w tej przeglądarce, nic nie jest nagrywane ani wysyłane.", refused: "Mikrofon jest niedostępny. Policzone dźwięki dalej działają.",
@@ -100,7 +112,7 @@ export const TEXTS = {
       about: { brake: "pedał hamulca", wheel: "kierownica", counter: "dwa liczniki", unknown: "nierozpoznana", lamps: "stan lamp", speed: "prędkość", yaw: "obrót auta", wheels: "koła", battery: "akumulator", warning: "kontrolki", engine: "silnik", ground: "prędkość kół" },
       fields: { SOF: "początek ramki", ID: "identyfikator", CTRL: "bit sterujący", DLC: "liczba bajtów", D: "bajt danych", CRC: "suma kontrolna", ACK: "ktoś to usłyszał", END: "koniec ramki" },
     },
-    programs: { bcm: "panel z mojej pracy inżynierskiej i magistrala CAN", arm: "ramię robota sortuje śmieci, samo albo pod Twoją myszką", lock: "odczytaj bity z przebiegu i otwórz cztery zamki", ear: "słyszy drona w spektrogramie, także Twoim mikrofonem", aes: "odczytuje sekret z poboru mocy", radar: "cztery mikrofony znajdują drona", motor: "silnik prądu stałego z trzema regulatorami", player: "33 filmy" },
+    programs: { bcm: "panel z mojej pracy inżynierskiej i magistrala CAN", arm: "ramię robota sortuje śmieci, samo albo pod Twoją myszką", lock: "odczytaj bity z przebiegu i otwórz cztery zamki", ear: "słyszy drona w spektrogramie, także Twoim mikrofonem", room: "napisz do lampy i popatrz na kota", aes: "odczytuje sekret z poboru mocy", radar: "cztery mikrofony znajdują drona", motor: "silnik prądu stałego z trzema regulatorami", player: "33 filmy" },
     aboutTitle: "O mnie", copy: "Kopiuj", copied: "Adres skopiowany", mail: "Poczta", site: "Strona", language: "English", shut: "Zamknij system", bye: "Możesz zamknąć tę kartę.\nKliknij, żeby zacząć od nowa.",
     colFew: "125 kolorów", next: "następny", position: "pozycja",
     sorted: "posortowane", wrong: "błędy", armAuto: "Ramię pracuje samo. Najedź na nie, żeby przejąć stery.", armManual: "Naciśnij, żeby zamknąć chwytak. Puść nad właściwym koszem.",
