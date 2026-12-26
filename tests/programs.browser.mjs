@@ -58,6 +58,21 @@ export const programs = {
     await page.locator(".chips .btn").nth(8).click();
     assert.equal((await state(page)).jobs, 1);
   },
+  async paint(page) {
+    const at = (x, y) => page.evaluate(([a, b]) => cebularz.wm.active.test.at(a, b), [x, y]);
+    const box = await page.locator(".paint .screen canvas").boundingBox(), k = box.width / 200, spot = (x, y) => [box.x + (x + .5) * k, box.y + (y + .5) * k];
+    await page.mouse.click(...spot(86, 98)); // the body becomes brown
+    assert.equal(await at(86, 98), 13);
+    await page.locator(".toolbtn").nth(4).click();
+    await page.mouse.move(...spot(20, 60)); await page.mouse.down(); await page.mouse.move(...spot(60, 40), { steps: 4 }); await page.mouse.up();
+    assert.deepEqual([await at(20, 50), await at(60, 50), await at(40, 60)], [13, 13, 13]);
+    await page.keyboard.press("Control+z");
+    assert.equal(await at(20, 50), 14);
+    const file = page.waitForEvent("download");
+    await page.locator(".win.active .menu button").nth(3).click();
+    assert.equal((await file).suggestedFilename(), "capybara.png");
+    for (const [colour, x, y] of [[27, 142, 46], [17, 26, 24], [10, 10, 120], [24, 100, 10], [8, 10, 90], [27, 165, 95], [4, 151, 27]]) { await page.locator(".toolbtn").nth(2).click(); await page.locator(".swatches button").nth(colour).click(); await page.mouse.click(...spot(x, y)); }
+  },
   async aes(page) {
     await page.waitForFunction(() => cebularz.wm.active.test.state().n > 20);
   },

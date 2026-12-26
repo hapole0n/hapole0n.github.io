@@ -24,6 +24,8 @@ from ikony import ICONS, icon  # noqa: E402
 from ikony2 import ICONS2  # noqa: E402
 from ostre import klip  # noqa: E402
 
+from extra_icons import EXTRA, small  # noqa: E402
+
 RAW, DRAWN = SRC / "wideo" / "raw", SRC / "wideo" / "projekty"
 CW, CH = 402, 273                       # size of the picture in the window, the files have twice as many pixels
 S = dict(ostrosc=.25)                   # films that were cut from 720 lines need less sharpening
@@ -139,6 +141,9 @@ def icons(only=()):
     for n in [*ICONS, *ICONS2]:
         icon(n, 32).save(out / f"{n}.png")
         icon(n, 16).save(out / f"{n}-16.png")
+    for n, make in EXTRA.items():
+        make().save(out / f"{n}.png")
+        small(make()).save(out / f"{n}-16.png")
     icon("cebularz", 32).resize((64, 64), Image.NEAREST).save(ROOT / "favicon.png")
 
 

@@ -11,6 +11,7 @@ import { crc15, frameBits, hex, readFrame } from "../assets/js/core/can.js";
 import { BUSES, LAMPS, ROCKERS, Stand } from "../assets/js/core/stand.js";
 import { Alarm, SIZE, Sounds, comb, fft, peaks, spectrum } from "../assets/js/core/ear.js";
 import { check, crc16, newLock, rows, uartBits, withCrc } from "../assets/js/core/lock.js";
+import { BLACK, COLOURS, Picture, WHITE, capybara } from "../assets/js/core/paint.js";
 import { LampBot } from "../assets/js/core/lamp-bot.js";
 import { NotUnderstood, change, light, newLamp, parse, settle } from "../assets/js/core/lamp.js";
 import { place } from "../assets/js/apps/hackathons.js";
@@ -244,4 +245,24 @@ test("a conversation with the lamp", () => {
   assert.equal(bot.message("brightnes 40", 42), "I do not know the word: brightnes. Did you mean: brightness?");
   for (const l of ["en", "pl"]) for (const [x] of TEXTS[l].room.script) assert.ok(!/know|znam/.test(new LampBot(l).message(x, 0)), x);
   for (const l of ["en", "pl"]) for (const x of TEXTS[l].room.chips) assert.ok(!/know|znam/.test(new LampBot(l).message(x, 0)), x);
+});
+
+test("Paint: fill stays inside a box and knows its size", () => {
+  const p = new Picture(50, 40);
+  p.box(5, 5, 24, 14, BLACK);
+  p.keep();
+  assert.equal(p.fill(10, 10, 16), 18 * 8);
+  assert.deepEqual([p.get(6, 6), p.get(5, 5), p.get(4, 4)], [16, BLACK, WHITE]);
+  assert.equal(p.fill(10, 10, 16), 0);
+  p.undo();
+  assert.equal(p.get(10, 10), WHITE);
+  assert.equal(p.fill(-1, 3, 16), 0);
+  p.line(-20, -5, 70, 60, 3, 2); // beside the page nothing breaks
+  assert.equal(new Set(COLOURS).size, 28);
+});
+test("every part of the capybara can be coloured alone", () => {
+  const p = new Picture(200, 150), size = (x, y) => { const n = p.fill(x, y, 20); capybara(p); return n; };
+  capybara(p);
+  const parts = { body: [86, 98, 3000, 9000], muzzle: [165, 95, 500, 1500], ear: [114, 49, 40, 200], orange: [142, 46, 300, 600], leaf: [151, 27, 20, 90], sun: [26, 24, 300, 500], sky: [100, 10, 5000, 16000], hill: [10, 90, 500, 2500], water: [10, 120, 5000, 8000] };
+  for (const [name, [x, y, low, high]] of Object.entries(parts)) { const n = size(x, y); assert.ok(n > low && n < high, `${name}: ${n} pixels`); }
 });
