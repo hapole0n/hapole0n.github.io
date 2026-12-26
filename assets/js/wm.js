@@ -52,7 +52,7 @@ export class Manager {
     if (h) win.node.style.height = Math.min(h, dh) + "px";
     this.desk.append(win.node);
     if (this.small && !fixed && !keep || full) win.node.classList.add("full");
-    if (this.small && !keep) y = 0;
+    if (this.small && !keep) x = y = 0;
     const hh = win.node.offsetHeight, n = this.wins.length % 6;
     win.node.style.left = Math.round(Math.max(0, Math.min(x ?? 150 + n * 22, dw - win.node.offsetWidth))) + "px";
     win.node.style.top = Math.round(Math.max(0, Math.min(y ?? 14 + n * 20, dh - hh))) + "px";

@@ -392,7 +392,7 @@ span.bit { box-shadow: none; font: 11px/20px "Okna Small", Arial, sans-serif; co
 .small-screen .detail { overflow: visible; padding-bottom: 8px; }
 .small-screen .about .me { display: block; }
 .small-screen .about .me figure { width: 100%; margin-bottom: 8px; }
-.small-screen .files .tree { width: 112px; }
+.small-screen .files .tree { width: 126px; }
 .small-screen .talk img { width: 120px; height: 160px; }
 .small-screen .typed, .small-screen .typed p { line-height: 15px; min-height: 0; }
 .small-screen .oleh h1 { line-height: 42px; margin-bottom: 1px; }

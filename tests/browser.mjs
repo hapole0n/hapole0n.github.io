@@ -48,7 +48,7 @@ for (const [name, options] of Object.entries(DEVICES)) {
       const state = await page.evaluate(() => {
         const w = cebularz.wm.active?.node, r = w?.getBoundingClientRect();
         // buttons, labels and status lines must show all of their text
-        const cut = w ? [...w.querySelectorAll(".btn, .status span, .check, header span, h1, h2, .caption")].filter((n) => n.offsetParent && n.textContent && (n.scrollWidth > n.clientWidth + 1 || n.scrollHeight > n.clientHeight + 4)).map((n) => n.textContent) : [];
+        const cut = w ? [...w.querySelectorAll(".btn, .status span, .check, .tree button, header span, h1, h2, .caption")].filter((n) => n.offsetParent && n.textContent && (n.scrollWidth > n.clientWidth + 1 || n.scrollHeight > n.clientHeight + 4)).map((n) => n.textContent) : [];
         return r && { box: [r.left, r.top, r.right, innerWidth].map(Math.round), cut };
       });
       if (!state) { bad("did not open"); continue; }
