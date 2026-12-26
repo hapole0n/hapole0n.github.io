@@ -26,9 +26,10 @@ function fit() {
   root.classList.toggle("small-screen", root.offsetWidth < 640);
 }
 fit();
-let last = root.offsetWidth;
+let last = root.offsetWidth, ready = false;
 window.addEventListener("resize", () => {
   fit();
+  if (!ready) return; // the list of projects is still on its way, what follows does not exist yet
   if (last !== (last = root.offsetWidth) && wm.wins.every((w) => FIRST.includes(w.id))) home(); // the first view is laid out again, open windows of the visitor are not touched
   else wm.inside();
   icons();
@@ -191,7 +192,7 @@ function hello() {
   else hint(ctx, root, wm.small ? 30 : 158, wm.small ? Math.max(60, places(root.offsetWidth, desk.offsetHeight, true).icons - 44) : 96);
   idle();
 }
-window.addEventListener("hashchange", () => { const h = address(); if (h) run(projects.some((p) => p.id === h) ? "project:" + h : h); });
+window.addEventListener("hashchange", () => { const h = address(); if (h && ready) run(projects.some((p) => p.id === h) ? "project:" + h : h); });
 
 async function boot() {
   let seen = false;
@@ -213,8 +214,10 @@ async function boot() {
 
 document.documentElement.lang = lang;
 await Promise.all(['12px "Okna Sans"', '50px "Jersey 10"', '16px "VT323"'].map((f) => document.fonts.load(f))).catch(() => {});
-icons();
 tray();
 await boot();
+icons(); // only now: the size may have changed since the page began to load
+last = root.offsetWidth;
 hello();
+ready = true;
 window.cebularz = { run, wm, ctx };
