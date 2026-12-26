@@ -218,8 +218,8 @@
   ],
   "date": "12.2026",
   "en": {
-   "line": "A DC motor, an H bridge and three controllers in cascade.",
-   "text": "A DC motor, an H bridge and three controllers in cascade, simulated in C with every switching of the transistors. The new model lies on the curves of my Simulink reports from 2024 and found a mistake in one of them.",
+   "line": "A DC motor that starts without passing its speed.",
+   "text": "A DC motor, an H bridge and three controllers in cascade, simulated in C with every switching of the transistors. In 2024 my report said that I did not know how to do the cascade. Now it works, and the new model found a mistake in one of the old reports.",
    "facts": [
     [
      "Start to 100 rad/s",
@@ -231,14 +231,14 @@
     ],
     [
      "Tests",
-     "47"
+     "60"
     ]
    ],
    "number": "100 rad/s in 0.13 s, at most 30 A"
   },
   "pl": {
-   "line": "Silnik prądu stałego, mostek H i trzy regulatory w kaskadzie.",
-   "text": "Silnik prądu stałego, mostek H i trzy regulatory w kaskadzie. Symulacja w C liczy każde przełączenie tranzystorów. Nowy model pokrywa się z wykresami z moich sprawozdań z 2024 roku i znalazł błąd w jednym z nich.",
+   "line": "Silnik prądu stałego, który nie przekracza prędkości.",
+   "text": "Silnik prądu stałego, mostek H i trzy regulatory w kaskadzie. Symulacja w C liczy każde przełączenie tranzystorów. W 2024 napisałem w sprawozdaniu, że nie wiem, jak zrobić kaskadę. Teraz działa, a nowy model znalazł błąd w jednym ze starych sprawozdań.",
    "facts": [
     [
      "Rozruch do 100 rad/s",
@@ -250,12 +250,12 @@
     ],
     [
      "Testy",
-     "47"
+     "60"
     ]
    ],
    "number": "100 rad/s w 0,13 s, najwyżej 30 A"
   },
-  "banner": "https://raw.githubusercontent.com/hapole0n/motor-control-labs/main/docs/assets/banner.gif"
+  "banner": "https://raw.githubusercontent.com/hapole0n/motor-control-labs/main/docs/assets/banner.webp"
  },
  {
   "repo": "npz-tekstury-kylberg",
@@ -442,6 +442,6 @@
    ],
    "number": "47 ikon, trzy silniki LaTeX"
   },
-  "banner": "https://raw.githubusercontent.com/hapole0n/beamer-theme-desktop95/main/docs/assets/banner.gif"
+  "banner": "https://raw.githubusercontent.com/hapole0n/beamer-theme-desktop95/main/docs/assets/banner.webp"
  }
 ]
