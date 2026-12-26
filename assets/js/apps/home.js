@@ -96,10 +96,11 @@ export function openHome(ctx, first) {
   return openPlayer(ctx, first, { ...p.film, calm: true, keep: true });
 }
 
-/** A yellow note next to the shortcuts, only until the first click. */
-export function hint(ctx, root, x, y, text = ctx.t("hint")) {
+/** A yellow note next to the shortcuts, only until the first click. above: y is its lower edge. */
+export function hint(ctx, root, x, y, text = ctx.t("hint"), above = false) {
   const note = el("div", { class: "balloon", role: "status", style: { left: x + "px", top: y + "px" } }, img("info", true), text);
   root.append(note);
+  if (above) note.style.transform = "translateY(-100%)"; // stays right when the font arrives and the words need a second line
   const end = () => { note.remove(); clearTimeout(timer); root.removeEventListener("pointerdown", end, true); };
   const timer = setTimeout(end, 9000);
   root.addEventListener("pointerdown", end, true);

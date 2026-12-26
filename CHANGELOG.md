@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.1.1, 26 December 2026
+
+Changed
+- The film with the spectrogram shows only the plot. It runs slower than the original recording, 1.7 times.
+- Three pictures of the 3D model of the DDDS listening post have the words "3D model: planned, not built yet" in the picture as well.
+- The list of projects says that the 600 traces of the AES attack are simulated.
+
+Fixed
+- On phones the yellow hint covered the sentence under the film. The browser test now checks this on nine screens.
+
 ## 2.1.0, 26 December 2026
 
 Added

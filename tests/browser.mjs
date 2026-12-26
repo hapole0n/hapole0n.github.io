@@ -91,6 +91,8 @@ for (const [name, options] of Object.entries(DEVICES)) {
         const out = [], box = (n) => n.getBoundingClientRect(), shown = cebularz.wm.wins.map((w) => box(w.node)), page = document.querySelector(".oleh");
         for (const r of shown) if (r.left < -1 || r.top < -1 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1) out.push("a window leaves the screen");
         shown.forEach((a, i) => shown.slice(i + 1).forEach((b) => { if (a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) out.push("two windows overlap"); }));
+        const note = document.querySelector(".balloon")?.getBoundingClientRect(), film = box(document.querySelector("video"));
+        if (!note) out.push("no yellow hint"); else if (note.bottom > film.bottom) out.push("the yellow hint covers the buttons or the sentence under the film");
         const line = parseFloat(getComputedStyle(document.querySelector(".typed")).lineHeight), free = page.clientHeight - document.querySelector(".typed").offsetTop + page.offsetTop;
         if (free < 5 * line) out.push(`no room for five lines: ${free} of ${5 * line}`);
         for (const l of cebularz.ctx.t("pages").flat()) { const s = document.createElement("span"); s.textContent = "> " + l; document.querySelector(".typed").append(s); if (s.offsetWidth > page.clientWidth - 18) out.push("too long: " + l); s.remove(); }

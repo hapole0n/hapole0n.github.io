@@ -195,7 +195,8 @@ function hello() {
   const h = address();
   home();
   if (h) visit(h);
-  else hint(ctx, root, wm.small ? 30 : 158, wm.small ? Math.max(60, places(root.offsetWidth, desk.offsetHeight, true).icons - 44) : 96);
+  else if (wm.small) hint(ctx, root, 30, desk.querySelector("video").getBoundingClientRect().bottom / wm.scale - 4, t("hint"), true); // over the picture, the sentence and the buttons under it stay free
+  else hint(ctx, root, 158, 96);
   idle();
 }
 window.addEventListener("hashchange", () => { const h = address(); if (h && ready) visit(h); });
