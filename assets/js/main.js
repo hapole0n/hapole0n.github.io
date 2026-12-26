@@ -13,6 +13,7 @@ import { openLock } from "./apps/lock.js";
 import { openEar } from "./apps/ear.js";
 import { openRoom } from "./apps/room.js";
 import { openPaint } from "./apps/paint.js";
+import { openGuestbook } from "./apps/guestbook.js";
 import { openRadar } from "./apps/radar.js";
 import { openMotor } from "./apps/motor.js";
 import { openPlayer } from "./apps/player.js";
@@ -52,7 +53,7 @@ const FIRST = ["home", "player", "photo", "list"];
 
 /** Every program of the page: id, icon, name under the shortcut, how to open it. */
 const PROGRAMS = [
-  ["bcm", "bcm", () => "bcm stand", (c) => openBcm(c)], ["lock", "lock", () => "lock.exe", (c) => openLock(c)], ["ear", "wave", () => "drone ear", (c) => openEar(c)], ["room", "lamp", () => "room.exe", (c) => openRoom(c)], ["paint", "paint", () => "Paint", (c) => openPaint(c)],
+  ["bcm", "bcm", () => "bcm stand", (c) => openBcm(c)], ["lock", "lock", () => "lock.exe", (c) => openLock(c)], ["ear", "wave", () => "drone ear", (c) => openEar(c)], ["room", "lamp", () => "room.exe", (c) => openRoom(c)], ["paint", "paint", () => "Paint", (c) => openPaint(c)], ["guestbook", "guests", () => t("guestbook"), (c) => openGuestbook(c)],
   ["aes", "key", () => "power attack", (c) => openAes(c)], ["arm", "robot", () => "arm.exe", (c) => openArm(c)], ["radar", "radar", () => "drone radar", (c) => openRadar(c)], ["motor", "motor", () => "motor.exe", (c) => openMotor(c)],
   ["player", "player", () => t("video"), (c) => openPlayer(c)],
 ];

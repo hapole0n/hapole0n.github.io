@@ -73,6 +73,19 @@ export const programs = {
     assert.equal((await file).suggestedFilename(), "capybara.png");
     for (const [colour, x, y] of [[27, 142, 46], [17, 26, 24], [10, 10, 120], [24, 100, 10], [8, 10, 90], [27, 165, 95], [4, 151, 27]]) { await page.locator(".toolbtn").nth(2).click(); await page.locator(".swatches button").nth(colour).click(); await page.mouse.click(...spot(x, y)); }
   },
+  async guestbook(page) {
+    await page.waitForFunction(() => /GitHub/.test(cebularz.wm.active.test.state().text)); // the test has no network, the window says so
+    const labels = [{ name: "guestbook" }, { name: "approved" }], answer = [{ labels, user: { login: "capybara" }, created_at: "2026-12-26T08:00:00Z", body: "### Message\n\nWarm water, good page. <img src=x onerror=window.bad=1><b>5 oranges</b>\n\n### Town\n\nWrocław" },
+      { labels: labels.slice(0, 1), user: { login: "spam" }, created_at: "2026-12-26T09:00:00Z", body: "### Message\n\nbuy" }];
+    const api = /^https:\/\/api\.github\.com/;
+    await page.context().route(api, (r) => r.fulfill({ json: answer }));
+    await page.evaluate(() => cebularz.wm.active.test.forget());
+    const s = await state(page);
+    assert.equal(s.items, 1);
+    assert.match(s.text, /<b>5 oranges<\/b>/); // text, not HTML
+    assert.ok(!s.text.includes("buy") && !(await page.evaluate(() => window.bad)));
+    await page.context().unroute(api);
+  },
   async aes(page) {
     await page.waitForFunction(() => cebularz.wm.active.test.state().n > 20);
   },

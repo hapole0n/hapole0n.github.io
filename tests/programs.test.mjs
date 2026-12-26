@@ -12,6 +12,7 @@ import { BUSES, LAMPS, ROCKERS, Stand } from "../assets/js/core/stand.js";
 import { Alarm, SIZE, Sounds, comb, fft, peaks, spectrum } from "../assets/js/core/ear.js";
 import { check, crc16, newLock, rows, uartBits, withCrc } from "../assets/js/core/lock.js";
 import { BLACK, COLOURS, Picture, WHITE, capybara } from "../assets/js/core/paint.js";
+import { clean, entries, formUrl } from "../assets/js/core/guests.js";
 import { LampBot } from "../assets/js/core/lamp-bot.js";
 import { NotUnderstood, change, light, newLamp, parse, settle } from "../assets/js/core/lamp.js";
 import { place } from "../assets/js/apps/hackathons.js";
@@ -265,4 +266,27 @@ test("every part of the capybara can be coloured alone", () => {
   capybara(p);
   const parts = { body: [86, 98, 3000, 9000], muzzle: [165, 95, 500, 1500], ear: [114, 49, 40, 200], orange: [142, 46, 300, 600], leaf: [151, 27, 20, 90], sun: [26, 24, 300, 500], sky: [100, 10, 5000, 16000], hill: [10, 90, 500, 2500], water: [10, 120, 5000, 8000] };
   for (const [name, [x, y, low, high]] of Object.entries(parts)) { const n = size(x, y); assert.ok(n > low && n < high, `${name}: ${n} pixels`); }
+});
+
+test("the guest book shows approved entries and nothing else", () => {
+  const issue = (labels, body, more = {}) => ({ labels: labels.map((name) => ({ name })), body, user: { login: "guest" }, created_at: "2026-12-26T10:00:00Z", ...more });
+  const good = "### Message\n\nGreetings <b>from</b> Kraków\n\n### Town\n\nKraków\n";
+  const list = entries([
+    issue(["guestbook", "approved"], good),
+    issue(["guestbook"], "### Message\n\nbuy my watches"),
+    issue(["approved"], "### Message\n\nsomething else"),
+    issue(["guestbook", "approved"], good, { pull_request: {} }),
+    issue(["guestbook", "approved"], "### Message\r\n\r\nline 1\r\nline 2\r\n\r\n### Town\r\n\r\n_No response_", { created_at: "2026-12-27T10:00:00Z" }),
+    issue(["guestbook", "approved"], null),
+  ]);
+  assert.deepEqual(list, [{ name: "guest", date: "2026-12-27", message: "line 1\nline 2", town: "" }, { name: "guest", date: "2026-12-26", message: "Greetings <b>from</b> Kraków", town: "Kraków" }]);
+  for (const x of [null, {}, { message: "API rate limit exceeded" }, [], [null]]) assert.deepEqual(entries(x), []);
+});
+test("the guest book takes pictures and hidden characters out of a text", () => {
+  assert.equal(clean("a ![x](https://e.vil/p.png) b<!-- hidden --><img src=x onerror=alert(1)>\u202e c"), "a  b  c");
+  assert.equal([...clean("ż".repeat(900))].length, 403);
+  const url = new URL(formUrl("Cześć & <hello>? #1"));
+  assert.deepEqual([url.origin + url.pathname, url.searchParams.get("template"), url.searchParams.get("message")], ["https://github.com/hapole0n/hapole0n.github.io/issues/new", "guestbook.yml", "Cześć & <hello>? #1"]);
+  const form = readFileSync(new URL(".github/ISSUE_TEMPLATE/guestbook.yml", root), "utf8");
+  for (const x of ["id: message", "label: Message", "label: Town", 'labels: ["guestbook"]']) assert.ok(form.includes(x), x);
 });

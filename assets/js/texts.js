@@ -29,6 +29,11 @@ export const TEXTS = {
       title: "capybara.bmp - Paint", canvas: "Drawing, 200 by 150 pixels", colour: "Colour", pencil: "Pencil", brush: "Brush", fill: "Fill with colour", line: "Line", box: "Box", eraser: "Eraser", undo: "Undo", capybara: "New capybara", blank: "Blank page", save: "Save as PNG", saved: "Saved. The capybara is grateful.",
       about: { pencil: "One pixel at a time.", brush: "A round brush, five pixels.", fill: "Pick a colour and click a part of the capybara.", line: "Press, pull, let go.", box: "From corner to corner.", eraser: "Back to white." },
     },
+    guestbook: "Guest book",
+    guests: {
+      loading: "Opening the book...", empty: "Nobody has signed yet. The first line is free.", offline: "The book lies on GitHub and I cannot reach it now. The rest of the page works without it.", retry: "Try again", write: "Your line, plain text", sign: "Sign on GitHub",
+      how: "I read every entry before it appears", count: (n) => (n === 1 ? "1 entry" : `${n} entries`),
+    },
     room: {
       room: "A room at night with a window, a cat in an armchair and a lamp", write: "Write to the lamp", send: "Send", same: "same grammar as telegram-lamp-bot", privacy: "everything happens on this page",
       chips: ["on", "off", "brightness 40", "#ffb347", "party", "fire", "rainbow", "10% over 5 seconds", "sunset in 10 seconds"],
@@ -54,7 +59,7 @@ export const TEXTS = {
       about: { brake: "brake pedal", wheel: "wheel buttons", counter: "two counters", unknown: "not identified", lamps: "state of the lamps", speed: "speed", yaw: "yaw rate", wheels: "wheels", battery: "battery", warning: "warning lamps", engine: "engine", ground: "wheel speed" },
       fields: { SOF: "start of the frame", ID: "identifier", CTRL: "control bit", DLC: "number of bytes", D: "data byte", CRC: "checksum", ACK: "somebody has heard it", END: "end of the frame" },
     },
-    programs: { bcm: "the panel of my thesis with a CAN bus", arm: "a robot arm sorts trash, alone or with your mouse", lock: "read bits from a wave and open four locks", ear: "hears a drone in a spectrogram, also with your microphone", room: "write to a lamp and watch the cat", paint: "28 colours and a capybara", aes: "reads a secret back from the power consumption", radar: "four microphones find a drone", motor: "a DC motor with three controllers", player: "33 films" },
+    programs: { bcm: "the panel of my thesis with a CAN bus", arm: "a robot arm sorts trash, alone or with your mouse", lock: "read bits from a wave and open four locks", ear: "hears a drone in a spectrogram, also with your microphone", room: "write to a lamp and watch the cat", paint: "28 colours and a capybara", guestbook: "leave a line, it is kept on GitHub", aes: "reads a secret back from the power consumption", radar: "four microphones find a drone", motor: "a DC motor with three controllers", player: "33 films" },
     aboutTitle: "About", copy: "Copy", copied: "Address copied", mail: "Mail", site: "Site", language: "Polski", shut: "Shut down", bye: "You can close this tab now.\nClick to start again.",
     colFew: "125 colours", next: "next", position: "position",
     sorted: "sorted", wrong: "wrong", armAuto: "The arm works alone. Take over: move the pointer over it.", armManual: "Press to close the gripper, let go over the right bin.",
@@ -95,6 +100,11 @@ export const TEXTS = {
       title: "kapibara.bmp - Paint", canvas: "Rysunek, 200 na 150 pikseli", colour: "Kolor", pencil: "Ołówek", brush: "Pędzel", fill: "Wypełnij kolorem", line: "Linia", box: "Prostokąt", eraser: "Gumka", undo: "Cofnij", capybara: "Nowa kapibara", blank: "Czysta kartka", save: "Zapisz PNG", saved: "Zapisane. Kapibara dziękuje.",
       about: { pencil: "Piksel po pikselu.", brush: "Okrągły pędzel, pięć pikseli.", fill: "Wybierz kolor i kliknij część kapibary.", line: "Naciśnij, przeciągnij, puść.", box: "Od rogu do rogu.", eraser: "Z powrotem na biało." },
     },
+    guestbook: "Księga gości",
+    guests: {
+      loading: "Otwieram księgę...", empty: "Nikt się jeszcze nie wpisał. Pierwsza linijka jest wolna.", offline: "Księga leży na GitHubie i teraz nie mogę do niej sięgnąć. Reszta strony działa bez niej.", retry: "Spróbuj ponownie", write: "Twój wpis, zwykły tekst", sign: "Wpisz się na GitHubie",
+      how: "Czytam każdy wpis, zanim się pojawi", count: (n) => (n === 1 ? "1 wpis" : n % 10 > 1 && n % 10 < 5 && (n % 100 < 12 || n % 100 > 14) ? `${n} wpisy` : `${n} wpisów`),
+    },
     room: {
       room: "Pokój nocą z oknem, kotem na fotelu i lampą", write: "Napisz do lampy", send: "Wyślij", same: "gramatyka jak w telegram-lamp-bot", privacy: "wszystko dzieje się na tej stronie",
       chips: ["włącz", "zgaś", "jasność 40", "#ffb347", "impreza", "ogień", "tęcza", "10% przez 5 sekund", "zachód za 10 sekund"],
@@ -120,7 +130,7 @@ export const TEXTS = {
       about: { brake: "pedał hamulca", wheel: "kierownica", counter: "dwa liczniki", unknown: "nierozpoznana", lamps: "stan lamp", speed: "prędkość", yaw: "obrót auta", wheels: "koła", battery: "akumulator", warning: "kontrolki", engine: "silnik", ground: "prędkość kół" },
       fields: { SOF: "początek ramki", ID: "identyfikator", CTRL: "bit sterujący", DLC: "liczba bajtów", D: "bajt danych", CRC: "suma kontrolna", ACK: "ktoś to usłyszał", END: "koniec ramki" },
     },
-    programs: { bcm: "panel z mojej pracy inżynierskiej i magistrala CAN", arm: "ramię robota sortuje śmieci, samo albo pod Twoją myszką", lock: "odczytaj bity z przebiegu i otwórz cztery zamki", ear: "słyszy drona w spektrogramie, także Twoim mikrofonem", room: "napisz do lampy i popatrz na kota", paint: "28 kolorów i kapibara", aes: "odczytuje sekret z poboru mocy", radar: "cztery mikrofony znajdują drona", motor: "silnik prądu stałego z trzema regulatorami", player: "33 filmy" },
+    programs: { bcm: "panel z mojej pracy inżynierskiej i magistrala CAN", arm: "ramię robota sortuje śmieci, samo albo pod Twoją myszką", lock: "odczytaj bity z przebiegu i otwórz cztery zamki", ear: "słyszy drona w spektrogramie, także Twoim mikrofonem", room: "napisz do lampy i popatrz na kota", paint: "28 kolorów i kapibara", guestbook: "zostaw wpis, leży na GitHubie", aes: "odczytuje sekret z poboru mocy", radar: "cztery mikrofony znajdują drona", motor: "silnik prądu stałego z trzema regulatorami", player: "33 filmy" },
     aboutTitle: "O mnie", copy: "Kopiuj", copied: "Adres skopiowany", mail: "Poczta", site: "Strona", language: "English", shut: "Zamknij system", bye: "Możesz zamknąć tę kartę.\nKliknij, żeby zacząć od nowa.",
     colFew: "125 kolorów", next: "następny", position: "pozycja",
     sorted: "posortowane", wrong: "błędy", armAuto: "Ramię pracuje samo. Najedź na nie, żeby przejąć stery.", armManual: "Naciśnij, żeby zamknąć chwytak. Puść nad właściwym koszem.",
