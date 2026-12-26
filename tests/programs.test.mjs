@@ -9,6 +9,7 @@ import { TEXTS, THEMES } from "../assets/js/texts.js";
 import { CLIPS, DRAWINGS, HACKATHONS, JOBS, PHOTOS, WORKS } from "../assets/js/things.js";
 import { crc15, frameBits, hex, readFrame } from "../assets/js/core/can.js";
 import { BUSES, LAMPS, ROCKERS, Stand } from "../assets/js/core/stand.js";
+import { check, crc16, newLock, rows, uartBits, withCrc } from "../assets/js/core/lock.js";
 import { place } from "../assets/js/apps/hackathons.js";
 
 const root = new URL("../", import.meta.url), has = (p) => existsSync(new URL(p, root));
@@ -146,4 +147,30 @@ test("the turn signals blink 1.53 times a second and shine for 46 % of the time"
 test("the first bytes of 0F1 are the four that the monitor of the stand showed", () => {
   const f = BUSES[0].frames[0];
   assert.deepEqual([0, 1, 2, 3].map((n) => hex(f.data(n)[0])).sort(), ["8D", "99", "A5", "B1"]);
+});
+
+test("the lock speaks the same UART, SPI, CAN and Modbus as the repository bus-lock", () => {
+  for (const v of vectors("lock").locks) {
+    assert.equal(uartBits(parseInt(v.uart.key, 16), v.uart.line.split(" ")[1][1]).join(""), v.uart.wire);
+    assert.equal(rows({ kind: "spi", key: parseInt(v.spi.key, 16) })[0].bits.map((b) => b.bit).join(""), v.spi.wire);
+    for (const f of [v.can.knock, v.can.key]) {
+      const [id, data] = f.frame.split("#"), w = frameBits(id, bytes(data));
+      assert.equal(w.map((b) => b.bit).join("").slice(0, f.wire.length), f.wire);
+      assert.deepEqual(w.map((b, i) => (b.stuffed ? i : -1)).filter((i) => i >= 0), f.stuffed);
+    }
+    for (const x of [v.modbus.question, v.modbus.answer]) assert.deepEqual(withCrc(bytes(x).slice(0, -2)), bytes(x));
+  }
+  assert.equal(crc16([...new TextEncoder().encode("123456789")]), 0x4b37);
+});
+test("2,000 random locks: the bits on the screen give the key, and only the key opens", () => {
+  for (let n = 0; n < 2000; n++) for (const L of newLock()) {
+    const list = rows(L).map((r) => r.bits.filter((b) => b.data && !b.stuffed).map((b) => b.bit)), down = L.kind === "uart" || L.kind === "modbus";
+    const key = list.map((b) => { assert.equal(b.length, 8); return parseInt((down ? b.reverse() : b).join(""), 2).toString(16).padStart(2, "0"); }).join("");
+    assert.equal(check(L, "0x" + key.toUpperCase()), "open");
+    assert.notEqual(check(L, key.replace(/.$/, (c) => (c === "0" ? "1" : "0"))), "open");
+    if (L.kind === "can") assert.ok(rows(L)[0].bits.length <= 13 && rows(L)[0].bits.some((b) => b.stuffed && b.data));
+  }
+});
+test("the lock names the usual mistakes", () => {
+  assert.deepEqual([check({ kind: "uart", key: 0x5c }, "3A"), check({ kind: "uart", key: 0x5c }, "A3"), check({ kind: "uart", key: 0x5c }, "5"), check({ kind: "modbus", key: 0x1234 }, "3412")], ["backwards", "inverted", "form", "swapped"]);
 });

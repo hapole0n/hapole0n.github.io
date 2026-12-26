@@ -18,6 +18,23 @@ export const programs = {
     assert.deepEqual([s.lit.includes("L2"), s.lamps[1]], [false, 2]);
     assert.match(s.text, /L2/);
   },
+  async lock(page) {
+    await page.locator(".lock .field").fill("00");
+    await page.locator(".lock form .btn").nth(0).click();
+    assert.equal((await state(page)).level, 0);
+    for (let level = 0; level < 4; level++) { // read the bits as a visitor does, with taps
+      const taps = await page.evaluate(() => [...document.querySelectorAll(".lock button.bit")].length);
+      assert.ok(taps >= 8);
+      if (level === 3) break;
+      const L = await page.evaluate((k) => cebularz.wm.active.test.lock()[k], level);
+      await page.locator(".lock button.bit").first().click();
+      await page.locator(".lock .field").fill(L.key.toString(16).padStart(2, "0"));
+      await page.keyboard.press("Enter");
+      assert.equal((await state(page)).level, level + 1);
+    }
+    await page.locator(".lock form .btn").nth(2).click(); // solve it for me
+    await page.waitForFunction(() => cebularz.wm.active.test.state().over, null, { timeout: 15000 });
+  },
   async aes(page) {
     await page.waitForFunction(() => cebularz.wm.active.test.state().n > 20);
   },
