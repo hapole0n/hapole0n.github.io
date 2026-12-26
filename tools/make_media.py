@@ -44,7 +44,7 @@ CLIPS = {  # name: frames per second, [(file, start, seconds, crop)] or the name
     "two_am": (10, [("N2_*", 0, 3.7, S)]),
     "night": (10, [("V51.mp4", 0, 6.9, {})]),
     "model": (24, [("DDDS_orbit.mp4", 0, 12, dict(eq="contrast=1", denoise="null", ostrosc=0))]),  # a 3D model, sharp and clean as it is
-    "spectrogram": (10, [("V90_krakow_czysty.mp4", 0, 3.0, S)]),
+    "spectrogram": (6, [("V90_krakow_czysty.mp4", 1.1, 3.2, dict(cx=.55, cy=1.0, zoom=1.9, wolniej=1.7, **S))]),  # only the plot: before 1.1 s the editor around it is in the picture
     "map": (10, [("N11_krakow_mapa_czysta.mp4", 0, 3.7, S)]),
     "krakow": (10, [("V91_krakow_czysty.mp4", 0, 3.4, dict(wolniej=1.3, **S))]),
     "capybara": (10, [("N3_*", 0, 3.6, dict(cx=.5, cy=1.0, zoom=1.16, **S))]),
@@ -63,6 +63,7 @@ CODER = {"model": ("-crf", "25", "-aq-mode", "3")}  # fog needs more bits than p
 HIDE = {"tampere-award": (.262, .265, .307, .33)}   # a code on a poster, painted over, after the crop
 FINE = 93                             # quality of the renders: fog shows every step of a coarse picture
 BIG = {"ddds-exploded": 2000}          # pictures with words keep more pixels, the page opens them large
+MODEL = "../repos/ddds/docs/model"     # the renders with the words "3D model: planned, not built yet" in the picture
 PHOTOS = {  # name: file, crop as fractions left, top, right, bottom
     "rzeszow-team": ("uczelnia/rzeszow_1*",), "rzeszow-pitch": ("uczelnia/rzeszow_2*", 0, 0, .655, 1), "rzeszow-hall": ("uczelnia/rzeszow_4*",), "rzeszow-radar": ("webp/049_*", 0, 0, 1, .86),
     "rzeszow-night": ("webp/051_*",),
@@ -77,7 +78,8 @@ PHOTOS = {  # name: file, crop as fractions left, top, right, bottom
     "stage": ("webp/002_*",), "hacknation-lectern": ("webp/000_*",), "hacknation-mascot": ("webp/004_*",), "hacknation-hall": ("webp/005_*",),
     "bcm-lamps": ("webp/068_*",), "bcm-can": ("webp/061_*",), "bcm-panel": ("webp/057_*",), "bcm-wiring": ("webp/059_*",), "bcm-scope": ("webp/101_*",), "bcm-first": ("webp/080_*", 0, 0, 1, .60),
     "bcm-interface": ("webp/065_*",), "bcm-night": ("webp/063_*",),
-    "ddds-box": ("ddds_3d/DDDS_enclosure.png",), "ddds-exploded": ("ddds_3d/DDDS_exploded.png",), "ddds-post": ("ddds_3d/DDDS_sunrise.png",), "ddds-microphones": ("ddds_3d/DDDS_microphones.png",),
+    "ddds-post": ("ddds_3d/DDDS_sunrise.png",),
+    "ddds-box": (f"{MODEL}/model-enclosure.webp",), "ddds-exploded": (f"{MODEL}/model-exploded.webp",), "ddds-microphones": (f"{MODEL}/model-microphones.webp",),
     "launchpads": ("webp/092_*",), "tesla-coil": ("mail/tesla_1*",), "tesla-team": ("mail/tesla_2*",), "motor-team": ("mail/bldc_1*",), "drone": ("webp/107_*",),
     "energetics": ("energetics_2025_trybuna.jpg",), "prive-stand": ("uczelnia/prive_2*",), "prive-car": ("uczelnia/prive_3*",), "prive-team": ("uczelnia/prive_1*",),
     "aes": ("projekty/aes.png",), "motor": ("projekty/silnik.png",), "skin": ("projekty/kora.png",), "petryk": ("projekty/zajac.png",), "lamp": ("projekty/lampa.png",), "games": ("projekty/gry.png",),
@@ -136,7 +138,7 @@ def photos(only=()):
             im.paste(im.crop(b).resize((3, 3), Image.BOX).resize((b[2] - b[0], b[3] - b[1]), Image.BICUBIC), b)
         small = ImageOps.fit(im, (144, 108), Image.LANCZOS, centering=(.5, .4))
         im.thumbnail((BIG.get(name, 1200),) * 2, Image.LANCZOS)
-        im.save(out / f"{name}.webp", quality=FINE if pattern.startswith("ddds_3d/") else 78, method=6)
+        im.save(out / f"{name}.webp", quality=FINE if pattern.startswith(("ddds_3d/", MODEL)) else 78, method=6)
         small.save(out / f"{name}-t.webp", quality=70, method=6)
         print(name, im.size, (out / f"{name}.webp").stat().st_size // 1024, "KB", flush=True)
 
