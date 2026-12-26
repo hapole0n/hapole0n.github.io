@@ -1,18 +1,124 @@
 [
  {
-  "id": "trashdrop",
-  "repo": "trashdrop",
-  "name": "TrashDrop",
+  "repo": "bus-lock",
   "short": null,
+  "app": null,
+  "clip": null,
+  "id": "bus-lock",
+  "name": "Bus Lock",
+  "icon": "lock",
+  "themes": [
+   "security",
+   "robots",
+   "study"
+  ],
+  "date": "11.2026",
+  "en": {
+   "line": "A lock with four levels, opened by reading voltages.",
+   "text": "A lock with four levels, UART, SPI, CAN and Modbus RTU, that I first opened in class on two TI LaunchPad boards and then built again in software. Decoders start from raw samples, a solver opens the lock, and you can play it in the terminal.",
+   "facts": [
+    [
+     "Random locks opened",
+     "2,400 of 2,400"
+    ],
+    [
+     "Recordings of real devices",
+     "sigrok, 4 protocols"
+    ],
+    [
+     "Tests",
+     "448"
+    ]
+   ],
+   "number": "2,400 of 2,400 random locks opened, 448 tests"
+  },
+  "pl": {
+   "line": "Zamek o czterech poziomach, otwierany przez odczyt napięć.",
+   "text": "Zamek o czterech poziomach: UART, SPI, CAN i Modbus RTU. Najpierw otworzyliśmy go na zajęciach na dwóch płytkach TI LaunchPad, potem zbudowałem go jeszcze raz w programie. Dekodery zaczynają od surowych próbek, solver otwiera zamek, a w terminalu można zagrać samemu.",
+   "facts": [
+    [
+     "Otwarte losowe zamki",
+     "2400 z 2400"
+    ],
+    [
+     "Nagrania prawdziwych urządzeń",
+     "sigrok, 4 protokoły"
+    ],
+    [
+     "Testy",
+     "448"
+    ]
+   ],
+   "number": "otwarte 2400 z 2400 losowych zamków, 448 testów"
+  },
+  "banner": "https://raw.githubusercontent.com/hapole0n/bus-lock/main/docs/assets/banner.webp"
+ },
+ {
+  "repo": "npz-zmiany-skorne",
+  "short": null,
+  "app": null,
+  "clip": null,
+  "id": "npz-zmiany-skorne",
+  "name": "Skin lesions",
+  "icon": "skin",
+  "themes": [
+   "data",
+   "study"
+  ],
+  "date": "12.2026",
+  "en": {
+   "line": "Five kinds of skin lesions told apart by texture.",
+   "text": "Five kinds of skin lesions on images from the ISIC Archive, told apart only by features of texture. 43.1 % of the test images are named correctly, guessing gives 20 %. A course project with Illia Lipsha, not a medical device.",
+   "facts": [
+    [
+     "Test set",
+     "43.1 % correct"
+    ],
+    [
+     "Guessing",
+     "20 %"
+    ],
+    [
+     "Team",
+     "2 people"
+    ]
+   ],
+   "number": "43.1 % on the test set, guessing gives 20 %"
+  },
+  "pl": {
+   "line": "Pięć rodzajów zmian skórnych rozpoznawanych po teksturze.",
+   "text": "Pięć rodzajów zmian skórnych na obrazach z ISIC Archive, rozpoznawanych tylko po cechach tekstury. Model poprawnie nazywa 43,1 % obrazów testowych, zgadywanie daje 20 %. Projekt na zajęcia z Illią Lipshą, nie wyrób medyczny.",
+   "facts": [
+    [
+     "Zbiór testowy",
+     "43,1 % trafień"
+    ],
+    [
+     "Zgadywanie",
+     "20 %"
+    ],
+    [
+     "Zespół",
+     "2 osoby"
+    ]
+   ],
+   "number": "43,1 % na zbiorze testowym, zgadywanie daje 20 %"
+  },
+  "banner": "https://raw.githubusercontent.com/hapole0n/npz-zmiany-skorne/main/docs/assets/banner.webp"
+ },
+ {
+  "repo": "trashdrop",
+  "short": null,
+  "app": "arm",
+  "clip": "spectacles",
+  "id": "trashdrop",
+  "name": "TrashDrop",
   "icon": "robot",
   "themes": [
    "robots",
    "product"
   ],
   "date": "09.2026",
-  "app": "arm",
-  "clip": "spectacles",
-  "banner": "https://raw.githubusercontent.com/hapole0n/trashdrop/main/docs/assets/banner.gif",
   "en": {
    "line": "Pinch the air, and a robot arm follows your hand.",
    "text": "Pinch the air, and a robot arm follows your hand. Snap Spectacles steer a reBot arm and two SO-101 arms, a camera and a classifier sort bottles, cans and paper. Built in two days at Alien Bazaar in Warsaw, 4th place of 20 teams.",
@@ -29,7 +135,8 @@
      "Team",
      "5 people"
     ]
-   ]
+   ],
+   "number": "4th place of 20 teams, 476 tests"
   },
   "pl": {
    "line": "Ściśnij palce w powietrzu, a ramię robota pójdzie za ręką.",
@@ -47,75 +154,69 @@
      "Zespół",
      "5 osób"
     ]
-   ]
-  }
+   ],
+   "number": "4. miejsce z 20 zespołów, 476 testów"
+  },
+  "banner": "https://raw.githubusercontent.com/hapole0n/trashdrop/main/docs/assets/banner.webp"
  },
  {
-  "id": "bus-lock",
-  "repo": "bus-lock",
-  "name": "Bus Lock",
+  "repo": "hacknation_2026_bydgoszcz_cebularz_team",
   "short": null,
-  "icon": "lock",
-  "themes": [
-   "security",
-   "robots",
-   "study"
-  ],
-  "date": "11.2026",
   "app": null,
   "clip": null,
-  "banner": "https://raw.githubusercontent.com/hapole0n/bus-lock/main/docs/assets/banner.gif",
+  "id": "hacknation_2026_bydgoszcz_cebularz_team",
+  "name": "KROPKA",
+  "icon": "kropka",
+  "themes": [
+   "product",
+   "security"
+  ],
+  "date": "11.2026",
   "en": {
-   "line": "A lock with four levels, opened by reading voltages.",
-   "text": "A lock with four levels, UART, SPI, CAN and Modbus RTU, that I first opened in class on two TI LaunchPad boards and then built again in software. Decoders start from raw samples, a solver opens the lock, and you can play it in the terminal.",
+   "line": "KROPKA finds who published a crypto address.",
+   "text": "A web program from HackNation 2026 in Bydgoszcz. It reads public sources, takes crypto addresses out of them and scores every link between a person and an address, with the reasons.",
    "facts": [
     [
-     "Random locks opened",
-     "2,400 of 2,400"
+     "Event",
+     "HackNation, 21-22.11.2026"
     ],
     [
-     "Recordings of real devices",
-     "sigrok, 4 protocols"
-    ],
-    [
-     "Tests",
-     "399"
+     "Team",
+     "solo"
     ]
-   ]
+   ],
+   "number": "solo, HackNation 2026"
   },
   "pl": {
-   "line": "Zamek o czterech poziomach, otwierany przez odczyt napięć.",
-   "text": "Zamek o czterech poziomach: UART, SPI, CAN i Modbus RTU. Najpierw otworzyliśmy go na zajęciach na dwóch płytkach TI LaunchPad, potem zbudowałem go jeszcze raz w programie. Dekodery zaczynają od surowych próbek, solver otwiera zamek, a w terminalu można zagrać samemu.",
+   "line": "KROPKA ustala, kto opublikował adres kryptowalutowy.",
+   "text": "Program webowy z HackNation 2026 w Bydgoszczy. Czyta jawne źródła, wyciąga z nich adresy kryptowalutowe i ocenia każde powiązanie osoby z adresem, razem z uzasadnieniem.",
    "facts": [
     [
-     "Otwarte losowe zamki",
-     "2400 z 2400"
+     "Wydarzenie",
+     "HackNation, 21-22.11.2026"
     ],
     [
-     "Nagrania prawdziwych urządzeń",
-     "sigrok, 4 protokoły"
-    ],
-    [
-     "Testy",
-     "399"
+     "Zespół",
+     "solo"
     ]
-   ]
-  }
+   ],
+   "number": "solo, HackNation 2026"
+  },
+  "banner": "https://raw.githubusercontent.com/hapole0n/hacknation_2026_bydgoszcz_cebularz_team/main/docs/assets/banner.webp"
  },
  {
-  "id": "motor-control-labs",
   "repo": "motor-control-labs",
-  "name": "Motor control",
   "short": null,
+  "app": "motor",
+  "clip": null,
+  "id": "motor-control-labs",
+  "name": "Motor control",
   "icon": "motor",
   "themes": [
    "robots",
    "study"
   ],
   "date": "12.2026",
-  "app": "motor",
-  "clip": null,
-  "banner": "https://raw.githubusercontent.com/hapole0n/motor-control-labs/main/docs/assets/banner.gif",
   "en": {
    "line": "A DC motor, an H bridge and three controllers in cascade.",
    "text": "A DC motor, an H bridge and three controllers in cascade, simulated in C with every switching of the transistors. The new model lies on the curves of my Simulink reports from 2024 and found a mistake in one of them.",
@@ -132,7 +233,8 @@
      "Tests",
      "47"
     ]
-   ]
+   ],
+   "number": "100 rad/s in 0.13 s, at most 30 A"
   },
   "pl": {
    "line": "Silnik prądu stałego, mostek H i trzy regulatory w kaskadzie.",
@@ -150,65 +252,122 @@
      "Testy",
      "47"
     ]
-   ]
-  }
+   ],
+   "number": "100 rad/s w 0,13 s, najwyżej 30 A"
+  },
+  "banner": "https://raw.githubusercontent.com/hapole0n/motor-control-labs/main/docs/assets/banner.gif"
  },
  {
-  "id": "beamer-theme-desktop95",
-  "repo": "beamer-theme-desktop95",
-  "name": "Beamer theme Desktop 95",
+  "repo": "npz-tekstury-kylberg",
   "short": null,
-  "icon": "slides",
-  "themes": [
-   "product"
-  ],
-  "date": "12.2026",
   "app": null,
   "clip": null,
-  "banner": "https://raw.githubusercontent.com/hapole0n/beamer-theme-desktop95/main/docs/assets/banner.gif",
+  "id": "npz-tekstury-kylberg",
+  "name": "Textures",
+  "icon": "texture",
+  "themes": [
+   "data",
+   "study"
+  ],
+  "date": "12.2026",
   "en": {
-   "line": "A LaTeX theme that turns slides into a desktop from 1995.",
-   "text": "A Beamer theme that turns every slide into a desktop from 1995: windows, menus, a taskbar with the agenda, dialogs, terminals and 47 pixel icons. I use it for my talks at the university.",
+   "line": "Ten materials, from rice to granite, told apart by texture.",
+   "text": "Ten materials from the Kylberg texture dataset, from rice and lentils to sand and granite, with features of texture measured on 1,600 images. A course project with Illia Lipsha.",
    "facts": [
     [
-     "Engines",
-     "pdfLaTeX, XeLaTeX, LuaLaTeX"
+     "Classes",
+     "10"
     ],
     [
-     "Tests",
-     "9"
+     "Images",
+     "1,600"
+    ],
+    [
+     "Team",
+     "2 people"
     ]
-   ]
+   ],
+   "number": "10 classes, 1,600 images"
   },
   "pl": {
-   "line": "Motyw LaTeX, który zamienia slajdy w pulpit z 1995 roku.",
-   "text": "Motyw Beamera, który zamienia każdy slajd w pulpit z 1995 roku: okna, menu, pasek zadań z planem prezentacji, okna dialogowe, terminale i 47 pikselowych ikon. Używam go na uczelni.",
+   "line": "Dziesięć materiałów, od ryżu po granit, rozpoznawanych po teksturze.",
+   "text": "Dziesięć materiałów z bazy Kylberg, od ryżu i soczewicy po piasek i granit, z cechami tekstury zmierzonymi na 1600 obrazach. Projekt na zajęcia z Illią Lipshą.",
    "facts": [
     [
-     "Silniki",
-     "pdfLaTeX, XeLaTeX, LuaLaTeX"
+     "Klasy",
+     "10"
     ],
     [
-     "Testy",
-     "9"
+     "Obrazy",
+     "1600"
+    ],
+    [
+     "Zespół",
+     "2 osoby"
     ]
-   ]
-  }
+   ],
+   "number": "10 klas, 1600 obrazów"
+  },
+  "banner": "https://raw.githubusercontent.com/hapole0n/npz-tekstury-kylberg/main/docs/assets/banner.gif"
  },
  {
-  "id": "java-swing-games",
-  "repo": "java-swing-games",
-  "name": "Desktop Games",
+  "repo": "cbsa_2026_docker_lab_pollub",
   "short": null,
+  "app": null,
+  "clip": null,
+  "id": "cbsa_2026_docker_lab_pollub",
+  "name": "Security lab",
+  "icon": "container",
+  "themes": [
+   "security",
+   "study"
+  ],
+  "date": "12.2026",
+  "en": {
+   "line": "A security lab in Docker: targets, scanners, a report.",
+   "text": "A closed laboratory in Docker containers: systems with holes left in on purpose, Kali Linux and the Greenbone scanner. The report, in Polish, explains what was found and how to defend against it.",
+   "facts": [
+    [
+     "Report",
+     "24 pages, in Polish"
+    ],
+    [
+     "Open ports found on Metasploitable2",
+     "21"
+    ]
+   ],
+   "number": "24 pages of report"
+  },
+  "pl": {
+   "line": "Laboratorium bezpieczeństwa w Dockerze: cele, skanery, sprawozdanie.",
+   "text": "Wydzielone laboratorium w kontenerach Dockera: systemy celowo pozbawione zabezpieczeń, Kali Linux i skaner Greenbone. Sprawozdanie wyjaśnia, co udało się znaleźć i jak się przed tym bronić.",
+   "facts": [
+    [
+     "Sprawozdanie",
+     "24 strony"
+    ],
+    [
+     "Otwarte porty na Metasploitable2",
+     "21"
+    ]
+   ],
+   "number": "24 strony sprawozdania"
+  },
+  "banner": "https://raw.githubusercontent.com/hapole0n/cbsa_2026_docker_lab_pollub/main/docs/assets/banner.gif"
+ },
+ {
+  "repo": "java-swing-games",
+  "short": null,
+  "app": null,
+  "clip": null,
+  "id": "java-swing-games",
+  "name": "Desktop Games",
   "icon": "joystick",
   "themes": [
    "study",
    "product"
   ],
   "date": "06.2025",
-  "app": null,
-  "clip": null,
-  "banner": "https://raw.githubusercontent.com/hapole0n/java-swing-games/main/docs/assets/banner.gif",
   "en": {
    "line": "Five Java programs on one desktop, each can play itself.",
    "text": "Five small Java programs from class in 2025, written again on one desktop: a sliding puzzle that solves itself in the fewest moves, a matching game, a picture that knows the time to the next corner, a runner and a calculator with repeating decimals.",
@@ -221,7 +380,8 @@
      "Tests",
      "40, without a display"
     ]
-   ]
+   ],
+   "number": "the shortest solutions of the 15 puzzle, 40 tests"
   },
   "pl": {
    "line": "Pięć programów w Javie na jednym pulpicie, każdy umie grać sam.",
@@ -235,7 +395,53 @@
      "Testy",
      "40, bez ekranu"
     ]
-   ]
-  }
+   ],
+   "number": "najkrótsze rozwiązania piętnastki, 40 testów"
+  },
+  "banner": "https://raw.githubusercontent.com/hapole0n/java-swing-games/main/docs/assets/banner.gif"
+ },
+ {
+  "repo": "beamer-theme-desktop95",
+  "short": null,
+  "app": null,
+  "clip": null,
+  "id": "beamer-theme-desktop95",
+  "name": "Beamer theme Desktop 95",
+  "icon": "slides",
+  "themes": [
+   "product"
+  ],
+  "date": "12.2026",
+  "en": {
+   "line": "A LaTeX theme that turns slides into a desktop from 1995.",
+   "text": "A Beamer theme that turns every slide into a desktop from 1995: windows, menus, a taskbar with the agenda, dialogs, terminals and 47 pixel icons. I use it for my talks at the university.",
+   "facts": [
+    [
+     "Engines",
+     "pdfLaTeX, XeLaTeX, LuaLaTeX"
+    ],
+    [
+     "Tests",
+     "9"
+    ]
+   ],
+   "number": "47 icons, three LaTeX engines"
+  },
+  "pl": {
+   "line": "Motyw LaTeX, który zamienia slajdy w pulpit z 1995 roku.",
+   "text": "Motyw Beamera, który zamienia każdy slajd w pulpit z 1995 roku: okna, menu, pasek zadań z planem prezentacji, okna dialogowe, terminale i 47 pikselowych ikon. Używam go na uczelni.",
+   "facts": [
+    [
+     "Silniki",
+     "pdfLaTeX, XeLaTeX, LuaLaTeX"
+    ],
+    [
+     "Testy",
+     "9"
+    ]
+   ],
+   "number": "47 ikon, trzy silniki LaTeX"
+  },
+  "banner": "https://raw.githubusercontent.com/hapole0n/beamer-theme-desktop95/main/docs/assets/banner.gif"
  }
 ]
