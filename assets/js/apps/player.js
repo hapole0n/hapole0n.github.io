@@ -1,8 +1,8 @@
-// Plays small films and reduces them to 125 colours while they run, the way a video window looked in 1995.
-import { el } from "../wm.js";
+// The film window. Films are shown sharp; the button with 125 colours reduces them while they run, the way a video window looked in 1995.
+import { el, img } from "../wm.js";
 import { Pix, loop } from "../pix.js";
 
-const W = 336, H = 252;
+const W = 402, H = 273;
 const BAYER = [0, 32, 8, 40, 2, 34, 10, 42, 48, 16, 56, 24, 50, 18, 58, 26, 12, 44, 4, 36, 14, 46, 6, 38, 60, 28, 52, 20, 62, 30, 54, 22,
   3, 35, 11, 43, 1, 33, 9, 41, 51, 19, 59, 27, 49, 17, 57, 25, 15, 47, 7, 39, 13, 45, 5, 37, 63, 31, 55, 23, 61, 29, 53, 21];
 const STEP = 51; // six levels
@@ -16,53 +16,74 @@ export function reduce(data, w, h) {
   }
 }
 
-const glyph = { play: "M2 0h1v1h1v1h1v1h1v1h1v1h-1v1h-1v1h-1v1h-1v1h-1z", pause: "M1 0h2v9h-2zM5 0h2v9h-2z", next: "M1 0h1v1h1v1h1v1h1v1h1V0h1v9h-1V5h-1v1h-1v1h-1v1h-1v1h-1z" };
-const sign = (k) => el("span", { html: `<svg width="9" height="9" shape-rendering="crispEdges"><path d="${glyph[k]}"/></svg>`, style: { lineHeight: 0 } });
+const glyph = { play: "M2 0h1v1h1v1h1v1h1v1h1v1h-1v1h-1v1h-1v1h-1v1h-1z", pause: "M1 0h2v9h-2zM5 0h2v9h-2z", next: "M1 0h1v1h1v1h1v1h1v1h1V0h1v9h-1V5h-1v1h-1v1h-1v1h-1v1h-1z", back: "M7 0h-1v1h-1v1h-1v1h-1v1h-1V0h-1v9h1V5h1v1h1v1h1v1h1v1h1z" };
+export const sign = (k) => el("span", { html: `<svg width="9" height="9" shape-rendering="crispEdges"><path d="${glyph[k]}"/></svg>`, style: { lineHeight: 0 } });
+const thumb = () => matchMedia("(pointer: coarse)").matches; // larger buttons, see the end of desktop.css
+/** Height of the player for a width: picture, title bar, buttons, two lines of text. */
+export const playerHeight = (w) => Math.round((w - 12) * H / W) + (thumb() ? 111 : 91);
 
-export function openPlayer(ctx, first = "arm") {
+export function openPlayer(ctx, first = "bcm", place = {}) {
   const { wm, t, clips } = ctx;
-  const p = new Pix(W, H), v = el("video", { muted: true, playsinline: true, preload: "auto" });
+  const old = wm.wins.find((v) => v.id === "player");
+  if (old) { wm.open({ id: "player" }); return old; }
+  const v = el("video", { muted: true, playsinline: true, preload: "auto", tabindex: "-1", "aria-hidden": "true" }), p = new Pix(W, H);
   v.muted = true;
-  let i = Math.max(0, clips.findIndex((c) => c.id === first)), full = false;
-  const clock = el("span", { class: "mono", style: { background: "#000", color: "#2ee66e", padding: "2px 5px", boxShadow: "inset 1px 1px #808080" } }, "00:00");
-  const bar = el("input", { type: "range", min: "0", max: "1000", value: "0", style: { flex: "1", width: "60px" }, "aria-label": t("position") });
-  const play = el("button", { class: "btn", style: { padding: "4px 6px" }, "aria-label": t("play") }, sign("pause"));
-  const next = el("button", { class: "btn", style: { padding: "4px 6px" }, "aria-label": t("next"), onclick: () => load(i + 1) }, sign("next"));
-  const cap = el("div", { style: { minHeight: "30px", padding: "2px 2px 0" } }, "");
-  const mode = el("button", { class: "btn", onclick: () => { full = !full; mode.textContent = full ? t("colMany") : t("colFew"); draw(); } }, t("colFew"));
-  const node = el("div", { class: "demo", style: { gap: "4px" } }, el("div", { class: "down screen" }, p.c), el("div", { class: "row", style: { gap: "4px" } }, play, next, bar, clock), cap,
-    el("div", { class: "row" }, mode, el("span", { class: "grow" })));
-  const win = wm.open({ id: "player", title: "video", icon: "player", w: W + 12, fixed: true, x: 590, y: 12, body: node });
+  p.c.hidden = true;
+  let i = -1, few = false, rounds = 0;
+  const clock = el("span", { class: "mono clock" }, "00:00");
+  const bar = el("input", { type: "range", min: "0", max: "1000", value: "0", class: "grow", style: { width: "40px" }, "aria-label": t("position") });
+  const b = (name, on) => el("button", { class: "btn tool", "aria-label": t(name), title: t(name), onclick: on }, sign(name));
+  const play = b("pause", () => { if (v.paused) v.play().catch(() => {}); else v.pause(); });
+  const cap = el("div", { class: "caption" }, ""), more = el("button", { class: "btn", style: { flex: "none" } }, t("more"));
+  const mode = el("button", { class: "btn", "aria-pressed": "false", title: t("colHint"), onclick: () => { few = !few; mode.classList.toggle("on", few); mode.setAttribute("aria-pressed", few); p.c.hidden = !few; draw(); } }, t("colFew"));
+  const node = el("div", { class: "player" }, el("div", { class: "down screen" }, v, p.c), el("div", { class: "row", style: { gap: "3px" } }, b("back", () => load(i - 1)), play, b("next", () => load(i + 1)), bar, clock, mode), el("div", { class: "row under" }, cap, more));
+  const w = Math.min(place.w ?? W + 12, wm.desk.offsetWidth);
+  const win = wm.open({ id: "player", title: t("video"), icon: "player", w, h: place.h ?? playerHeight(w), x: place.x ?? 180, y: place.y ?? 12, body: node, calm: place.calm, keep: place.keep });
   const show = () => play.replaceChildren(sign(v.paused ? "play" : "pause"));
+  v.addEventListener("play", show);
+  v.addEventListener("pause", show);
   const draw = () => {
-    if (v.readyState < 2) return;
+    if (!few || v.readyState < 2) return;
     p.g.drawImage(v, 0, 0, W, H);
-    if (!full) { const d = p.g.getImageData(0, 0, W, H); reduce(d.data, W, H); p.g.putImageData(d, 0, 0); }
+    const d = p.g.getImageData(0, 0, W, H);
+    reduce(d.data, W, H);
+    p.g.putImageData(d, 0, 0);
   };
   function load(n) {
     i = (n + clips.length) % clips.length;
     const c = clips[i];
-    const poster = new Image();
-    poster.onload = () => { if (v.readyState < 2) p.g.drawImage(poster, 0, 0, W, H); };
-    poster.src = `assets/media/${c.id}.png`;
+    rounds = 0;
+    v.poster = `assets/media/${c.id}.webp`;
     v.src = `assets/media/${c.id}.mp4`;
-    v.play().catch(() => {}).finally(show);
-    win.node.querySelector("header span").textContent = c.file;
-    win.task.querySelector("span").textContent = c.file;
+    if (ctx.calm()) show(); else v.play().catch(() => {}).finally(show);
+    win.rename(c.file, c.icon);
     cap.textContent = c[ctx.lang()];
+    const target = c.event ? "hackathon:" + c.event : ctx.project(c.work) ? "project:" + ctx.project(c.work).id : [ctx.works.find((x) => x.id === c.work).app].find(ctx.has);
+    more.hidden = !target;
+    more.replaceChildren(img(c.event ? "globe" : ctx.project(c.work) ? "folder" : "joystick", true), c.event || ctx.project(c.work) ? t("more") : t("runDemo"));
+    more.onclick = () => ctx.run(target);
+    ctx.onclip?.(c, i);
   }
-  play.addEventListener("click", () => { if (v.paused) v.play(); else v.pause(); show(); });
-  bar.addEventListener("input", () => { v.currentTime = (bar.value / 1000) * (v.duration || 0); setTimeout(draw, 60); });
-  v.addEventListener("ended", () => load(i + 1));
+  bar.addEventListener("input", () => { v.currentTime = (bar.value / 1000) * (v.duration || 0); });
+  v.addEventListener("ended", () => { // a short film runs twice, then comes the next one
+    if (v.duration < 4.5 && ++rounds < 2) { v.currentTime = 0; v.play().catch(() => {}); } else load(i + 1);
+  });
   v.addEventListener("seeked", draw);
+  let covered = false;
   const stop = loop(() => {
-    if (v.paused || v.readyState < 2) return;
     draw();
-    bar.value = (v.currentTime / v.duration) * 1000 || 0;
+    if (v.readyState < 1) return;
+    if (document.activeElement !== bar || !v.paused) bar.value = (v.currentTime / v.duration) * 1000 || 0;
     clock.textContent = "00:" + String(Math.floor(v.currentTime)).padStart(2, "0");
   }, () => wm.visible(win), 15);
-  win.onclose = () => { stop(); v.pause(); v.removeAttribute("src"); v.load(); };
-  win.load = (id) => load(clips.findIndex((c) => c.id === id));
-  load(i);
+  const guard = setInterval(() => { // a film that nobody can see stands still
+    const seen = wm.visible(win);
+    if (!seen && !v.paused) { covered = true; v.pause(); } else if (seen && covered) { covered = false; v.play().catch(() => {}); }
+  }, 400);
+  win.onclose = () => { stop(); clearInterval(guard); v.pause(); v.removeAttribute("src"); v.load(); };
+  win.load = (id) => load(Math.max(0, clips.findIndex((c) => c.id === id)));
+  win.show = load;
+  win.test = { video: v, clip: () => clips[i].id };
+  win.load(first);
   return win;
 }

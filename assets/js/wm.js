@@ -30,11 +30,13 @@ export class Manager {
     return [(e.clientX - r.left) * (node.width || node.offsetWidth) / r.width, (e.clientY - r.top) * (node.height || node.offsetHeight) / r.height];
   }
 
-  open({ id, title, icon = "folder", w = 360, h, x, y, menu, status, body, fixed = false, onclose, full = false }) {
+  /** calm: the window comes without taking the focus. keep: it is part of the first view and does not fill a phone. */
+  open({ id, title, icon = "folder", w = 360, h, x, y, menu, status, body, fixed = false, onclose, full = false, calm = false, keep = false }) {
     const old = this.wins.find((v) => v.id === id);
-    if (old) { old.node.classList.remove("hidden"); this.focus(old); return old; }
-    const win = { id, title, icon, onclose };
-    const head = el("header", {}, img(icon, true), el("span", {}, title),
+    if (old) { old.node.classList.remove("hidden"); if (this.small && !old.fixed) old.node.classList.add("full"); this.focus(old); old.node.focus({ preventScroll: true }); return old; }
+    const win = { id, title, icon, onclose, fixed, from: document.activeElement };
+    const name = el("span", {}, title);
+    const head = el("header", {}, img(icon, true), name,
       el("button", { class: "up b-min", "aria-label": "minimise", onclick: () => this.minimise(win) }),
       el("button", { class: "up b-max", "aria-label": "maximise", onclick: () => win.node.classList.toggle("full") }),
       el("button", { class: "up b-x", "aria-label": "close", onclick: () => this.close(win) }));
@@ -49,12 +51,18 @@ export class Manager {
     win.node.style.width = Math.min(w, dw) + "px";
     if (h) win.node.style.height = Math.min(h, dh) + "px";
     this.desk.append(win.node);
-    if (this.small && !fixed || full) win.node.classList.add("full");
+    if (this.small && !fixed && !keep || full) win.node.classList.add("full");
+    if (this.small && !keep) y = 0;
     const hh = win.node.offsetHeight, n = this.wins.length % 6;
     win.node.style.left = Math.round(Math.max(0, Math.min(x ?? 150 + n * 22, dw - win.node.offsetWidth))) + "px";
     win.node.style.top = Math.round(Math.max(0, Math.min(y ?? 14 + n * 20, dh - hh))) + "px";
     win.task = el("button", { class: "task up", onclick: () => (this.active === win && !win.node.classList.contains("hidden") ? this.minimise(win) : (win.node.classList.remove("hidden"), this.focus(win))) },
       img(icon, true), el("span", {}, title));
+    win.rename = (text, pic) => {
+      name.textContent = win.task.lastChild.textContent = text;
+      win.node.setAttribute("aria-label", text);
+      for (const n of [head, win.task]) n.querySelector("img").src = iconUrl(pic, true);
+    };
     this.tasks.append(win.task);
     this.wins.push(win);
     win.node.addEventListener("pointerdown", () => this.focus(win), true);
@@ -69,6 +77,7 @@ export class Manager {
       win.node.style.height = Math.round(Math.max(90, s.h + dy)) + "px";
     });
     this.focus(win);
+    if (!calm) win.node.focus({ preventScroll: true });
     return win;
   }
 
@@ -105,10 +114,24 @@ export class Manager {
     win.node.remove();
     win.task.remove();
     this.wins = this.wins.filter((w) => w !== win);
+    if (win.from?.isConnected) win.from.focus({ preventScroll: true });
     const rest = this.wins.filter((w) => !w.node.classList.contains("hidden")).sort((a, b) => b.node.style.zIndex - a.node.style.zIndex);
     this.focus(rest[0] || null);
   }
 
+  /** After the browser changed its size no window stays outside. */
+  inside() {
+    for (const { node } of this.wins) {
+      node.style.left = Math.max(0, Math.min(node.offsetLeft, this.desk.offsetWidth - Math.min(node.offsetWidth, 120))) + "px";
+      node.style.top = Math.max(0, Math.min(node.offsetTop, this.desk.offsetHeight - 30)) + "px";
+    }
+  }
+
   closeAll() { for (const w of [...this.wins]) this.close(w); }
-  visible(win) { return !document.hidden && !win.node.classList.contains("hidden"); }
+
+  /** False also when another window fills the whole screen above this one. */
+  visible(win) {
+    if (document.hidden || win.node.classList.contains("hidden")) return false;
+    return !this.wins.some((w) => w !== win && w.node.classList.contains("full") && !w.node.classList.contains("hidden") && +w.node.style.zIndex > +win.node.style.zIndex);
+  }
 }
