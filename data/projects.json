@@ -414,33 +414,41 @@
   "date": "12.2026",
   "en": {
    "line": "A LaTeX theme that turns slides into a desktop from 1995.",
-   "text": "A Beamer theme that turns every slide into a desktop from 1995: windows, menus, a taskbar with the agenda, dialogs, terminals and 47 pixel icons. I use it for my talks at the university.",
+   "text": "A beamer theme in which every slide is a window on a computer from 1995, with a menu, a task bar that shows the progress, dialogs, terminals and 53 pixel icons. It has four colour schemes and works with three LaTeX engines.",
    "facts": [
     [
      "Engines",
      "pdfLaTeX, XeLaTeX, LuaLaTeX"
     ],
     [
+     "Colour schemes",
+     "4"
+    ],
+    [
      "Tests",
-     "9"
+     "34 in CI, three engines"
     ]
    ],
-   "number": "47 icons, three LaTeX engines"
+   "number": "53 icons, 4 colour schemes, three LaTeX engines"
   },
   "pl": {
    "line": "Motyw LaTeX, który zamienia slajdy w pulpit z 1995 roku.",
-   "text": "Motyw Beamera, który zamienia każdy slajd w pulpit z 1995 roku: okna, menu, pasek zadań z planem prezentacji, okna dialogowe, terminale i 47 pikselowych ikon. Używam go na uczelni.",
+   "text": "Motyw beamera, w którym każdy slajd jest oknem na komputerze z 1995 roku. Ma menu, pasek zadań pokazujący postęp, okna dialogowe, terminale i 53 ikony z pikseli. Są cztery zestawy kolorów, działa w trzech silnikach LaTeX-a.",
    "facts": [
     [
      "Silniki",
      "pdfLaTeX, XeLaTeX, LuaLaTeX"
     ],
     [
+     "Zestawy kolorów",
+     "4"
+    ],
+    [
      "Testy",
-     "9"
+     "34 w CI, trzy silniki"
     ]
    ],
-   "number": "47 ikon, trzy silniki LaTeX"
+   "number": "53 ikony, 4 zestawy kolorów, trzy silniki LaTeX"
   },
   "banner": "https://raw.githubusercontent.com/hapole0n/beamer-theme-desktop95/main/docs/assets/banner.webp"
  }
