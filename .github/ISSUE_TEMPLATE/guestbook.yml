@@ -1,0 +1,19 @@
+name: Guest book
+description: Leave a line in the guest book of hapole0n.github.io. Zostaw wpis w księdze gości.
+title: "Guest book"
+labels: ["guestbook"]
+body:
+  - type: textarea
+    id: message
+    attributes:
+      label: Message
+      description: "Plain text, up to 400 characters. Your entry becomes a public issue on GitHub, at once and with the name of your account. On this page it appears after I have read it. Zwykły tekst, do 400 znaków. Wpis od razu staje się publicznym zgłoszeniem na GitHubie, z nazwą Twojego konta. Na tej stronie pojawi się, gdy go przeczytam."
+    validations:
+      required: true
+  - type: input
+    id: town
+    attributes:
+      label: Town
+      description: "Where are you from, if you want to say it. It is public too. Skąd jesteś, jeśli chcesz napisać. To też jest publiczne."
+    validations:
+      required: false

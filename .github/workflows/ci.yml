@@ -2,18 +2,21 @@ name: CI
 on:
   push:
   pull_request:
+permissions:
+  contents: read
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
       - run: npm ci
       - run: npm test
       - name: The plain list is up to date
-        run: python3 tools/make_page.py && git diff --exit-code index.html
+        run: python3 tools/make_page.py && git diff --exit-code index.html sitemap.xml
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser

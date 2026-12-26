@@ -1,36 +1,86 @@
-# hapole0n.github.io
+**English** | [Polski](README.pl.md)
+
+[![The page in 25 seconds: films, a car on a CAN bus, a program that hears a drone, a map of hackathons and Paint](docs/assets/tour.webp)](https://hapole0n.github.io)
 
 [![CI](https://github.com/hapole0n/hapole0n.github.io/actions/workflows/ci.yml/badge.svg)](https://github.com/hapole0n/hapole0n.github.io/actions/workflows/ci.yml)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-000080)](LICENSE)
 
-My page: **[hapole0n.github.io](https://hapole0n.github.io)**
+**[hapole0n.github.io](https://hapole0n.github.io)** is my page: a desktop from 1995 with 33 films, 60 photos and pictures, nine hackathons on a map and ten programs. The programs compute what they show, in the browser, in English and in Polish. It works on a phone too.
 
-[![A desktop from 1995 with three windows: about me, a motor and an attack on AES](assets/preview.png)](https://hapole0n.github.io)
-
-A desktop from 1995 with my projects, hackathons, films and photos, in English and Polish. The programs on it do real computation in the browser:
+## Programs
 
 | Program | What it does |
 |---|---|
-| `power attack.exe` | encrypts with a secret you type in and reads the key back from the simulated power consumption |
-| `motor.exe` | a DC motor with three controllers in cascade, or with the one from my report of 2024 |
-| `drone radar.exe` | finds a drone from the differences of arrival times at four microphones |
+| `bcm stand` | the panel of my engineer's thesis: turn the lamps on, break a circuit and look for the change on two CAN buses and on an oscilloscope |
+| `lock.exe` | four locks, UART, SPI, CAN and Modbus. Read the bits from the wave, type the byte. New codes every time |
+| `drone ear` | a spectrogram and a comb of harmonics that finds a drone, in computed sounds or with your microphone |
+| `room.exe` | write to a lamp: `party for 4 seconds`, `#ffb347`, `sunset in 10 seconds`, also in Polish |
+| `Paint` | 28 colours and a capybara to colour |
+| `power attack` | encrypts a secret you type in and reads the key back from the simulated power consumption |
 | `arm.exe` | a robot arm with inverse kinematics that sorts trash, alone or with your mouse |
-| `Video` | films from hackathons, in 125 colours or in full colour |
+| `drone radar` | finds a drone from the differences of arrival times at four microphones |
+| `motor.exe` | a DC motor with three controllers in cascade, or with the one from my report of 2024 |
+| Guest book | an entry becomes a public issue of this repository, at once and with the name of the account. On the page it appears after I have read it |
+
+![A lamp from the car electronics stand is broken, the second byte of a frame names it](docs/assets/bcm.webp)
+
+## What is true and what is a model
+
+- `bcm stand`: identifiers, lengths and contents of the frames were read from photos of the real stand. The buttons, the timing and the bits for broken lamps in `1020C040` are mine for this page. The program of the stand is not public.
+- `drone ear` is a teaching demo, not the code of DDDS. Sounds, distance and loudness are a simple model. The sound of the microphone stays in the browser.
+- `lock.exe` has random codes, never those of the exercise at the university.
+- The power attack works on simulated traces.
 
 ## How it is made
 
-Plain HTML, CSS and JavaScript modules without a framework and without a build step. One pixel of the desktop is always a whole number of pixels on the screen, so letters and icons stay sharp. A browser cannot switch off the smoothing of fonts, therefore [tools/make_fonts.py](tools/make_fonts.py) turns every glyph of Liberation into an outline made of squares. The icons are drawn by the same scripts as the banners of my repositories.
+Plain HTML, CSS and JavaScript modules without a framework and without a build step. One pixel of the desktop is always a whole number of pixels on the screen, so letters and icons stay sharp. A browser cannot switch off the smoothing of fonts, therefore [tools/make_fonts.py](tools/make_fonts.py) turns every glyph of Liberation into an outline made of squares.
 
-The list of projects is in [data/projects.json](data/projects.json). [tools/make_page.py](tools/make_page.py) writes it into `index.html` as a plain list as well, for readers without JavaScript.
+```
+assets/js/core/   the computing parts without a window: frames, locks, sounds, lamp, Paint, guest book
+assets/js/apps/   one file for one window or program
+assets/js/things.js   films, photos, hackathons, talks and work in both languages
+assets/js/texts.js    all other words in both languages
+data/projects.json    list of projects, tools/make_page.py writes it into index.html as well
+tools/            fonts, map, films, photos and the pictures on this page
+```
 
-## Run and test
+A repository is linked only when it is in `data/projects.json`: one line there switches on the button in every window.
+
+The first view is about 0.7 MB, programs and films are loaded when they are opened. For somebody who has asked the system for less movement the first view stands still. Programs move after they are opened.
+
+## Tests
 
 ```bash
-npm run serve          # http://localhost:8770
-npm test               # S-box, attack, microphones, motor, texts, files
-npm install && npx playwright install chromium
-npm run test:browser   # opens every window on a desktop and on a phone, in both languages
+npm ci
+npm test                      # 30 tests without a browser
+npx playwright install chromium
+npm run test:browser          # every window on a desktop and on a phone, in both languages
+npm run serve                 # http://localhost:8770
 ```
+
+| What is checked | Against what |
+|---|---|
+| CAN frames with stuffed bits and checksum | 40 frames made by the Python package of my thesis, two checksums read from a real oscilloscope |
+| UART, SPI, CAN and Modbus of the lock | 12 locks of [bus-lock](https://github.com/hapole0n/bus-lock), then 2,000 random ones |
+| orders to the lamp | 558 texts, understood or refused in the same way as by the Python bot |
+| the drone in the noise | a drone alone, in wind and next to a car is heard, wind and a car alone never raise the alarm |
+| S-box, power attack, four microphones, motor | FIPS 197, the whole key, 1 cm, 30 A |
+| the page | no error in the console, no cut text, first film within the first view of 2 MB, the first view on nine screens |
+
+What is not tested: Safari and Firefox by a program, a real drone in front of the microphone.
+
+## What went wrong and what I changed
+
+| Problem | Now |
+|---|---|
+| films with 125 colours were hard to look at | sharp films, the old mode is a button |
+| a reader of CAN frames stopped before a stuffed bit that follows the checksum | found by a test that flips every single bit |
+| checkboxes in one program looked empty, because a true value was written as empty text | found on a screenshot |
+| on a tablet the letters were half as large as planned | the size depends on the kind of pointer |
+| the text beside the film was cut on some screens | a test measures it on nine sizes |
 
 ## Licence
 
-Code: [MIT](LICENSE). Fonts: Liberation, reshaped, [SIL Open Font License](assets/fonts/OFL.txt). Films and photos: mine and my teams', all rights reserved.
+Code: [MIT](LICENSE). Fonts: Liberation, reshaped, VT323 and Jersey 10, [SIL Open Font License](assets/fonts/OFL.txt). Map: Natural Earth, public domain. Films and photos are not under the licence of the code: they belong to me and my teams, those with a credit line to European Defense Tech Hub, CASSINI Hackathon Wrocław, Ultrahack and PRIvE, WEiI Politechnika Lubelska. All rights reserved.
+
+Contact: mail@kropyva.com

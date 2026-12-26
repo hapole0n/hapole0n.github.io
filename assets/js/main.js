@@ -1,11 +1,11 @@
 import { Manager, el, img } from "./wm.js";
-import { CLIPS, CONTACTS, HACKATHONS, PHOTOS, TEXTS, THEMES } from "./texts.js";
+import { TEXTS, THEMES } from "./texts.js";
+import { CLIPS, CONTACTS, HACKATHONS, JOBS, PHOTOS, WORKS } from "./things.js";
 import { Pix, loop } from "./pix.js";
-import { openAbout, openContact, openHackathons, openPhotos, openProject, openProjects, openWelcome } from "./apps/papers.js";
-import { openArm } from "./apps/arm.js";
-import { openAes } from "./apps/aes.js";
-import { openRadar } from "./apps/radar.js";
-import { openMotor } from "./apps/motor.js";
+import { openAbout, openContact, openPhotos, openPrograms, openProject, openProjects } from "./apps/papers.js";
+import { hint, openHome, places } from "./apps/home.js";
+import { openHackathons } from "./apps/hackathons.js";
+import { openBook } from "./apps/book.js";
 import { openPlayer } from "./apps/player.js";
 
 const store = { // the page also works where the browser refuses storage
@@ -18,45 +18,86 @@ document.documentElement.classList.add("js");
 
 /** One pixel of 1995 is a whole number of real pixels, so letters stay sharp. */
 function fit() {
-  const dpr = window.devicePixelRatio || 1, w = window.innerWidth, phone = w < 700;
-  const m = Math.max(1, Math.floor((w * dpr) / (phone ? 340 : 900))), k = m / dpr;
+  const dpr = window.devicePixelRatio || 1, w = window.innerWidth, touch = window.matchMedia("(pointer: coarse)").matches;
+  const m = Math.max(1, Math.floor((w * dpr) / (w < 700 ? 340 : touch && w < 900 ? 600 : 900))), k = m / dpr;
   root.style.zoom = k;
   root.style.width = Math.floor(w / k) + "px";
   root.style.height = Math.floor(window.innerHeight / k) + "px";
+  root.classList.toggle("small-screen", root.offsetWidth < 640);
 }
 fit();
-window.addEventListener("resize", () => { fit(); icons(); });
+let last = root.offsetWidth;
+window.addEventListener("resize", () => {
+  fit();
+  if (last !== (last = root.offsetWidth) && wm.wins.every((w) => FIRST.includes(w.id))) home(); // the first view is laid out again, open windows of the visitor are not touched
+  else wm.inside();
+  icons();
+});
 
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 let lang = store.get("lang") || ((navigator.language || "").toLowerCase().startsWith("pl") ? "pl" : "en");
 const t = (k) => TEXTS[lang][k];
 const wm = new Manager(root, desk, tasks);
-const projects = await fetch("data/projects.json").then((r) => r.json());
-const ctx = { wm, t, run, projects, themes: THEMES, clips: CLIPS, photos: PHOTOS, hackathons: HACKATHONS, contacts: CONTACTS, lang: () => lang };
+const projects = await fetch("data/projects.json").then((r) => r.json()).catch(() => []);
+const FIRST = ["home", "player", "photo", "list"];
 
-const APPS = {
-  welcome: () => openWelcome(ctx), projects: () => openProjects(ctx), hackathons: () => openHackathons(ctx), photos: () => openPhotos(ctx), contact: () => openContact(ctx),
-  about: () => openAbout(ctx), arm: () => openArm(ctx), aes: () => openAes(ctx), radar: () => openRadar(ctx), motor: () => openMotor(ctx), player: () => openPlayer(ctx),
+/** A program is fetched when somebody opens it for the first time, so the first view stays small. */
+const load = (file, open) => (c) => import(`./apps/${file}.js`).then((m) => m[open](c), () => hint(ctx, root, 158, 96, t("noNetwork")));
+/** Every program of the page: id, icon, name under the shortcut, how to open it. */
+const PROGRAMS = [
+  ["bcm", "bcm", () => "bcm stand", load("bcm", "openBcm")], ["lock", "lock", () => "lock.exe", load("lock", "openLock")], ["ear", "wave", () => "drone ear", load("ear", "openEar")], ["room", "lamp", () => "room.exe", load("room", "openRoom")], ["paint", "paint", () => "Paint", load("paint", "openPaint")], ["guestbook", "guests", () => t("guestbook"), load("guestbook", "openGuestbook")],
+  ["aes", "key", () => "power attack", load("aes", "openAes")], ["arm", "robot", () => "arm.exe", load("arm", "openArm")], ["radar", "radar", () => "drone radar", load("radar", "openRadar")], ["motor", "motor", () => "motor.exe", load("motor", "openMotor")],
+  ["player", "player", () => t("video"), (c) => openPlayer(c)],
+];
+const ctx = {
+  wm, t, run, projects, themes: THEMES, clips: CLIPS, photos: PHOTOS, hackathons: HACKATHONS, contacts: CONTACTS, works: WORKS, jobs: JOBS, programs: PROGRAMS,
+  lang: () => lang, calm: () => reduced.matches, has: (app) => PROGRAMS.some((p) => p[0] === app),
+  /** The entry of data/projects.json, or nothing while the repository is not public. */
+  project: (name) => name && projects.find((p) => p.repo === name || p.id === name || p.repo === WORKS.find((w) => w.id === name)?.repo),
+  player: () => null,
+};
+const PAPERS = {
+  home: () => { home(); return wm.wins.find((w) => w.id === "home"); }, projects: () => openProjects(ctx), programs: () => openPrograms(ctx), hackathons: () => openHackathons(ctx), photos: () => openPhotos(ctx),
+  contact: () => openContact(ctx), about: () => openAbout(ctx), book: () => openBook(ctx),
 };
 export function run(name) {
   menu(false);
-  if (name.startsWith("project:")) return openProject(ctx, name.slice(8));
-  if (name.startsWith("clip:")) { const w = openPlayer(ctx, name.slice(5)); w.load(name.slice(5)); return w; }
-  if (name.startsWith("theme:")) { const w = openProjects(ctx); w.show(name.slice(6)); return w; }
-  return APPS[name]?.();
+  const [kind, id] = name.split(":");
+  if (kind === "project") return openProject(ctx, id);
+  if (kind === "hackathon") return openHackathons(ctx, id);
+  if (kind === "photo") return openPhotos(ctx, id);
+  if (kind === "clip") { const w = openPlayer(ctx, id); w.load(id); return w; }
+  if (kind === "theme") { const w = openProjects(ctx); w.show(id); return w; }
+  return (PAPERS[name] || PROGRAMS.find((p) => p[0] === name)?.[3])?.(ctx);
 }
 
-const SHORT = [["projects", "folder", () => t("projects")], ["project:trashdrop"], ["project:bcm-can-stand"], ["project:aes128-power-attack"], ["project:bus-lock"], ["project:npz-zmiany-skorne"], ["project:kropka"],
-  ["arm", "robot", () => "arm.exe"], ["aes", "key", () => "power attack"], ["radar", "radar", () => "drone radar"], ["motor", "motor", () => "motor.exe"], ["player", "player", () => t("video")], ["photos", "photos", () => t("photos")],
-  ["hackathons", "notepad", () => "hackathons.txt"], ["about", "info", () => t("aboutTitle")], ["contact", "mail", () => t("contact")]];
+const LEFT = [["projects", "folder", () => t("projects")], ["hackathons", "globe", () => t("hackathons")], ["player", "player", () => t("video")], ["photos", "photos", () => t("photos")], ["book", "slides", () => t("bookShort")], ["about", "info", () => t("aboutTitle")],
+  ["contact", "mail", () => t("contact")], ["programs", "joystick", () => t("demos")]];
+/** Two columns: folders and papers on the left, programs on the right. What does not fit is in the start menu. */
 function icons() {
-  desk.querySelectorAll(".shortcut").forEach((n) => n.remove());
-  const phone = root.offsetWidth < 640, rows = Math.max(3, Math.floor((desk.offsetHeight - 6) / 68)), per = Math.floor(root.offsetWidth / 78);
-  SHORT.filter(([id]) => !id.startsWith("project:") || projects.some((x) => "project:" + x.id === id)).forEach(([id, icon, name], i) => {
-    const p = projects.find((x) => "project:" + x.id === id);
-    const col = phone ? i % per : Math.floor(i / rows), row = phone ? Math.floor(i / per) : i % rows;
-    desk.prepend(el("button", { class: "shortcut", style: { left: 6 + col * 78 + "px", top: (phone ? 306 : 8) + row * 68 + "px" }, onclick: () => run(id) }, img(p ? p.icon : icon), el("span", {}, p ? p.short || p.name : name())));
-  });
+  $("icons")?.remove();
+  const phone = wm.small, H = desk.offsetHeight, box = el("div", { id: "icons" });
+  const make = ([id, icon, name], x, y, link) => box.append(el("button", { class: "shortcut" + (link ? " link" : ""), "data-id": id, style: { left: x + "px", top: y + "px" }, onclick: () => run(id) }, img(icon), el("span", {}, name())));
+  const right = PROGRAMS.filter((p) => p[0] !== "player");
+  if (phone) {
+    const top = places(root.offsetWidth, H, true).icons, per = Math.floor(root.offsetWidth / 77), all = [...right.map((x) => [x, true]), ...LEFT.filter((x) => x[0] !== "programs").map((x) => [x, false])], step = root.offsetWidth / per;
+    Object.assign(box.style, { top: top + "px", overflowY: "auto", pointerEvents: "auto", touchAction: "pan-y" });
+    all.forEach(([x, link], i) => make(x, Math.round((i % per) * step + (step - 74) / 2), 6 + Math.floor(i / per) * 62, link));
+  } else {
+    const rows = Math.max(3, Math.floor((H - 2) / 77)), step = Math.min(84, Math.floor((H - 6) / rows)), left = rows < LEFT.length ? LEFT : LEFT.slice(0, -1);
+    left.slice(0, rows).forEach((x, i) => make(x, 1, 8 + i * step, false));
+    right.slice(0, rows).forEach((x, i) => make(x, 75, 8 + i * step, true));
+  }
+  desk.prepend(box);
 }
+desk.addEventListener("keydown", (e) => { // arrows walk over the shortcuts
+  const me = e.target.closest?.(".shortcut");
+  if (!me || !e.key.startsWith("Arrow")) return;
+  e.preventDefault();
+  const [dx, dy] = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+  const near = [...$("icons").children].map((n) => [n, n.offsetLeft - me.offsetLeft, n.offsetTop - me.offsetTop]).filter(([, a, b]) => a * dx + b * dy > 0).map(([n, a, b]) => [n, Math.abs(a) * (dx ? 1 : 4) + Math.abs(b) * (dy ? 1 : 4)]).sort((a, b) => a[1] - b[1])[0];
+  near?.[0].focus();
+});
 
 function menu(open) {
   root.querySelectorAll(".startmenu, .popup").forEach((n) => n.remove());
@@ -64,9 +105,9 @@ function menu(open) {
   if (!open) return;
   const item = (icon, text, fn, sub) => el("li", {}, el("button", { onclick: (e) => { e.stopPropagation(); if (sub) popup(e.currentTarget, sub()); else fn(); }, onpointerenter: (e) => { if (e.pointerType !== "mouse") return; if (sub) popup(e.currentTarget, sub()); else root.querySelector(".popup")?.remove(); } }, img(icon), text, sub ? el("i", { class: "more" }) : null));
   const list = el("ul", {},
-    item("folder", t("projects"), null, () => [["computer", t("all"), () => run("projects")], ...THEMES.map((x) => ["folder", x[lang], () => run("theme:" + x.id)])]),
-    item("joystick", t("demos"), null, () => [["robot", "arm.exe", () => run("arm")], ["key", "power attack.exe", () => run("aes")], ["radar", "drone radar.exe", () => run("radar")], ["motor", "motor.exe", () => run("motor")], ["player", t("video"), () => run("player")]]),
-    el("li", { class: "line" }), item("notepad", t("hackathons"), () => run("hackathons")), item("photos", t("photos"), () => run("photos")), item("info", t("aboutTitle"), () => run("about")), item("mail", t("contact"), () => run("contact")),
+    item("folder", t("projects"), null, () => [["computer", t("all"), () => run("projects")], ...THEMES.filter((x) => projects.some((p) => p.themes.includes(x.id))).map((x) => ["folder", x[lang], () => run("theme:" + x.id)])]),
+    item("joystick", t("demos"), null, () => PROGRAMS.map(([id, icon, name]) => [icon, name(), () => run(id)])),
+    el("li", { class: "line" }), item("globe", t("hackathons"), () => run("hackathons")), item("photos", t("photos"), () => run("photos")), item("slides", t("book"), () => run("book")), item("cebularz", "oleh.txt", () => run("home")), item("info", t("aboutTitle"), () => run("about")), item("mail", t("contact"), () => run("contact")),
     el("li", { class: "line" }), item("globe", t("language"), () => setLang(lang === "en" ? "pl" : "en")), item("power", t("shut"), shutdown));
   root.append(el("div", { class: "startmenu" }, el("div", { class: "side" }, "cebularz 26"), list));
 }
@@ -85,7 +126,7 @@ window.addEventListener("keydown", (e) => {
   if (e.key === "Escape") { if (root.querySelector(".startmenu")) menu(false); else if (wm.active) wm.close(wm.active); }
 });
 
-function setLang(l) {
+async function setLang(l) {
   lang = l;
   store.set("lang", l);
   document.documentElement.lang = l;
@@ -94,7 +135,8 @@ function setLang(l) {
   wm.closeAll();
   icons();
   tray();
-  open.forEach((id) => run(id));
+  if (open.some((id) => FIRST.includes(id))) home();
+  for (const id of open) if (!FIRST.includes(id)) await run(id);
 }
 function tray() {
   $("start").querySelector("span").textContent = t("start");
@@ -132,25 +174,29 @@ function saver() { // the first animation I wrote in Java in 2025 bounced from t
   setTimeout(() => ["pointermove", "pointerdown", "keydown"].forEach((n) => window.addEventListener(n, end)), 400);
 }
 let timer;
-const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-function idle() { clearTimeout(timer); if (!calm) timer = setTimeout(saver, 150000); }
+function idle() { clearTimeout(timer); if (!reduced.matches) timer = setTimeout(saver, 150000); }
 ["pointermove", "pointerdown", "keydown", "wheel"].forEach((n) => window.addEventListener(n, idle, { passive: true }));
 
+/** The part after #. A damaged address opens the desktop. */
+const address = () => { try { return decodeURIComponent(location.hash.slice(1)); } catch { return ""; } };
+function home() {
+  const now = wm.wins.find((w) => w.id === "player")?.test.clip();
+  for (const w of wm.wins.filter((x) => FIRST.includes(x.id))) wm.close(w);
+  openHome(ctx, now || "bcm");
+}
 function hello() {
-  const h = decodeURIComponent(location.hash.slice(1));
-  if (root.offsetWidth >= 900) {
-    openWelcome(ctx);
-    if (!h) { const w = openPlayer(ctx, "arm"); w.node.style.left = root.offsetWidth - w.node.offsetWidth - 14 + "px"; w.node.style.top = "24px"; }
-  } else if (!h) openWelcome(ctx);
+  const h = address();
+  home();
   if (h) run(projects.some((p) => p.id === h) ? "project:" + h : h);
+  else hint(ctx, root, wm.small ? 30 : 158, wm.small ? Math.max(60, places(root.offsetWidth, desk.offsetHeight, true).icons - 44) : 96);
   idle();
 }
-window.addEventListener("hashchange", () => { const h = decodeURIComponent(location.hash.slice(1)); if (h) run(projects.some((p) => p.id === h) ? "project:" + h : h); });
+window.addEventListener("hashchange", () => { const h = address(); if (h) run(projects.some((p) => p.id === h) ? "project:" + h : h); });
 
 async function boot() {
   let seen = false;
   try { seen = sessionStorage.getItem("seen") === "1"; sessionStorage.setItem("seen", "1"); } catch { /* no storage */ }
-  if (seen || calm || location.hash || navigator.webdriver && !location.search.includes("boot")) return;
+  if (seen || reduced.matches || location.hash || navigator.webdriver && !location.search.includes("boot")) return;
   const b = el("div", { id: "boot" });
   root.append(b);
   let skip = false;
@@ -166,7 +212,7 @@ async function boot() {
 }
 
 document.documentElement.lang = lang;
-await document.fonts.load('12px "Okna Sans"').catch(() => {});
+await Promise.all(['12px "Okna Sans"', '50px "Jersey 10"', '16px "VT323"'].map((f) => document.fonts.load(f))).catch(() => {});
 icons();
 tray();
 await boot();

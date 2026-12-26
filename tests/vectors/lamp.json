@@ -1,0 +1,6249 @@
+{
+"about": "made by the Python package lampbot of telegram-lamp-bot",
+"lamps": [
+"kitchen",
+"desk",
+"kuchni"
+],
+"orders": [
+{
+"text": "on",
+"request": {
+"action": "on"
+}
+},
+{
+"text": "/wlacz",
+"request": {
+"action": "on",
+"language": "pl"
+}
+},
+{
+"text": "Włącz",
+"request": {
+"action": "on",
+"language": "pl"
+}
+},
+{
+"text": "turn on the lamp please",
+"request": {
+"action": "on"
+}
+},
+{
+"text": "włącz lampę w kuchni",
+"request": {
+"action": "on",
+"lamp": "kuchni",
+"language": "pl"
+}
+},
+{
+"text": "kitchen 40%",
+"request": {
+"action": "brightness",
+"value": 40,
+"lamp": "kitchen"
+}
+},
+{
+"text": "set the brightness to 40",
+"request": {
+"action": "brightness",
+"value": 40
+}
+},
+{
+"text": "ustaw jasność na 40",
+"request": {
+"action": "brightness",
+"value": 40,
+"language": "pl"
+}
+},
+{
+"text": "warm 40%",
+"request": {
+"action": "colour",
+"value": [
+255,
+179,
+71
+],
+"level": 40
+}
+},
+{
+"text": "40% warm",
+"request": {
+"action": "colour",
+"value": [
+255,
+179,
+71
+],
+"level": 40
+}
+},
+{
+"text": "#ffb347",
+"request": {
+"action": "colour",
+"value": [
+255,
+179,
+71
+]
+}
+},
+{
+"text": "#fa0",
+"request": {
+"action": "colour",
+"value": [
+255,
+170,
+0
+]
+}
+},
+{
+"text": "kolor 255 136 0",
+"request": {
+"action": "colour",
+"value": [
+255,
+136,
+0
+],
+"language": "pl"
+}
+},
+{
+"text": "2700K",
+"request": {
+"action": "colour",
+"value": [
+255,
+167,
+87
+]
+}
+},
+{
+"text": "party for 10 minutes",
+"request": {
+"action": "effect",
+"value": "party",
+"duration": 600.0
+}
+},
+{
+"text": "impreza na 10 minut",
+"request": {
+"action": "effect",
+"value": "party",
+"duration": 600.0,
+"language": "pl"
+}
+},
+{
+"text": "on for 20 min",
+"request": {
+"action": "on",
+"duration": 1200.0
+}
+},
+{
+"text": "sunset in 30 minutes",
+"request": {
+"action": "effect",
+"value": "sunset",
+"delay": 1800.0
+}
+},
+{
+"text": "zachód słońca za pół godziny",
+"request": {
+"action": "effect",
+"value": "sunset",
+"delay": 1800.0,
+"language": "pl"
+}
+},
+{
+"text": "off at 23:15",
+"request": {
+"action": "off",
+"clock": [
+23,
+15
+]
+}
+},
+{
+"text": "zgaś o 23:15 codziennie",
+"request": {
+"action": "off",
+"clock": [
+23,
+15
+],
+"daily": true,
+"language": "pl"
+}
+},
+{
+"text": "10% over 5 minutes",
+"request": {
+"action": "brightness",
+"value": 10,
+"fade": 300.0
+}
+},
+{
+"text": "10% przez 5 minut",
+"request": {
+"action": "brightness",
+"value": 10,
+"fade": 300.0,
+"language": "pl"
+}
+},
+{
+"text": "świeca przez 2 godziny",
+"request": {
+"action": "effect",
+"value": "fire",
+"duration": 7200.0,
+"language": "pl"
+}
+},
+{
+"text": "off over 1 h 30 min",
+"request": {
+"action": "off",
+"fade": 5400.0
+}
+},
+{
+"text": "darker 25",
+"request": {
+"action": "step",
+"value": -25
+}
+},
+{
+"text": "jaśniej",
+"request": {
+"action": "step",
+"value": 10,
+"language": "pl"
+}
+},
+{
+"text": "cancel 3",
+"request": {
+"action": "cancel",
+"value": 3
+}
+},
+{
+"text": "anuluj wszystko",
+"request": {
+"action": "cancel",
+"value": "all",
+"language": "pl"
+}
+},
+{
+"text": "/status@my_lamp_bot",
+"request": {
+"action": "status"
+}
+},
+{
+"text": "",
+"error": [
+"empty",
+"",
+""
+]
+},
+{
+"text": "300",
+"error": [
+"range",
+"percent 0-100",
+""
+]
+},
+{
+"text": "party 10 minutes",
+"error": [
+"clause",
+"10 minutes",
+""
+]
+},
+{
+"text": "on off",
+"error": [
+"twice",
+"off",
+""
+]
+},
+{
+"text": "#12",
+"error": [
+"hex",
+"#12",
+""
+]
+},
+{
+"text": "at 25:10 on",
+"error": [
+"clock",
+"25:10",
+""
+]
+},
+{
+"text": "every day on",
+"error": [
+"daily",
+"",
+""
+]
+},
+{
+"text": "party over 5 minutes",
+"error": [
+"fade",
+"",
+""
+]
+},
+{
+"text": "off in 5 minutes at 7:00",
+"error": [
+"twice",
+"in, at",
+""
+]
+},
+{
+"text": "the lamp",
+"error": [
+"no action",
+"the",
+""
+]
+},
+{
+"text": "rm -rf /",
+"error": [
+"word",
+"rm",
+""
+]
+},
+{
+"text": "party\",\"on\":false",
+"error": [
+"word",
+"\"",
+""
+]
+},
+{
+"text": "on in 90 days",
+"error": [
+"word",
+"days",
+""
+]
+},
+{
+"text": "on in 9999 hours",
+"error": [
+"time",
+"",
+""
+]
+},
+{
+"text": "brightnes 40",
+"error": [
+"word",
+"brightnes",
+"brightness"
+]
+},
+{
+"text": "sunset in 10 seconds",
+"request": {
+"action": "effect",
+"value": "sunset",
+"delay": 10.0
+}
+},
+{
+"text": "party",
+"request": {
+"action": "effect",
+"value": "party"
+}
+},
+{
+"text": "brightness 40",
+"request": {
+"action": "brightness",
+"value": 40
+}
+},
+{
+"text": "12.5",
+"request": {
+"action": "brightness",
+"value": 12
+}
+},
+{
+"text": "13,5%",
+"request": {
+"action": "brightness",
+"value": 14
+}
+},
+{
+"text": "turm on",
+"error": [
+"word",
+"turm",
+"turn"
+]
+},
+{
+"text": "zielny",
+"error": [
+"word",
+"zielny",
+"zielony"
+]
+},
+{
+"text": "rainbow for 1 h",
+"request": {
+"action": "effect",
+"value": "rainbow",
+"duration": 3600.0
+}
+},
+{
+"text": "desk blue",
+"request": {
+"action": "colour",
+"value": [
+0,
+110,
+255
+],
+"lamp": "desk"
+}
+},
+{
+"text": "on 30 red",
+"request": {
+"action": "colour",
+"value": [
+255,
+0,
+0
+],
+"level": 30
+}
+},
+{
+"text": "red 30",
+"request": {
+"action": "colour",
+"value": [
+255,
+0,
+0
+],
+"level": 30
+}
+},
+{
+"text": "constructor",
+"error": [
+"word",
+"constructor",
+""
+]
+},
+{
+"text": "__proto__",
+"error": [
+"word",
+"__proto__",
+""
+]
+},
+{
+"text": "hours anuluj",
+"error": [
+"word",
+"hours",
+""
+]
+},
+{
+"text": "wschod h godzine 12 wschod",
+"error": [
+"word",
+"h",
+""
+]
+},
+{
+"text": "zimna -5 wschod desk s",
+"error": [
+"word",
+"-",
+""
+]
+},
+{
+"text": "at zimna start # party wlaczyc",
+"error": [
+"word",
+"at",
+""
+]
+},
+{
+"text": "whoami",
+"request": {
+"action": "whoami"
+}
+},
+{
+"text": "wylacz swiatla ustaw green godz",
+"error": [
+"twice",
+"green",
+""
+]
+},
+{
+"text": "lampe # party the",
+"error": [
+"hex",
+"#",
+""
+]
+},
+{
+"text": "every anuluj fioletowy out",
+"error": [
+"word",
+"every",
+""
+]
+},
+{
+"text": "cold every tecza a",
+"error": [
+"word",
+"every",
+""
+]
+},
+{
+"text": "swieca kitchen minut",
+"error": [
+"word",
+"minut",
+""
+]
+},
+{
+"text": "hour hour 12 i #abc",
+"error": [
+"word",
+"hour",
+""
+]
+},
+{
+"text": "0 efekt whoami",
+"error": [
+"twice",
+"whoami",
+""
+]
+},
+{
+"text": "every 12 minuty",
+"error": [
+"word",
+"every",
+""
+]
+},
+{
+"text": "colour and k green cancel sec",
+"error": [
+"word",
+"k",
+""
+]
+},
+{
+"text": "0 dimmer the candle start niebieski",
+"error": [
+"twice",
+"dimmer",
+""
+]
+},
+{
+"text": "przez wylacz godziny wylacz",
+"error": [
+"time",
+"wylacz",
+""
+]
+},
+{
+"text": "hour minute # zielona zimna out",
+"error": [
+"word",
+"hour",
+""
+]
+},
+{
+"text": "darker",
+"request": {
+"action": "step",
+"value": -10
+}
+},
+{
+"text": "m min day blue czerwono",
+"error": [
+"word",
+"m",
+""
+]
+},
+{
+"text": "wylacz over yellow żółć 7:00 pink",
+"error": [
+"word",
+"over",
+""
+]
+},
+{
+"text": "over rozowa over i",
+"error": [
+"word",
+"over",
+""
+]
+},
+{
+"text": "godzin",
+"error": [
+"word",
+"godzin",
+""
+]
+},
+{
+"text": "zielony and lampe 10 tecza",
+"error": [
+"twice",
+"tecza",
+""
+]
+},
+{
+"text": "sekundy minute wlaczyc",
+"error": [
+"word",
+"sekundy",
+""
+]
+},
+{
+"text": "k yellow pink hours",
+"error": [
+"word",
+"k",
+""
+]
+},
+{
+"text": "brighter an",
+"request": {
+"action": "step",
+"value": 10
+}
+},
+{
+"text": "purple % godzine zielona",
+"error": [
+"word",
+"godzine",
+""
+]
+},
+{
+"text": "zapal brighter effect every",
+"error": [
+"twice",
+"brighter",
+""
+]
+},
+{
+"text": "an niebieski godzina",
+"error": [
+"word",
+"godzina",
+""
+]
+},
+{
+"text": "fioletowy yellow",
+"error": [
+"twice",
+"yellow",
+""
+]
+},
+{
+"text": "kuchni czerwono swiatlo",
+"request": {
+"action": "colour",
+"value": [
+255,
+0,
+0
+],
+"lamp": "kuchni",
+"language": "pl"
+}
+},
+{
+"text": "sie",
+"error": [
+"no action",
+"sie",
+""
+]
+},
+{
+"text": "day",
+"error": [
+"word",
+"day",
+""
+]
+},
+{
+"text": "make niebiesko cool to zimno bialo",
+"error": [
+"twice",
+"cool",
+""
+]
+},
+{
+"text": "by stan godzina min",
+"error": [
+"word",
+"godzina",
+""
+]
+},
+{
+"text": "kitchen tecza for kimjestem orange color",
+"error": [
+"word",
+"for",
+""
+]
+},
+{
+"text": "oddech cool lista sekund bialo",
+"error": [
+"twice",
+"cool",
+""
+]
+},
+{
+"text": "biala zielona to brightness to",
+"error": [
+"twice",
+"zielona",
+""
+]
+},
+{
+"text": "hours swieca sekunde",
+"error": [
+"word",
+"hours",
+""
+]
+},
+{
+"text": "sunrise and blue",
+"error": [
+"twice",
+"blue",
+""
+]
+},
+{
+"text": "candle % menu on 5",
+"error": [
+"twice",
+"menu",
+""
+]
+},
+{
+"text": "k rainbow h #abc cool",
+"error": [
+"word",
+"k",
+""
+]
+},
+{
+"text": "sunset please of every mins o",
+"error": [
+"word",
+"every",
+""
+]
+},
+{
+"text": "for",
+"error": [
+"word",
+"for",
+""
+]
+},
+{
+"text": "lista red out",
+"error": [
+"twice",
+"red",
+""
+]
+},
+{
+"text": "sekunda cieply na rainbow wylaczyc sec",
+"error": [
+"word",
+"sekunda",
+""
+]
+},
+{
+"text": "white",
+"request": {
+"action": "colour",
+"value": [
+255,
+255,
+255
+]
+}
+},
+{
+"text": "zimno zapal min",
+"error": [
+"twice",
+"zapal",
+""
+]
+},
+{
+"text": "5",
+"request": {
+"action": "brightness",
+"value": 5
+}
+},
+{
+"text": "jobs cancel codziennie min tryb",
+"error": [
+"number",
+"codziennie",
+""
+]
+},
+{
+"text": "purple",
+"request": {
+"action": "colour",
+"value": [
+150,
+40,
+255
+]
+}
+},
+{
+"text": "lista o",
+"error": [
+"word",
+"o",
+""
+]
+},
+{
+"text": "white",
+"request": {
+"action": "colour",
+"value": [
+255,
+255,
+255
+]
+}
+},
+{
+"text": "# to ustaw",
+"error": [
+"hex",
+"#",
+""
+]
+},
+{
+"text": "secs",
+"error": [
+"word",
+"secs",
+""
+]
+},
+{
+"text": "at wylaczyc zielony green sekund",
+"error": [
+"word",
+"at",
+""
+]
+},
+{
+"text": "zgas zolta ustaw for",
+"error": [
+"twice",
+"zolta",
+""
+]
+},
+{
+"text": "wylaczyc wylaczyc",
+"error": [
+"twice",
+"wylaczyc",
+""
+]
+},
+{
+"text": "codziennie for dimmer seconds",
+"error": [
+"time",
+"dimmer",
+""
+]
+},
+{
+"text": "menu lighter rozowa",
+"error": [
+"twice",
+"lighter",
+""
+]
+},
+{
+"text": "hour violet bialo zolto",
+"error": [
+"word",
+"hour",
+""
+]
+},
+{
+"text": "cancel",
+"error": [
+"number",
+"number",
+""
+]
+},
+{
+"text": "lampe",
+"error": [
+"no action",
+"lampe",
+""
+]
+},
+{
+"text": "switch minuty wylacz zachod",
+"error": [
+"word",
+"minuty",
+""
+]
+},
+{
+"text": "swiatla rozowy the a rainbow fioletowa",
+"error": [
+"twice",
+"rainbow",
+""
+]
+},
+{
+"text": "prosze yellow h swieca",
+"error": [
+"word",
+"h",
+""
+]
+},
+{
+"text": "red",
+"request": {
+"action": "colour",
+"value": [
+255,
+0,
+0
+]
+}
+},
+{
+"text": "green hours to cool anuluj",
+"error": [
+"word",
+"hours",
+""
+]
+},
+{
+"text": "10",
+"request": {
+"action": "brightness",
+"value": 10
+}
+},
+{
+"text": "day minutes przez",
+"error": [
+"word",
+"day",
+""
+]
+},
+{
+"text": "sunrise",
+"request": {
+"action": "effect",
+"value": "sunrise"
+}
+},
+{
+"text": "5",
+"request": {
+"action": "brightness",
+"value": 5
+}
+},
+{
+"text": "do o switch efekt lights minuta",
+"error": [
+"word",
+"minuta",
+""
+]
+},
+{
+"text": "tryb",
+"error": [
+"no action",
+"tryb",
+""
+]
+},
+{
+"text": "on pomoc slonca wylacz status stan",
+"error": [
+"twice",
+"pomoc",
+""
+]
+},
+{
+"text": "bialy swiec desk lista",
+"error": [
+"twice",
+"swiec",
+""
+]
+},
+{
+"text": "effect",
+"error": [
+"no action",
+"effect",
+""
+]
+},
+{
+"text": "h h the out set sekunda",
+"error": [
+"word",
+"h",
+""
+]
+},
+{
+"text": "zimno minutes stan minute minute over",
+"error": [
+"word",
+"minutes",
+""
+]
+},
+{
+"text": "zrob zimno",
+"request": {
+"action": "colour",
+"value": [
+230,
+235,
+255
+],
+"language": "pl"
+}
+},
+{
+"text": "by sunset",
+"request": {
+"action": "effect",
+"value": "sunset"
+}
+},
+{
+"text": "please party fioletowa impreza purple swieca",
+"error": [
+"twice",
+"fioletowa",
+""
+]
+},
+{
+"text": "pink",
+"request": {
+"action": "colour",
+"value": [
+255,
+80,
+160
+]
+}
+},
+{
+"text": "codziennie ogien",
+"error": [
+"daily",
+"",
+""
+]
+},
+{
+"text": "day ogien minuty h # it",
+"error": [
+"word",
+"day",
+""
+]
+},
+{
+"text": "brightness 7:00",
+"error": [
+"word",
+"7:00",
+""
+]
+},
+{
+"text": "whoami seconds",
+"error": [
+"word",
+"seconds",
+""
+]
+},
+{
+"text": "% sekunde breathe lampy",
+"error": [
+"word",
+"sekunde",
+""
+]
+},
+{
+"text": "help please",
+"request": {
+"action": "help"
+}
+},
+{
+"text": "hour yellow",
+"error": [
+"word",
+"hour",
+""
+]
+},
+{
+"text": "in min",
+"error": [
+"word",
+"in",
+""
+]
+},
+{
+"text": "efekt for godz",
+"error": [
+"word",
+"for",
+""
+]
+},
+{
+"text": "hour green cold swiec s",
+"error": [
+"word",
+"hour",
+""
+]
+},
+{
+"text": "cieply minuty zimno sec",
+"error": [
+"word",
+"minuty",
+""
+]
+},
+{
+"text": "swieca kolor",
+"request": {
+"action": "effect",
+"value": "fire",
+"language": "pl"
+}
+},
+{
+"text": "godzina sunrise kitchen ustaw minutes sec",
+"error": [
+"word",
+"godzina",
+""
+]
+},
+{
+"text": "lighter min swiatla na wylaczyc 50",
+"error": [
+"word",
+"min",
+""
+]
+},
+{
+"text": "by slonca",
+"error": [
+"no action",
+"by",
+""
+]
+},
+{
+"text": "żółć",
+"error": [
+"word",
+"zolc",
+""
+]
+},
+{
+"text": "zimno bialo czerwona",
+"error": [
+"twice",
+"bialo",
+""
+]
+},
+{
+"text": "a effect",
+"error": [
+"no action",
+"a",
+""
+]
+},
+{
+"text": "99:99",
+"error": [
+"word",
+"99:99",
+""
+]
+},
+{
+"text": "white wylacz biala",
+"error": [
+"twice",
+"wylacz",
+""
+]
+},
+{
+"text": "lights",
+"error": [
+"no action",
+"lights",
+""
+]
+},
+{
+"text": "jobs",
+"request": {
+"action": "list"
+}
+},
+{
+"text": "kitchen blue violet",
+"error": [
+"twice",
+"violet",
+""
+]
+},
+{
+"text": "lights orange off zolto rozowy",
+"error": [
+"twice",
+"off",
+""
+]
+},
+{
+"text": "cieplo",
+"request": {
+"action": "colour",
+"value": [
+255,
+179,
+71
+],
+"language": "pl"
+}
+},
+{
+"text": "mode secs cancel zolty na",
+"error": [
+"word",
+"secs",
+""
+]
+},
+{
+"text": "do",
+"error": [
+"no action",
+"do",
+""
+]
+},
+{
+"text": "tecza",
+"request": {
+"action": "effect",
+"value": "rainbow",
+"language": "pl"
+}
+},
+{
+"text": "12 stan 5 pink sie",
+"error": [
+"twice",
+"stan",
+""
+]
+},
+{
+"text": "niebieski effect color to",
+"request": {
+"action": "colour",
+"value": [
+0,
+110,
+255
+],
+"language": "pl"
+}
+},
+{
+"text": "list min orange",
+"error": [
+"word",
+"min",
+""
+]
+},
+{
+"text": "m jobs second purple lampy",
+"error": [
+"word",
+"m",
+""
+]
+},
+{
+"text": "light mode by lights start fioletowa",
+"error": [
+"twice",
+"fioletowa",
+""
+]
+},
+{
+"text": "sunset plan minuta % by by",
+"error": [
+"twice",
+"plan",
+""
+]
+},
+{
+"text": "minutes by zachod yellow",
+"error": [
+"word",
+"minutes",
+""
+]
+},
+{
+"text": "lamp plan",
+"request": {
+"action": "list"
+}
+},
+{
+"text": "please mins",
+"error": [
+"word",
+"mins",
+""
+]
+},
+{
+"text": "party stan green zgas help s",
+"error": [
+"twice",
+"stan",
+""
+]
+},
+{
+"text": "red sie purple",
+"error": [
+"twice",
+"purple",
+""
+]
+},
+{
+"text": "min oddech tryb",
+"error": [
+"word",
+"min",
+""
+]
+},
+{
+"text": "purple",
+"request": {
+"action": "colour",
+"value": [
+150,
+40,
+255
+]
+}
+},
+{
+"text": "start",
+"request": {
+"action": "help"
+}
+},
+{
+"text": "stan plan slonca light biala",
+"error": [
+"twice",
+"plan",
+""
+]
+},
+{
+"text": "minuty efekt",
+"error": [
+"word",
+"minuty",
+""
+]
+},
+{
+"text": "turn of hours pomoc",
+"error": [
+"word",
+"hours",
+""
+]
+},
+{
+"text": "the mins white bialy",
+"error": [
+"word",
+"mins",
+""
+]
+},
+{
+"text": "fioletowa blue kuchni",
+"error": [
+"twice",
+"blue",
+""
+]
+},
+{
+"text": "o h rozowy minute",
+"error": [
+"word",
+"o",
+""
+]
+},
+{
+"text": "niebiesko seconds sekund lampa 7:00",
+"error": [
+"word",
+"seconds",
+""
+]
+},
+{
+"text": "sec godzina light on sie do",
+"error": [
+"word",
+"sec",
+"swiec"
+]
+},
+{
+"text": "white a cieply swiatla",
+"error": [
+"twice",
+"cieply",
+""
+]
+},
+{
+"text": "out seconds",
+"error": [
+"word",
+"seconds",
+""
+]
+},
+{
+"text": "min plan zielono colour menu sunrise",
+"error": [
+"word",
+"min",
+""
+]
+},
+{
+"text": "a",
+"error": [
+"no action",
+"a",
+""
+]
+},
+{
+"text": "swiec",
+"request": {
+"action": "on",
+"language": "pl"
+}
+},
+{
+"text": "zimna darker min #abc zolta",
+"error": [
+"twice",
+"darker",
+""
+]
+},
+{
+"text": "jasnosc anuluj for",
+"error": [
+"number",
+"for",
+""
+]
+},
+{
+"text": "slonca out ciemniej 0 -5",
+"error": [
+"range",
+"step 1-100",
+""
+]
+},
+{
+"text": "#abc at",
+"error": [
+"word",
+"at",
+""
+]
+},
+{
+"text": "kolor cool yellow swiatlo",
+"error": [
+"twice",
+"yellow",
+""
+]
+},
+{
+"text": "darker cieply whoami second",
+"error": [
+"twice",
+"cieply",
+""
+]
+},
+{
+"text": "lighter in ciepla secs swiec sunset",
+"error": [
+"time",
+"ciepla",
+""
+]
+},
+{
+"text": "fire bialy 99:99 lampy fioletowy fioletowa",
+"error": [
+"twice",
+"bialy",
+""
+]
+},
+{
+"text": "violet fire day to czerwona",
+"error": [
+"twice",
+"fire",
+""
+]
+},
+{
+"text": "pomoc zachod warm",
+"error": [
+"twice",
+"zachod",
+""
+]
+},
+{
+"text": "zapal hour",
+"error": [
+"word",
+"hour",
+""
+]
+},
+{
+"text": "kimjestem swiec plan kimjestem secs",
+"error": [
+"twice",
+"swiec",
+""
+]
+},
+{
+"text": "desk",
+"error": [
+"no action",
+"desk",
+""
+]
+},
+{
+"text": "oddech candle lamp zgas",
+"error": [
+"twice",
+"candle",
+""
+]
+},
+{
+"text": "out second 12 na",
+"error": [
+"word",
+"second",
+""
+]
+},
+{
+"text": "status s",
+"error": [
+"word",
+"s",
+""
+]
+},
+{
+"text": "zolto jobs",
+"error": [
+"twice",
+"jobs",
+""
+]
+},
+{
+"text": "godz",
+"error": [
+"word",
+"godz",
+""
+]
+},
+{
+"text": "blue 2700 5 swiatlo every secs",
+"error": [
+"range",
+"percent 0-100",
+""
+]
+},
+{
+"text": "green turn an pomaranczowa status",
+"error": [
+"twice",
+"pomaranczowa",
+""
+]
+},
+{
+"text": "tecza dimmer godzin list i zapal",
+"error": [
+"twice",
+"dimmer",
+""
+]
+},
+{
+"text": "out zgas color 99:99 cieply",
+"error": [
+"twice",
+"zgas",
+""
+]
+},
+{
+"text": "pomaranczowy s purple colour",
+"error": [
+"word",
+"s",
+""
+]
+},
+{
+"text": "niebieska godzine min dimmer",
+"error": [
+"word",
+"godzine",
+""
+]
+},
+{
+"text": "biala ogien sek",
+"error": [
+"twice",
+"ogien",
+""
+]
+},
+{
+"text": "orange i #abc white make",
+"error": [
+"twice",
+"#abc",
+""
+]
+},
+{
+"text": "rozowa 10 violet biala the tecza",
+"error": [
+"twice",
+"violet",
+""
+]
+},
+{
+"text": "slonca sec green white",
+"error": [
+"word",
+"sec",
+"swiec"
+]
+},
+{
+"text": "please 50 kolor h wylacz white",
+"error": [
+"word",
+"h",
+""
+]
+},
+{
+"text": "ustaw",
+"error": [
+"no action",
+"ustaw",
+""
+]
+},
+{
+"text": "prosze",
+"error": [
+"no action",
+"prosze",
+""
+]
+},
+{
+"text": "colour zolty godzina the zgas godziny",
+"error": [
+"word",
+"godzina",
+""
+]
+},
+{
+"text": "oddech",
+"request": {
+"action": "effect",
+"value": "breathe",
+"language": "pl"
+}
+},
+{
+"text": "by -5 on warm swiatlo %",
+"error": [
+"word",
+"-",
+""
+]
+},
+{
+"text": "minuty plan ciemniej",
+"error": [
+"word",
+"minuty",
+""
+]
+},
+{
+"text": "cieplo it 2700 10 pomoc k",
+"error": [
+"range",
+"percent 0-100",
+""
+]
+},
+{
+"text": "zimny",
+"request": {
+"action": "colour",
+"value": [
+230,
+235,
+255
+],
+"language": "pl"
+}
+},
+{
+"text": "cold minuta",
+"error": [
+"word",
+"minuta",
+""
+]
+},
+{
+"text": "sek 12 zolty na",
+"error": [
+"word",
+"sek",
+""
+]
+},
+{
+"text": "sunrise a",
+"request": {
+"action": "effect",
+"value": "sunrise"
+}
+},
+{
+"text": "zrob",
+"error": [
+"no action",
+"zrob",
+""
+]
+},
+{
+"text": "godz",
+"error": [
+"word",
+"godz",
+""
+]
+},
+{
+"text": "cieply",
+"request": {
+"action": "colour",
+"value": [
+255,
+179,
+71
+],
+"language": "pl"
+}
+},
+{
+"text": "dimmer sunrise cool",
+"error": [
+"twice",
+"sunrise",
+""
+]
+},
+{
+"text": "godziny brightness prosze przez pomaranczowa godzina",
+"error": [
+"word",
+"godziny",
+""
+]
+},
+{
+"text": "slonca blue min breathe",
+"error": [
+"word",
+"min",
+""
+]
+},
+{
+"text": "ciepla min sunrise light",
+"error": [
+"word",
+"min",
+""
+]
+},
+{
+"text": "pomaranczowy",
+"request": {
+"action": "colour",
+"value": [
+255,
+120,
+0
+],
+"language": "pl"
+}
+},
+{
+"text": "sec lighter",
+"error": [
+"word",
+"sec",
+"swiec"
+]
+},
+{
+"text": "it fioletowy swiatla jasniej sekunde",
+"error": [
+"twice",
+"jasniej",
+""
+]
+},
+{
+"text": "purple -5",
+"error": [
+"word",
+"-",
+""
+]
+},
+{
+"text": "zimna tecza czerwony",
+"error": [
+"twice",
+"tecza",
+""
+]
+},
+{
+"text": "kimjestem #abc light",
+"error": [
+"twice",
+"#abc",
+""
+]
+},
+{
+"text": "godziny #abc m swieca min 99:99",
+"error": [
+"word",
+"godziny",
+""
+]
+},
+{
+"text": "sec sie candle -5",
+"error": [
+"word",
+"sec",
+"swiec"
+]
+},
+{
+"text": "blue",
+"request": {
+"action": "colour",
+"value": [
+0,
+110,
+255
+]
+}
+},
+{
+"text": "biala",
+"request": {
+"action": "colour",
+"value": [
+255,
+255,
+255
+],
+"language": "pl"
+}
+},
+{
+"text": "off",
+"request": {
+"action": "off"
+}
+},
+{
+"text": "niebieski sekunde",
+"error": [
+"word",
+"sekunde",
+""
+]
+},
+{
+"text": "wschod warm ciepla second out sunrise",
+"error": [
+"twice",
+"warm",
+""
+]
+},
+{
+"text": "of zielono",
+"request": {
+"action": "colour",
+"value": [
+0,
+255,
+0
+],
+"language": "pl"
+}
+},
+{
+"text": "breathe",
+"request": {
+"action": "effect",
+"value": "breathe"
+}
+},
+{
+"text": "breathe ciepla secs tryb",
+"error": [
+"twice",
+"ciepla",
+""
+]
+},
+{
+"text": "codziennie 2700 za",
+"error": [
+"range",
+"percent 0-100",
+""
+]
+},
+{
+"text": "5 rainbow 5",
+"error": [
+"twice",
+"5",
+""
+]
+},
+{
+"text": "sekund min violet in",
+"error": [
+"word",
+"sekund",
+""
+]
+},
+{
+"text": "off pink violet",
+"error": [
+"twice",
+"pink",
+""
+]
+},
+{
+"text": "of #abc sekunde",
+"error": [
+"word",
+"sekunde",
+""
+]
+},
+{
+"text": "anuluj",
+"error": [
+"number",
+"number",
+""
+]
+},
+{
+"text": "start zapal h on k",
+"error": [
+"twice",
+"zapal",
+""
+]
+},
+{
+"text": "purple every fioletowy minute",
+"error": [
+"word",
+"every",
+""
+]
+},
+{
+"text": "biala wlaczyc rainbow orange",
+"error": [
+"twice",
+"wlaczyc",
+""
+]
+},
+{
+"text": "godzina",
+"error": [
+"word",
+"godzina",
+""
+]
+},
+{
+"text": "oddech",
+"request": {
+"action": "effect",
+"value": "breathe",
+"language": "pl"
+}
+},
+{
+"text": "red the swieca",
+"error": [
+"twice",
+"swieca",
+""
+]
+},
+{
+"text": "pomaranczowy off out",
+"error": [
+"twice",
+"off",
+""
+]
+},
+{
+"text": "kimjestem prosze minuta h mode desk",
+"error": [
+"word",
+"minuta",
+""
+]
+},
+{
+"text": "sekunda kitchen minute zielona",
+"error": [
+"word",
+"sekunda",
+""
+]
+},
+{
+"text": "wylaczyc sec",
+"error": [
+"word",
+"sec",
+"swiec"
+]
+},
+{
+"text": "7:00",
+"error": [
+"word",
+"7:00",
+""
+]
+},
+{
+"text": "sunrise do #abc turn",
+"error": [
+"twice",
+"#abc",
+""
+]
+},
+{
+"text": "sekunde fioletowa an blue darker",
+"error": [
+"word",
+"sekunde",
+""
+]
+},
+{
+"text": "0 mins",
+"error": [
+"clause",
+"0 mins",
+""
+]
+},
+{
+"text": "slonca breathe zielona czerwona",
+"error": [
+"twice",
+"zielona",
+""
+]
+},
+{
+"text": "żółć menu yellow",
+"error": [
+"word",
+"zolc",
+""
+]
+},
+{
+"text": "out sec zimny zachod hour",
+"error": [
+"word",
+"sec",
+"swiec"
+]
+},
+{
+"text": "off minut minute",
+"error": [
+"word",
+"minut",
+""
+]
+},
+{
+"text": "cancel swiatlo please green",
+"error": [
+"number",
+"swiatlo",
+""
+]
+},
+{
+"text": "efekt fioletowa sekunde 7:00",
+"error": [
+"word",
+"sekunde",
+""
+]
+},
+{
+"text": "oddech yellow pomaranczowa color 5 impreza",
+"error": [
+"twice",
+"yellow",
+""
+]
+},
+{
+"text": "green",
+"request": {
+"action": "colour",
+"value": [
+0,
+255,
+0
+]
+}
+},
+{
+"text": "min",
+"error": [
+"word",
+"min",
+""
+]
+},
+{
+"text": "godziny minutes out",
+"error": [
+"word",
+"godziny",
+""
+]
+},
+{
+"text": "czerwony 2700 ciemniej zimny",
+"error": [
+"range",
+"percent 0-100",
+""
+]
+},
+{
+"text": "make kolor",
+"error": [
+"no action",
+"make",
+""
+]
+},
+{
+"text": "mode",
+"error": [
+"no action",
+"mode",
+""
+]
+},
+{
+"text": "an",
+"error": [
+"no action",
+"an",
+""
+]
+},
+{
+"text": "5",
+"request": {
+"action": "brightness",
+"value": 5
+}
+},
+{
+"text": "lighter green sec green mins wylaczyc",
+"error": [
+"twice",
+"green",
+""
+]
+},
+{
+"text": "secs kimjestem",
+"error": [
+"word",
+"secs",
+""
+]
+},
+{
+"text": "12 bialy",
+"request": {
+"action": "colour",
+"value": [
+255,
+255,
+255
+],
+"level": 12,
+"language": "pl"
+}
+},
+{
+"text": "effect by pomoc zgas",
+"error": [
+"twice",
+"zgas",
+""
+]
+},
+{
+"text": "bialy bialo ustaw przez wylaczyc every",
+"error": [
+"twice",
+"bialo",
+""
+]
+},
+{
+"text": "cieplo slonca rainbow biala swiec",
+"error": [
+"twice",
+"rainbow",
+""
+]
+},
+{
+"text": "anuluj",
+"error": [
+"number",
+"number",
+""
+]
+},
+{
+"text": "niebieski rozowy",
+"error": [
+"twice",
+"rozowy",
+""
+]
+},
+{
+"text": "darker bialo 5 -5 2700",
+"error": [
+"twice",
+"bialo",
+""
+]
+},
+{
+"text": "jasniej mins",
+"error": [
+"word",
+"mins",
+""
+]
+},
+{
+"text": "list kuchni wschod make",
+"error": [
+"twice",
+"wschod",
+""
+]
+},
+{
+"text": "of swiatla minuty sunrise min",
+"error": [
+"word",
+"minuty",
+""
+]
+},
+{
+"text": "start sunset rozowy please",
+"error": [
+"twice",
+"sunset",
+""
+]
+},
+{
+"text": "10 in bialy",
+"error": [
+"word",
+"in",
+""
+]
+},
+{
+"text": "zolty desk",
+"request": {
+"action": "colour",
+"value": [
+255,
+210,
+0
+],
+"lamp": "desk",
+"language": "pl"
+}
+},
+{
+"text": "zgas 2700",
+"error": [
+"range",
+"percent 0-100",
+""
+]
+},
+{
+"text": "godziny bialy minut menu",
+"error": [
+"word",
+"godziny",
+""
+]
+},
+{
+"text": "switch",
+"error": [
+"no action",
+"switch",
+""
+]
+},
+{
+"text": "it sekundy set status min",
+"error": [
+"word",
+"sekundy",
+""
+]
+},
+{
+"text": "zolta hours cold sunset",
+"error": [
+"word",
+"hours",
+""
+]
+},
+{
+"text": "pink zolty violet godzina 2700",
+"error": [
+"twice",
+"zolty",
+""
+]
+},
+{
+"text": "at kitchen zielono",
+"request": {
+"action": "colour",
+"value": [
+0,
+255,
+0
+],
+"lamp": "kitchen",
+"language": "pl"
+}
+},
+{
+"text": "green lista seconds",
+"error": [
+"twice",
+"lista",
+""
+]
+},
+{
+"text": "-5 lights czerwony rainbow green cancel",
+"error": [
+"word",
+"-",
+""
+]
+},
+{
+"text": "m przez k",
+"error": [
+"word",
+"m",
+""
+]
+},
+{
+"text": "sekundy -5 zgas ogien minute",
+"error": [
+"word",
+"sekundy",
+""
+]
+},
+{
+"text": "slonca brighter for rozowy 2700",
+"error": [
+"word",
+"for",
+""
+]
+},
+{
+"text": "sekunda zgas second",
+"error": [
+"word",
+"sekunda",
+""
+]
+},
+{
+"text": "rainbow",
+"request": {
+"action": "effect",
+"value": "rainbow"
+}
+},
+{
+"text": "lampa violet niebieska sek",
+"error": [
+"twice",
+"niebieska",
+""
+]
+},
+{
+"text": "tecza 12 it list",
+"error": [
+"twice",
+"list",
+""
+]
+},
+{
+"text": "pomoc cold fioletowa godziny",
+"error": [
+"twice",
+"cold",
+""
+]
+},
+{
+"text": "na cieplo",
+"error": [
+"word",
+"na",
+""
+]
+},
+{
+"text": "zielono off min #",
+"error": [
+"twice",
+"off",
+""
+]
+},
+{
+"text": "breathe fioletowy lampy the cieplo",
+"error": [
+"twice",
+"fioletowy",
+""
+]
+},
+{
+"text": "i lista za",
+"error": [
+"word",
+"za",
+""
+]
+},
+{
+"text": "cool help niebiesko minute",
+"error": [
+"twice",
+"help",
+""
+]
+},
+{
+"text": "ustaw",
+"error": [
+"no action",
+"ustaw",
+""
+]
+},
+{
+"text": "na rainbow switch rozowy secs",
+"error": [
+"word",
+"na",
+""
+]
+},
+{
+"text": "wschod help",
+"error": [
+"twice",
+"help",
+""
+]
+},
+{
+"text": "sekunda rainbow",
+"error": [
+"word",
+"sekunda",
+""
+]
+},
+{
+"text": "h niebieski zielono brightness mode za",
+"error": [
+"word",
+"h",
+""
+]
+},
+{
+"text": "breathe",
+"request": {
+"action": "effect",
+"value": "breathe"
+}
+},
+{
+"text": "0 jasniej wlacz s swieca 7:00",
+"error": [
+"twice",
+"jasniej",
+""
+]
+},
+{
+"text": "zolto swieca hour na cieply party",
+"error": [
+"twice",
+"swieca",
+""
+]
+},
+{
+"text": "zgas",
+"request": {
+"action": "off",
+"language": "pl"
+}
+},
+{
+"text": "swiec 10 sekundy minut dimmer",
+"error": [
+"clause",
+"10 sekundy",
+""
+]
+},
+{
+"text": "ustaw ustaw",
+"error": [
+"no action",
+"ustaw",
+""
+]
+},
+{
+"text": "impreza pomaranczowy sunset every zimny",
+"error": [
+"twice",
+"pomaranczowy",
+""
+]
+},
+{
+"text": "niebieski 99:99 anuluj m godzin",
+"error": [
+"word",
+"99:99",
+""
+]
+},
+{
+"text": "yellow at hour",
+"error": [
+"word",
+"at",
+""
+]
+},
+{
+"text": "make ciepla brighter rainbow yellow warm",
+"error": [
+"twice",
+"brighter",
+""
+]
+},
+{
+"text": "biala list",
+"error": [
+"twice",
+"list",
+""
+]
+},
+{
+"text": "lista 50 impreza cieplo",
+"error": [
+"twice",
+"50",
+""
+]
+},
+{
+"text": "please zolta",
+"request": {
+"action": "colour",
+"value": [
+255,
+210,
+0
+],
+"language": "pl"
+}
+},
+{
+"text": "rozowa in",
+"error": [
+"word",
+"in",
+""
+]
+},
+{
+"text": "brighter fire rozowa bialy czerwony czerwono",
+"error": [
+"twice",
+"fire",
+""
+]
+},
+{
+"text": "every lights ciepla niebieska white kimjestem",
+"error": [
+"word",
+"every",
+""
+]
+},
+{
+"text": "kolor cold efekt godzine",
+"error": [
+"word",
+"godzine",
+""
+]
+},
+{
+"text": "it sekund",
+"error": [
+"word",
+"sekund",
+""
+]
+},
+{
+"text": "min godz an breathe zgas",
+"error": [
+"word",
+"min",
+""
+]
+},
+{
+"text": "at secs h green 99:99",
+"error": [
+"word",
+"at",
+""
+]
+},
+{
+"text": "second rozowa seconds sec fire godzin",
+"error": [
+"word",
+"second",
+""
+]
+},
+{
+"text": "jobs swieca",
+"error": [
+"twice",
+"swieca",
+""
+]
+},
+{
+"text": "pomoc zolty pomaranczowa pomoc niebieski an",
+"error": [
+"twice",
+"zolty",
+""
+]
+},
+{
+"text": "at oddech",
+"error": [
+"word",
+"at",
+""
+]
+},
+{
+"text": "wylacz pomaranczowa and a",
+"error": [
+"twice",
+"pomaranczowa",
+""
+]
+},
+{
+"text": "prosze minute niebieska o na min",
+"error": [
+"word",
+"minute",
+""
+]
+},
+{
+"text": "kitchen of blue wlacz",
+"error": [
+"twice",
+"wlacz",
+""
+]
+},
+{
+"text": "minutes set swieca fioletowa biala niebieski",
+"error": [
+"word",
+"minutes",
+""
+]
+},
+{
+"text": "minuta rozowa",
+"error": [
+"word",
+"minuta",
+""
+]
+},
+{
+"text": "zolta",
+"request": {
+"action": "colour",
+"value": [
+255,
+210,
+0
+],
+"language": "pl"
+}
+},
+{
+"text": "zolty light",
+"request": {
+"action": "colour",
+"value": [
+255,
+210,
+0
+],
+"language": "pl"
+}
+},
+{
+"text": "min sunrise",
+"error": [
+"word",
+"min",
+""
+]
+},
+{
+"text": "minute fioletowy light godzine",
+"error": [
+"word",
+"minute",
+""
+]
+},
+{
+"text": "cieply sek kimjestem stan min #",
+"error": [
+"word",
+"sek",
+""
+]
+},
+{
+"text": "sekunde impreza jasniej zielony yellow",
+"error": [
+"word",
+"sekunde",
+""
+]
+},
+{
+"text": "jobs min s",
+"error": [
+"word",
+"min",
+""
+]
+},
+{
+"text": "start fioletowa i czerwono",
+"error": [
+"twice",
+"fioletowa",
+""
+]
+},
+{
+"text": "min efekt red czerwona pomaranczowa",
+"error": [
+"word",
+"min",
+""
+]
+},
+{
+"text": "99:99 stan lamp",
+"error": [
+"word",
+"99:99",
+""
+]
+},
+{
+"text": "cool",
+"request": {
+"action": "colour",
+"value": [
+230,
+235,
+255
+]
+}
+},
+{
+"text": "orange jobs zrob pomoc",
+"error": [
+"twice",
+"jobs",
+""
+]
+},
+{
+"text": "efekt",
+"error": [
+"no action",
+"efekt",
+""
+]
+},
+{
+"text": "-5 anuluj 99:99",
+"error": [
+"word",
+"-",
+""
+]
+},
+{
+"text": "mode sek it kominek",
+"error": [
+"word",
+"sek",
+""
+]
+},
+{
+"text": "czerwona mins hour rozowa",
+"error": [
+"word",
+"mins",
+""
+]
+},
+{
+"text": "off",
+"request": {
+"action": "off"
+}
+},
+{
+"text": "brightness cieplo prosze sek",
+"error": [
+"word",
+"sek",
+""
+]
+},
+{
+"text": "in light",
+"error": [
+"no action",
+"in",
+""
+]
+},
+{
+"text": "czerwona an minuta",
+"error": [
+"word",
+"minuta",
+""
+]
+},
+{
+"text": "cieply whoami 2700",
+"error": [
+"twice",
+"whoami",
+""
+]
+},
+{
+"text": "darker kominek blue jobs orange turn",
+"error": [
+"twice",
+"kominek",
+""
+]
+},
+{
+"text": "whoami help a na help wlacz",
+"error": [
+"twice",
+"help",
+""
+]
+},
+{
+"text": "an",
+"error": [
+"no action",
+"an",
+""
+]
+},
+{
+"text": "party sunset 0 godziny czerwono",
+"error": [
+"twice",
+"sunset",
+""
+]
+},
+{
+"text": "zrob lighter i ogien wlacz orange",
+"error": [
+"twice",
+"ogien",
+""
+]
+},
+{
+"text": "zolto day stan the rozowa to",
+"error": [
+"word",
+"day",
+""
+]
+},
+{
+"text": "10 lampy an breathe",
+"request": {
+"action": "effect",
+"value": "breathe",
+"level": 10,
+"language": "pl"
+}
+},
+{
+"text": "the pomaranczowa",
+"request": {
+"action": "colour",
+"value": [
+255,
+120,
+0
+],
+"language": "pl"
+}
+},
+{
+"text": "menu party",
+"error": [
+"twice",
+"party",
+""
+]
+},
+{
+"text": "yellow minut mins godz",
+"error": [
+"word",
+"minut",
+""
+]
+},
+{
+"text": "stan fire hours",
+"error": [
+"twice",
+"fire",
+""
+]
+},
+{
+"text": "warm minuty",
+"error": [
+"word",
+"minuty",
+""
+]
+},
+{
+"text": "brightness k rozowy",
+"error": [
+"word",
+"k",
+""
+]
+},
+{
+"text": "cieplo hour and the bialy sunset",
+"error": [
+"word",
+"hour",
+""
+]
+},
+{
+"text": "stan #abc hour a tecza",
+"error": [
+"twice",
+"#abc",
+""
+]
+},
+{
+"text": "niebiesko sekundy",
+"error": [
+"word",
+"sekundy",
+""
+]
+},
+{
+"text": "fioletowy -5",
+"error": [
+"word",
+"-",
+""
+]
+},
+{
+"text": "lighter",
+"request": {
+"action": "step",
+"value": 10
+}
+},
+{
+"text": "s",
+"error": [
+"word",
+"s",
+""
+]
+},
+{
+"text": "mode sie",
+"error": [
+"no action",
+"mode",
+""
+]
+},
+{
+"text": "wlaczyc",
+"request": {
+"action": "on",
+"language": "pl"
+}
+},
+{
+"text": "a brighter sek s",
+"error": [
+"word",
+"sek",
+""
+]
+},
+{
+"text": "wylaczyc",
+"request": {
+"action": "off",
+"language": "pl"
+}
+},
+{
+"text": "niebieski turn secs slonca the niebiesko",
+"error": [
+"word",
+"secs",
+""
+]
+},
+{
+"text": "dimmer every wylacz every bialo",
+"error": [
+"word",
+"every",
+""
+]
+},
+{
+"text": "whoami",
+"request": {
+"action": "whoami"
+}
+},
+{
+"text": "sekund sie sek an",
+"error": [
+"word",
+"sekund",
+""
+]
+},
+{
+"text": "every",
+"error": [
+"word",
+"every",
+""
+]
+},
+{
+"text": "sekunda every wlacz",
+"error": [
+"word",
+"sekunda",
+""
+]
+},
+{
+"text": "fioletowy",
+"request": {
+"action": "colour",
+"value": [
+150,
+40,
+255
+],
+"language": "pl"
+}
+},
+{
+"text": "# swieca lampa minuta",
+"error": [
+"hex",
+"#",
+""
+]
+},
+{
+"text": "rainbow pomaranczowy 5 zolta",
+"error": [
+"twice",
+"pomaranczowy",
+""
+]
+},
+{
+"text": "make czerwona wschod czerwona",
+"error": [
+"twice",
+"wschod",
+""
+]
+},
+{
+"text": "stan czerwono s",
+"error": [
+"twice",
+"czerwono",
+""
+]
+},
+{
+"text": "s cieply orange brighter",
+"error": [
+"word",
+"s",
+""
+]
+},
+{
+"text": "-5 wylaczyc",
+"error": [
+"word",
+"-",
+""
+]
+},
+{
+"text": "zimno biala stan bialy",
+"error": [
+"twice",
+"biala",
+""
+]
+},
+{
+"text": "sunset rainbow swieca h pink",
+"error": [
+"twice",
+"rainbow",
+""
+]
+},
+{
+"text": "fioletowy",
+"request": {
+"action": "colour",
+"value": [
+150,
+40,
+255
+],
+"language": "pl"
+}
+},
+{
+"text": "fioletowy light zielony cold",
+"error": [
+"twice",
+"zielony",
+""
+]
+},
+{
+"text": "za set",
+"error": [
+"no action",
+"za",
+""
+]
+},
+{
+"text": "brightness",
+"error": [
+"no action",
+"brightness",
+""
+]
+},
+{
+"text": "kuchni godzina impreza s sek minutes",
+"error": [
+"word",
+"godzina",
+""
+]
+},
+{
+"text": "cieply party by lampe 50",
+"error": [
+"twice",
+"party",
+""
+]
+},
+{
+"text": "minuty it",
+"error": [
+"word",
+"minuty",
+""
+]
+},
+{
+"text": "stan turn impreza sekunda jobs list",
+"error": [
+"twice",
+"impreza",
+""
+]
+},
+{
+"text": "min blue",
+"error": [
+"word",
+"min",
+""
+]
+},
+{
+"text": "12 tecza",
+"request": {
+"action": "effect",
+"value": "rainbow",
+"level": 12,
+"language": "pl"
+}
+},
+{
+"text": "menu jasnosc",
+"request": {
+"action": "help",
+"language": "pl"
+}
+},
+{
+"text": "swieca yellow breathe #abc czerwony zapal",
+"error": [
+"twice",
+"yellow",
+""
+]
+},
+{
+"text": "zolty rozowa codziennie",
+"error": [
+"twice",
+"rozowa",
+""
+]
+},
+{
+"text": "cieply ciepla rozowa",
+"error": [
+"twice",
+"ciepla",
+""
+]
+},
+{
+"text": "przez orange",
+"error": [
+"word",
+"przez",
+"prosze"
+]
+},
+{
+"text": "99:99 zolto niebieska cold min minuta",
+"error": [
+"word",
+"99:99",
+""
+]
+},
+{
+"text": "on by turn zimno",
+"request": {
+"action": "colour",
+"value": [
+230,
+235,
+255
+],
+"language": "pl"
+}
+},
+{
+"text": "please ustaw",
+"error": [
+"no action",
+"please",
+""
+]
+},
+{
+"text": "switch",
+"error": [
+"no action",
+"switch",
+""
+]
+},
+{
+"text": "ciepla menu day",
+"error": [
+"twice",
+"menu",
+""
+]
+},
+{
+"text": "50 minutes",
+"error": [
+"clause",
+"50 minutes",
+""
+]
+},
+{
+"text": "sunset",
+"request": {
+"action": "effect",
+"value": "sunset"
+}
+},
+{
+"text": "zgas 12 czerwono",
+"error": [
+"twice",
+"12",
+""
+]
+},
+{
+"text": "zrob sekund oddech",
+"error": [
+"word",
+"sekund",
+""
+]
+},
+{
+"text": "yellow do",
+"request": {
+"action": "colour",
+"value": [
+255,
+210,
+0
+]
+}
+},
+{
+"text": "swieca",
+"request": {
+"action": "effect",
+"value": "fire",
+"language": "pl"
+}
+},
+{
+"text": "lampe switch slonca zimno",
+"request": {
+"action": "colour",
+"value": [
+230,
+235,
+255
+],
+"language": "pl"
+}
+},
+{
+"text": "lista minut swiec przez pomaranczowy white",
+"error": [
+"word",
+"minut",
+""
+]
+},
+{
+"text": "wylaczyc slonca godzine",
+"error": [
+"word",
+"godzine",
+""
+]
+},
+{
+"text": "candle",
+"request": {
+"action": "effect",
+"value": "fire"
+}
+},
+{
+"text": "minutes zapal breathe",
+"error": [
+"word",
+"minutes",
+""
+]
+},
+{
+"text": "tecza set sec lista white in",
+"error": [
+"word",
+"sec",
+"swiec"
+]
+},
+{
+"text": "zielona in cieply zachod",
+"error": [
+"word",
+"in",
+""
+]
+},
+{
+"text": "fioletowy fioletowy wlacz mins",
+"error": [
+"twice",
+"fioletowy",
+""
+]
+},
+{
+"text": "minuta m wlacz darker",
+"error": [
+"word",
+"minuta",
+""
+]
+},
+{
+"text": "biala 2700 jobs",
+"error": [
+"range",
+"percent 0-100",
+""
+]
+},
+{
+"text": "white switch",
+"request": {
+"action": "colour",
+"value": [
+255,
+255,
+255
+]
+}
+},
+{
+"text": "yellow fioletowy on",
+"error": [
+"twice",
+"fioletowy",
+""
+]
+},
+{
+"text": "kuchni za",
+"error": [
+"word",
+"za",
+""
+]
+},
+{
+"text": "zgas rozowy list please oddech",
+"error": [
+"twice",
+"rozowy",
+""
+]
+},
+{
+"text": "sec wlacz zachod rainbow color mode",
+"error": [
+"word",
+"sec",
+"swiec"
+]
+},
+{
+"text": "o",
+"error": [
+"word",
+"o",
+""
+]
+},
+{
+"text": "do",
+"error": [
+"no action",
+"do",
+""
+]
+},
+{
+"text": "zrob zielona",
+"request": {
+"action": "colour",
+"value": [
+0,
+255,
+0
+],
+"language": "pl"
+}
+},
+{
+"text": "zolto the wylaczyc tecza lista o",
+"error": [
+"twice",
+"wylaczyc",
+""
+]
+},
+{
+"text": "cieplo lamp mode godzin set kolor",
+"error": [
+"word",
+"godzin",
+""
+]
+},
+{
+"text": "at",
+"error": [
+"word",
+"at",
+""
+]
+},
+{
+"text": "m day cold hour cancel kuchni",
+"error": [
+"word",
+"m",
+""
+]
+},
+{
+"text": "sekunde candle wschod godzin",
+"error": [
+"word",
+"sekunde",
+""
+]
+},
+{
+"text": "at zielona zimna",
+"error": [
+"word",
+"at",
+""
+]
+},
+{
+"text": "mins orange",
+"error": [
+"word",
+"mins",
+""
+]
+},
+{
+"text": "zimno 12 m blue",
+"error": [
+"clause",
+"12 m",
+""
+]
+},
+{
+"text": "set slonca niebieski",
+"request": {
+"action": "colour",
+"value": [
+0,
+110,
+255
+],
+"language": "pl"
+}
+},
+{
+"text": "biala",
+"request": {
+"action": "colour",
+"value": [
+255,
+255,
+255
+],
+"language": "pl"
+}
+},
+{
+"text": "lights godz fire żółć",
+"error": [
+"word",
+"godz",
+""
+]
+},
+{
+"text": "ustaw # a wlacz",
+"error": [
+"hex",
+"#",
+""
+]
+},
+{
+"text": "fioletowy min color zachod colour godzina",
+"error": [
+"word",
+"min",
+""
+]
+},
+{
+"text": "o m mode slonca mode",
+"error": [
+"word",
+"o",
+""
+]
+},
+{
+"text": "dimmer jasnosc tryb",
+"request": {
+"action": "step",
+"value": -10,
+"language": "pl"
+}
+},
+{
+"text": "impreza kimjestem for lampe",
+"error": [
+"twice",
+"kimjestem",
+""
+]
+},
+{
+"text": "12 czerwono 0 10 a",
+"error": [
+"twice",
+"0",
+""
+]
+},
+{
+"text": "sunset minuty",
+"error": [
+"word",
+"minuty",
+""
+]
+},
+{
+"text": "fioletowa bialo sekunde",
+"error": [
+"twice",
+"bialo",
+""
+]
+},
+{
+"text": "on",
+"request": {
+"action": "on"
+}
+},
+{
+"text": "niebieska godzina 50 and",
+"error": [
+"word",
+"godzina",
+""
+]
+},
+{
+"text": "bialy zachod minuta",
+"error": [
+"twice",
+"zachod",
+""
+]
+},
+{
+"text": "at sekunde pomaranczowy",
+"error": [
+"word",
+"at",
+""
+]
+},
+{
+"text": "cieply",
+"request": {
+"action": "colour",
+"value": [
+255,
+179,
+71
+],
+"language": "pl"
+}
+},
+{
+"text": "fioletowy",
+"request": {
+"action": "colour",
+"value": [
+150,
+40,
+255
+],
+"language": "pl"
+}
+},
+{
+"text": "darker ustaw bialy wschod zolta",
+"error": [
+"twice",
+"bialy",
+""
+]
+},
+{
+"text": "in h",
+"error": [
+"word",
+"in",
+""
+]
+},
+{
+"text": "s sekunda",
+"error": [
+"word",
+"s",
+""
+]
+},
+{
+"text": "brighter of zimny -5 pomoc",
+"error": [
+"twice",
+"zimny",
+""
+]
+},
+{
+"text": "minuta pomaranczowa swiatla",
+"error": [
+"word",
+"minuta",
+""
+]
+},
+{
+"text": "h start kominek",
+"error": [
+"word",
+"h",
+""
+]
+},
+{
+"text": "fire sunrise fire zapal by sie",
+"error": [
+"twice",
+"sunrise",
+""
+]
+},
+{
+"text": "codziennie",
+"error": [
+"no action",
+"codziennie",
+""
+]
+},
+{
+"text": "swieca fioletowy wlacz",
+"error": [
+"twice",
+"fioletowy",
+""
+]
+},
+{
+"text": "candle",
+"request": {
+"action": "effect",
+"value": "fire"
+}
+},
+{
+"text": "impreza",
+"request": {
+"action": "effect",
+"value": "party",
+"language": "pl"
+}
+},
+{
+"text": "prosze it kuchni wylacz",
+"request": {
+"action": "off",
+"lamp": "kuchni",
+"language": "pl"
+}
+},
+{
+"text": "5 biala 12",
+"error": [
+"twice",
+"12",
+""
+]
+},
+{
+"text": "za make #abc",
+"request": {
+"action": "colour",
+"value": [
+170,
+187,
+204
+],
+"language": "pl"
+}
+},
+{
+"text": "godz day zimna h rozowy jasnosc",
+"error": [
+"word",
+"godz",
+""
+]
+},
+{
+"text": "godziny zimny na",
+"error": [
+"word",
+"godziny",
+""
+]
+},
+{
+"text": "red",
+"request": {
+"action": "colour",
+"value": [
+255,
+0,
+0
+]
+}
+},
+{
+"text": "sec warm",
+"error": [
+"word",
+"sec",
+"swiec"
+]
+},
+{
+"text": "przez 2700 prosze sekund ustaw",
+"error": [
+"range",
+"percent 0-100",
+""
+]
+},
+{
+"text": "na kimjestem zrob kitchen",
+"error": [
+"word",
+"na",
+""
+]
+},
+{
+"text": "prosze party ciepla color",
+"error": [
+"twice",
+"ciepla",
+""
+]
+},
+{
+"text": "przez do",
+"error": [
+"no action",
+"przez",
+""
+]
+},
+{
+"text": "zrob violet niebieska",
+"error": [
+"twice",
+"niebieska",
+""
+]
+},
+{
+"text": "do pink minuta tecza brightness sekunde",
+"error": [
+"word",
+"minuta",
+""
+]
+},
+{
+"text": "k zolta godzina",
+"error": [
+"word",
+"k",
+""
+]
+},
+{
+"text": "light warm jasnosc",
+"request": {
+"action": "colour",
+"value": [
+255,
+179,
+71
+],
+"language": "pl"
+}
+},
+{
+"text": "color cieplo lampy sekundy",
+"error": [
+"word",
+"sekundy",
+""
+]
+},
+{
+"text": "przez czerwono red",
+"error": [
+"word",
+"przez",
+"prosze"
+]
+},
+{
+"text": "2700",
+"error": [
+"range",
+"percent 0-100",
+""
+]
+},
+{
+"text": "sekunda",
+"error": [
+"word",
+"sekunda",
+""
+]
+},
+{
+"text": "colour",
+"error": [
+"no action",
+"colour",
+""
+]
+},
+{
+"text": "ogien in h zrob mins",
+"error": [
+"word",
+"in",
+""
+]
+},
+{
+"text": "yellow violet mode",
+"error": [
+"twice",
+"violet",
+""
+]
+},
+{
+"text": "czerwona #abc",
+"error": [
+"twice",
+"#abc",
+""
+]
+},
+{
+"text": "sie effect czerwono zimno",
+"error": [
+"twice",
+"zimno",
+""
+]
+},
+{
+"text": "for set prosze ciemniej ustaw wlaczyc",
+"error": [
+"twice",
+"wlaczyc",
+""
+]
+},
+{
+"text": "efekt przez minutes rainbow jobs",
+"error": [
+"word",
+"przez",
+"prosze"
+]
+},
+{
+"text": "yellow turn purple 7:00",
+"error": [
+"twice",
+"purple",
+""
+]
+},
+{
+"text": "for sunrise warm i",
+"error": [
+"word",
+"for",
+""
+]
+},
+{
+"text": "sie jobs mins at",
+"error": [
+"word",
+"mins",
+""
+]
+},
+{
+"text": "min zielona brightness red i",
+"error": [
+"word",
+"min",
+""
+]
+},
+{
+"text": "over wylaczyc darker",
+"error": [
+"word",
+"over",
+""
+]
+},
+{
+"text": "on warm cool switch cieply",
+"error": [
+"twice",
+"cool",
+""
+]
+},
+{
+"text": "m dimmer",
+"error": [
+"word",
+"m",
+""
+]
+},
+{
+"text": "codziennie sunset 99:99 ustaw",
+"error": [
+"word",
+"99:99",
+""
+]
+},
+{
+"text": "rozowy 99:99",
+"error": [
+"word",
+"99:99",
+""
+]
+},
+{
+"text": "plan dimmer",
+"error": [
+"twice",
+"dimmer",
+""
+]
+},
+{
+"text": "minuta",
+"error": [
+"word",
+"minuta",
+""
+]
+},
+{
+"text": "effect in biala",
+"error": [
+"word",
+"in",
+""
+]
+},
+{
+"text": "dimmer purple",
+"error": [
+"twice",
+"purple",
+""
+]
+},
+{
+"text": "seconds menu zimna by",
+"error": [
+"word",
+"seconds",
+""
+]
+},
+{
+"text": "fire efekt na",
+"error": [
+"word",
+"na",
+""
+]
+},
+{
+"text": "a ustaw",
+"error": [
+"no action",
+"a",
+""
+]
+},
+{
+"text": "za brightness whoami",
+"request": {
+"action": "whoami",
+"language": "pl"
+}
+},
+{
+"text": "swiec plan swiatla za for",
+"error": [
+"twice",
+"plan",
+""
+]
+},
+{
+"text": "minutes przez",
+"error": [
+"word",
+"minutes",
+""
+]
+},
+{
+"text": "cieplo slonca 10 niebieski tecza seconds",
+"error": [
+"twice",
+"niebieski",
+""
+]
+},
+{
+"text": "lista day",
+"error": [
+"word",
+"day",
+""
+]
+},
+{
+"text": "a godzine whoami do na",
+"error": [
+"word",
+"godzine",
+""
+]
+},
+{
+"text": "green cancel the o the",
+"error": [
+"number",
+"the",
+""
+]
+},
+{
+"text": "swiec rozowa kitchen mins",
+"error": [
+"word",
+"mins",
+""
+]
+},
+{
+"text": "kimjestem darker wschod tryb bialy zolta",
+"error": [
+"twice",
+"darker",
+""
+]
+},
+{
+"text": "turn h wschod kolor blue",
+"error": [
+"word",
+"h",
+""
+]
+},
+{
+"text": "the",
+"error": [
+"no action",
+"the",
+""
+]
+},
+{
+"text": "hours brighter 5",
+"error": [
+"word",
+"hours",
+""
+]
+}
+],
+"runs": [
+{
+"texts": [
+"on",
+"party for 3 s"
+],
+"light": [
+[
+1.0,
+153,
+0,
+119
+],
+[
+1.5,
+153,
+125,
+0
+],
+[
+2.0,
+8,
+0,
+153
+],
+[
+2.5,
+153,
+60,
+0
+],
+[
+3.0,
+0,
+11,
+153
+],
+[
+3.5,
+44,
+0,
+153
+],
+[
+4.0,
+153,
+153,
+153
+],
+[
+4.5,
+153,
+153,
+153
+],
+[
+5.0,
+153,
+153,
+153
+],
+[
+5.5,
+153,
+153,
+153
+],
+[
+6.0,
+153,
+153,
+153
+],
+[
+6.5,
+153,
+153,
+153
+],
+[
+7.0,
+153,
+153,
+153
+],
+[
+7.5,
+153,
+153,
+153
+],
+[
+8.0,
+153,
+153,
+153
+],
+[
+8.5,
+153,
+153,
+153
+],
+[
+9.0,
+153,
+153,
+153
+],
+[
+9.5,
+153,
+153,
+153
+],
+[
+10.0,
+153,
+153,
+153
+],
+[
+10.5,
+153,
+153,
+153
+],
+[
+11.0,
+153,
+153,
+153
+],
+[
+11.5,
+153,
+153,
+153
+],
+[
+12.0,
+153,
+153,
+153
+],
+[
+12.5,
+153,
+153,
+153
+],
+[
+13.0,
+153,
+153,
+153
+],
+[
+13.5,
+153,
+153,
+153
+]
+]
+},
+{
+"texts": [
+"40% warm"
+],
+"light": [
+[
+1.0,
+102,
+72,
+28
+],
+[
+1.5,
+102,
+72,
+28
+],
+[
+2.0,
+102,
+72,
+28
+],
+[
+2.5,
+102,
+72,
+28
+],
+[
+3.0,
+102,
+72,
+28
+],
+[
+3.5,
+102,
+72,
+28
+],
+[
+4.0,
+102,
+72,
+28
+],
+[
+4.5,
+102,
+72,
+28
+],
+[
+5.0,
+102,
+72,
+28
+],
+[
+5.5,
+102,
+72,
+28
+],
+[
+6.0,
+102,
+72,
+28
+],
+[
+6.5,
+102,
+72,
+28
+],
+[
+7.0,
+102,
+72,
+28
+],
+[
+7.5,
+102,
+72,
+28
+],
+[
+8.0,
+102,
+72,
+28
+],
+[
+8.5,
+102,
+72,
+28
+],
+[
+9.0,
+102,
+72,
+28
+],
+[
+9.5,
+102,
+72,
+28
+],
+[
+10.0,
+102,
+72,
+28
+],
+[
+10.5,
+102,
+72,
+28
+],
+[
+11.0,
+102,
+72,
+28
+],
+[
+11.5,
+102,
+72,
+28
+],
+[
+12.0,
+102,
+72,
+28
+],
+[
+12.5,
+102,
+72,
+28
+],
+[
+13.0,
+102,
+72,
+28
+],
+[
+13.5,
+102,
+72,
+28
+]
+]
+},
+{
+"texts": [
+"#ffb347",
+"breathe"
+],
+"light": [
+[
+1.0,
+23,
+16,
+6
+],
+[
+1.5,
+35,
+25,
+10
+],
+[
+2.0,
+68,
+48,
+19
+],
+[
+2.5,
+108,
+76,
+30
+],
+[
+3.0,
+141,
+99,
+39
+],
+[
+3.5,
+153,
+107,
+43
+],
+[
+4.0,
+141,
+99,
+39
+],
+[
+4.5,
+108,
+76,
+30
+],
+[
+5.0,
+68,
+48,
+19
+],
+[
+5.5,
+35,
+25,
+10
+],
+[
+6.0,
+23,
+16,
+6
+],
+[
+6.5,
+35,
+25,
+10
+],
+[
+7.0,
+68,
+48,
+19
+],
+[
+7.5,
+108,
+76,
+30
+],
+[
+8.0,
+141,
+99,
+39
+],
+[
+8.5,
+153,
+107,
+43
+],
+[
+9.0,
+141,
+99,
+39
+],
+[
+9.5,
+108,
+76,
+30
+],
+[
+10.0,
+68,
+48,
+19
+],
+[
+10.5,
+35,
+25,
+10
+],
+[
+11.0,
+23,
+16,
+6
+],
+[
+11.5,
+35,
+25,
+10
+],
+[
+12.0,
+68,
+48,
+19
+],
+[
+12.5,
+108,
+76,
+30
+],
+[
+13.0,
+141,
+99,
+39
+],
+[
+13.5,
+153,
+107,
+43
+]
+]
+},
+{
+"texts": [
+"fire"
+],
+"light": [
+[
+1.0,
+114,
+58,
+7
+],
+[
+1.5,
+112,
+57,
+7
+],
+[
+2.0,
+98,
+47,
+6
+],
+[
+2.5,
+115,
+58,
+7
+],
+[
+3.0,
+132,
+71,
+8
+],
+[
+3.5,
+126,
+67,
+8
+],
+[
+4.0,
+132,
+70,
+8
+],
+[
+4.5,
+104,
+51,
+6
+],
+[
+5.0,
+107,
+53,
+6
+],
+[
+5.5,
+106,
+52,
+6
+],
+[
+6.0,
+128,
+68,
+8
+],
+[
+6.5,
+111,
+55,
+7
+],
+[
+7.0,
+102,
+50,
+6
+],
+[
+7.5,
+109,
+54,
+7
+],
+[
+8.0,
+86,
+40,
+5
+],
+[
+8.5,
+128,
+68,
+8
+],
+[
+9.0,
+106,
+52,
+6
+],
+[
+9.5,
+120,
+62,
+7
+],
+[
+10.0,
+107,
+53,
+6
+],
+[
+10.5,
+114,
+58,
+7
+],
+[
+11.0,
+133,
+72,
+8
+],
+[
+11.5,
+126,
+66,
+8
+],
+[
+12.0,
+131,
+70,
+8
+],
+[
+12.5,
+119,
+62,
+7
+],
+[
+13.0,
+132,
+71,
+8
+],
+[
+13.5,
+120,
+62,
+7
+]
+]
+},
+{
+"texts": [
+"rainbow"
+],
+"light": [
+[
+1.0,
+153,
+76,
+0
+],
+[
+1.5,
+153,
+115,
+0
+],
+[
+2.0,
+153,
+153,
+0
+],
+[
+2.5,
+115,
+153,
+0
+],
+[
+3.0,
+76,
+153,
+0
+],
+[
+3.5,
+38,
+153,
+0
+],
+[
+4.0,
+0,
+153,
+0
+],
+[
+4.5,
+0,
+153,
+38
+],
+[
+5.0,
+0,
+153,
+76
+],
+[
+5.5,
+0,
+153,
+115
+],
+[
+6.0,
+0,
+153,
+153
+],
+[
+6.5,
+0,
+115,
+153
+],
+[
+7.0,
+0,
+76,
+153
+],
+[
+7.5,
+0,
+38,
+153
+],
+[
+8.0,
+0,
+0,
+153
+],
+[
+8.5,
+38,
+0,
+153
+],
+[
+9.0,
+76,
+0,
+153
+],
+[
+9.5,
+115,
+0,
+153
+],
+[
+10.0,
+153,
+0,
+153
+],
+[
+10.5,
+153,
+0,
+115
+],
+[
+11.0,
+153,
+0,
+76
+],
+[
+11.5,
+153,
+0,
+38
+],
+[
+12.0,
+153,
+0,
+0
+],
+[
+12.5,
+153,
+38,
+0
+],
+[
+13.0,
+153,
+76,
+0
+],
+[
+13.5,
+153,
+115,
+0
+]
+]
+},
+{
+"texts": [
+"80%",
+"10% over 5 seconds"
+],
+"light": [
+[
+1.0,
+204,
+204,
+204
+],
+[
+1.5,
+186,
+186,
+186
+],
+[
+2.0,
+168,
+168,
+168
+],
+[
+2.5,
+150,
+150,
+150
+],
+[
+3.0,
+133,
+133,
+133
+],
+[
+3.5,
+115,
+115,
+115
+],
+[
+4.0,
+97,
+97,
+97
+],
+[
+4.5,
+79,
+79,
+79
+],
+[
+5.0,
+61,
+61,
+61
+],
+[
+5.5,
+43,
+43,
+43
+],
+[
+6.0,
+26,
+26,
+26
+],
+[
+6.5,
+26,
+26,
+26
+],
+[
+7.0,
+26,
+26,
+26
+],
+[
+7.5,
+26,
+26,
+26
+],
+[
+8.0,
+26,
+26,
+26
+],
+[
+8.5,
+26,
+26,
+26
+],
+[
+9.0,
+26,
+26,
+26
+],
+[
+9.5,
+26,
+26,
+26
+],
+[
+10.0,
+26,
+26,
+26
+],
+[
+10.5,
+26,
+26,
+26
+],
+[
+11.0,
+26,
+26,
+26
+],
+[
+11.5,
+26,
+26,
+26
+],
+[
+12.0,
+26,
+26,
+26
+],
+[
+12.5,
+26,
+26,
+26
+],
+[
+13.0,
+26,
+26,
+26
+],
+[
+13.5,
+26,
+26,
+26
+]
+]
+},
+{
+"texts": [
+"blue",
+"sunset for 10 seconds"
+],
+"light": [
+[
+1.0,
+153,
+137,
+124
+],
+[
+1.5,
+142,
+124,
+111
+],
+[
+2.0,
+131,
+113,
+98
+],
+[
+2.5,
+120,
+101,
+86
+],
+[
+3.0,
+109,
+91,
+75
+],
+[
+3.5,
+99,
+80,
+65
+],
+[
+4.0,
+90,
+71,
+55
+],
+[
+4.5,
+80,
+61,
+46
+],
+[
+5.0,
+71,
+53,
+38
+],
+[
+5.5,
+62,
+45,
+30
+],
+[
+6.0,
+54,
+38,
+23
+],
+[
+6.5,
+46,
+31,
+17
+],
+[
+7.0,
+39,
+25,
+12
+],
+[
+7.5,
+32,
+19,
+8
+],
+[
+8.0,
+25,
+14,
+4
+],
+[
+8.5,
+19,
+10,
+1
+],
+[
+9.0,
+14,
+7,
+0
+],
+[
+9.5,
+9,
+4,
+0
+],
+[
+10.0,
+5,
+2,
+0
+],
+[
+10.5,
+2,
+1,
+0
+],
+[
+11.0,
+0,
+0,
+0
+],
+[
+11.5,
+0,
+0,
+0
+],
+[
+12.0,
+0,
+0,
+0
+],
+[
+12.5,
+0,
+0,
+0
+],
+[
+13.0,
+0,
+0,
+0
+],
+[
+13.5,
+0,
+0,
+0
+]
+]
+},
+{
+"texts": [
+"sunrise for 8 s"
+],
+"light": [
+[
+1.0,
+7,
+3,
+0
+],
+[
+1.5,
+12,
+6,
+0
+],
+[
+2.0,
+19,
+10,
+1
+],
+[
+2.5,
+27,
+16,
+5
+],
+[
+3.0,
+35,
+22,
+10
+],
+[
+3.5,
+44,
+29,
+16
+],
+[
+4.0,
+54,
+38,
+23
+],
+[
+4.5,
+65,
+47,
+32
+],
+[
+5.0,
+76,
+57,
+42
+],
+[
+5.5,
+87,
+68,
+53
+],
+[
+6.0,
+99,
+80,
+65
+],
+[
+6.5,
+112,
+93,
+78
+],
+[
+7.0,
+125,
+107,
+92
+],
+[
+7.5,
+139,
+121,
+107
+],
+[
+8.0,
+153,
+153,
+153
+],
+[
+8.5,
+153,
+153,
+153
+],
+[
+9.0,
+153,
+153,
+153
+],
+[
+9.5,
+153,
+153,
+153
+],
+[
+10.0,
+153,
+153,
+153
+],
+[
+10.5,
+153,
+153,
+153
+],
+[
+11.0,
+153,
+153,
+153
+],
+[
+11.5,
+153,
+153,
+153
+],
+[
+12.0,
+153,
+153,
+153
+],
+[
+12.5,
+153,
+153,
+153
+],
+[
+13.0,
+153,
+153,
+153
+],
+[
+13.5,
+153,
+153,
+153
+]
+]
+},
+{
+"texts": [
+"on",
+"off over 4 s"
+],
+"light": [
+[
+1.0,
+153,
+153,
+153
+],
+[
+1.5,
+134,
+134,
+134
+],
+[
+2.0,
+115,
+115,
+115
+],
+[
+2.5,
+96,
+96,
+96
+],
+[
+3.0,
+76,
+76,
+76
+],
+[
+3.5,
+57,
+57,
+57
+],
+[
+4.0,
+38,
+38,
+38
+],
+[
+4.5,
+19,
+19,
+19
+],
+[
+5.0,
+0,
+0,
+0
+],
+[
+5.5,
+0,
+0,
+0
+],
+[
+6.0,
+0,
+0,
+0
+],
+[
+6.5,
+0,
+0,
+0
+],
+[
+7.0,
+0,
+0,
+0
+],
+[
+7.5,
+0,
+0,
+0
+],
+[
+8.0,
+0,
+0,
+0
+],
+[
+8.5,
+0,
+0,
+0
+],
+[
+9.0,
+0,
+0,
+0
+],
+[
+9.5,
+0,
+0,
+0
+],
+[
+10.0,
+0,
+0,
+0
+],
+[
+10.5,
+0,
+0,
+0
+],
+[
+11.0,
+0,
+0,
+0
+],
+[
+11.5,
+0,
+0,
+0
+],
+[
+12.0,
+0,
+0,
+0
+],
+[
+12.5,
+0,
+0,
+0
+],
+[
+13.0,
+0,
+0,
+0
+],
+[
+13.5,
+0,
+0,
+0
+]
+]
+},
+{
+"texts": [
+"2700K 70",
+"darker 25",
+"fire for 2 s"
+],
+"light": [
+[
+1.0,
+93,
+48,
+6
+],
+[
+1.5,
+77,
+38,
+5
+],
+[
+2.0,
+82,
+41,
+5
+],
+[
+2.5,
+96,
+51,
+6
+],
+[
+3.0,
+85,
+43,
+5
+],
+[
+3.5,
+84,
+42,
+5
+],
+[
+4.0,
+115,
+75,
+39
+],
+[
+4.5,
+115,
+75,
+39
+],
+[
+5.0,
+115,
+75,
+39
+],
+[
+5.5,
+115,
+75,
+39
+],
+[
+6.0,
+115,
+75,
+39
+],
+[
+6.5,
+115,
+75,
+39
+],
+[
+7.0,
+115,
+75,
+39
+],
+[
+7.5,
+115,
+75,
+39
+],
+[
+8.0,
+115,
+75,
+39
+],
+[
+8.5,
+115,
+75,
+39
+],
+[
+9.0,
+115,
+75,
+39
+],
+[
+9.5,
+115,
+75,
+39
+],
+[
+10.0,
+115,
+75,
+39
+],
+[
+10.5,
+115,
+75,
+39
+],
+[
+11.0,
+115,
+75,
+39
+],
+[
+11.5,
+115,
+75,
+39
+],
+[
+12.0,
+115,
+75,
+39
+],
+[
+12.5,
+115,
+75,
+39
+],
+[
+13.0,
+115,
+75,
+39
+],
+[
+13.5,
+115,
+75,
+39
+]
+]
+}
+]
+}

@@ -1,40 +1,130 @@
-// Opens every window and program in Chromium, on a desktop and on a phone, in both languages. Any error on the page fails the test.
-import { createReadStream, existsSync, statSync } from "node:fs";
+// Opens every window and program in Chromium, on a desktop and on a phone, in both languages.
+// An error on the page, a missing file, a window outside the screen or text that is cut off fails the test.
+// SHOTS=folder saves a picture of every window. CHROME=path uses another browser. node tests/browser.mjs lock room: only these windows.
+import { createReadStream, existsSync, mkdirSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
+import { programs } from "./programs.browser.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".png": "image/png", ".webp": "image/webp", ".mp4": "video/mp4", ".woff2": "font/woff2" };
 const server = createServer((q, r) => {
   const path = join(root, normalize(decodeURIComponent(new URL(q.url, "http://x").pathname)).replace(/^(\.\.[/\\])+/, "")), file = path.endsWith("/") ? path + "index.html" : path;
   if (!existsSync(file) || statSync(file).isDirectory()) { r.writeHead(404).end(); return; }
-  r.writeHead(200, { "content-type": TYPES[extname(file)] || "application/octet-stream" });
-  createReadStream(file).pipe(r);
+  const size = statSync(file).size, part = /bytes=(\d+)-(\d*)/.exec(q.headers.range || ""), type = TYPES[extname(file)] || "application/octet-stream"; // films ask for parts of a file
+  const [from, to] = part ? [+part[1], part[2] ? +part[2] : size - 1] : [0, size - 1];
+  r.writeHead(part ? 206 : 200, { "content-type": type, "accept-ranges": "bytes", "content-length": to - from + 1, ...(part ? { "content-range": `bytes ${from}-${to}/${size}` } : {}) });
+  createReadStream(file, { start: from, end: to }).pipe(r);
 }).listen(0);
-const url = `http://127.0.0.1:${server.address().port}/`, errors = [];
-const APPS = ["welcome", "projects", "hackathons", "photos", "contact", "about", "arm", "aes", "radar", "motor", "player"];
-const browser = await chromium.launch({ args: ["--autoplay-policy=no-user-gesture-required"], executablePath: process.env.CHROME || undefined });
-for (const [name, options] of [["desktop", { viewport: { width: 1280, height: 720 } }], ["phone", { viewport: { width: 390, height: 780 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true }]]) {
-  for (const language of ["en-US", "pl-PL"]) {
-    const page = await (await browser.newContext({ ...options, locale: language })).newPage();
-    page.on("pageerror", (e) => errors.push(`${name} ${language}: ${e.message}`));
-    page.on("response", (r) => { if (r.url().startsWith(url) && r.status() >= 400) errors.push(`${name}: ${r.status()} ${r.url()}`); });
+const url = `http://127.0.0.1:${server.address().port}/`, errors = [], shots = process.env.SHOTS, only = process.argv.slice(2);
+if (shots) mkdirSync(shots, { recursive: true });
+const PAPERS = ["home", "projects", "programs", "hackathons", "photos", "book", "about", "contact"];
+const DEVICES = { desktop: { viewport: { width: 1280, height: 720 } }, phone: { viewport: { width: 390, height: 780 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true } };
+const browser = await chromium.launch({ args: ["--autoplay-policy=no-user-gesture-required", "--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"], executablePath: process.env.CHROME || undefined });
+for (const [name, options] of Object.entries(DEVICES)) {
+  for (const locale of ["en-US", "pl-PL"]) {
+    const language = locale.slice(0, 2), here = `${name} ${language}`, context = await browser.newContext({ ...options, locale }), page = await context.newPage();
+    let window = "start";
+    const bad = (text) => errors.push(`${here} ${window}: ${text}`);
+    page.on("pageerror", (e) => bad(e.message));
+    page.on("console", (m) => { if (m.type() === "error" && !m.location().url.startsWith("https://")) bad(m.text()); });
+    page.on("response", (r) => { if (r.url().startsWith(url) && r.status() >= 400) bad(`${r.status()} ${r.url()}`); });
+    await context.route(/^https:/, (r) => r.abort()); // the test does not need the network
+    let bytes = 0;
+    page.on("response", (r) => { bytes += +(r.headers()["content-length"] || 0); });
+    const before = Date.now();
     await page.goto(url);
-    await page.waitForFunction(() => window.cebularz);
-    const ids = await page.evaluate(() => cebularz.ctx.projects.map((p) => "project:" + p.id));
-    for (const app of [...APPS, ...ids]) {
-      await page.evaluate((a) => { cebularz.wm.closeAll(); cebularz.run(a); }, app);
-      await page.waitForTimeout(app.includes(":") ? 60 : 350);
-      const box = await page.evaluate(() => { const w = cebularz.wm.active?.node, r = w?.getBoundingClientRect(); return r && [r.left, r.top, r.right, window.innerWidth]; });
-      if (!box) errors.push(`${name} ${language}: ${app} did not open`);
-      else if (box[0] < -1 || box[1] < -1 || box[2] > box[3] + 1) errors.push(`${name} ${language}: ${app} leaves the screen ${box.map(Math.round)}`);
+    await page.waitForFunction(() => window.cebularz && document.querySelector("video")?.currentTime > .2, null, { timeout: 15000 }).catch(() => bad("the first film does not play"));
+    if (bytes > 2e6) bad(`first view: ${bytes} bytes`);
+    console.log(here, `the first film plays after ${Date.now() - before} ms, ${Math.round(bytes / 1024)} KB`);
+    const ids = await page.evaluate(() => [...cebularz.ctx.programs.map((p) => p[0]), ...cebularz.ctx.projects.slice(0, 40).map((p) => "project:" + p.id), ...cebularz.ctx.hackathons.map((h) => "hackathon:" + h.id)]);
+    const list = [...PAPERS, ...ids].filter((x) => !only.length || only.includes(x));
+    for (const app of list) {
+      window = app;
+      await page.evaluate((a) => { cebularz.wm.closeAll(); return Promise.resolve(cebularz.run(a)).then(() => 0); }, app); // programs are fetched when they are opened
+      await page.waitForTimeout(app.includes(":") ? 80 : 400);
+      const state = await page.evaluate(() => {
+        const w = cebularz.wm.active?.node, r = w?.getBoundingClientRect();
+        // buttons, labels and status lines must show all of their text
+        const cut = w ? [...w.querySelectorAll(".btn, .status span, .check, .tree button, header span, h1, h2, .caption")].filter((n) => n.offsetParent && n.textContent && (n.scrollWidth > n.clientWidth + 1 || n.scrollHeight > n.clientHeight + 4)).map((n) => n.textContent) : [];
+        return r && { box: [r.left, r.top, r.right, innerWidth].map(Math.round), cut };
+      });
+      if (!state) { bad("did not open"); continue; }
+      if (state.box[0] < -1 || state.box[1] < -1 || state.box[2] > state.box[3] + 1) bad(`leaves the screen ${state.box}`);
+      if (state.cut.length) bad(`text is cut: ${state.cut.join(" | ")}`);
+      if (app.startsWith("project:") && !(await page.evaluate(() => { const w = cebularz.wm.active.body.getBoundingClientRect(); return cebularz.wm.active.node.querySelector("h2").getBoundingClientRect().bottom < w.bottom; }))) bad("the name of the project is below the edge");
+      if (programs[app]) await programs[app](page, { name, language }).catch((e) => bad(e.message));
+      if (shots) await page.screenshot({ path: join(shots, `${name}_${language}_${app.replace(/\W/g, "_")}.png`) });
     }
-    console.log(name, language, APPS.length + ids.length, "windows");
-    await page.close();
+    if (!only.length) {
+      window = "captions";
+      const long = await page.evaluate(async () => { // every film: the sentence under it has two lines
+        cebularz.wm.closeAll();
+        cebularz.run("home");
+        const win = cebularz.wm.wins.find((w) => w.id === "player"), out = [];
+        for (const c of cebularz.ctx.clips) { win.load(c.id); await new Promise((r) => setTimeout(r, 15)); const n = win.node.querySelector(".caption"); if (n.scrollHeight > n.clientHeight + 1) out.push(c.id); }
+        return out;
+      });
+      if (long.length) bad(`too long: ${long.join(", ")}`);
+      window = "keyboard";
+      await page.evaluate(() => cebularz.wm.closeAll());
+      await page.focus(".shortcut[data-id=about]");
+      await page.keyboard.press("Enter");
+      await page.keyboard.press("Escape");
+      const back = await page.evaluate(() => [cebularz.wm.wins.length, document.activeElement.dataset.id]);
+      if (back.join() !== "0,about") bad(`Enter and Escape: ${back}`);
+    }
+    console.log(here, list.length, "windows");
+    await context.close();
   }
+}
+{ // the first view on many screens: nothing is cut, nothing lies outside
+  for (const [width, height, deviceScaleFactor, touch] of [[960, 500, 1, false], [1366, 650, 1, false], [1440, 790, 2, false], [1920, 970, 1, false], [2560, 1300, 1, false], [768, 1024, 2, true], [1024, 700, 2, true], [360, 640, 3, true], [412, 860, 2.6, true]]) {
+    for (const locale of ["en-US", "pl-PL"]) {
+      const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor, isMobile: touch, hasTouch: touch, locale }), page = await context.newPage(), here = `${width} x ${height} ${locale}`;
+      await page.goto(url);
+      await page.waitForFunction(() => window.cebularz);
+      await page.waitForTimeout(500);
+      const wrong = await page.evaluate(() => {
+        const out = [], box = (n) => n.getBoundingClientRect(), shown = cebularz.wm.wins.map((w) => box(w.node)), page = document.querySelector(".oleh");
+        for (const r of shown) if (r.left < -1 || r.top < -1 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1) out.push("a window leaves the screen");
+        shown.forEach((a, i) => shown.slice(i + 1).forEach((b) => { if (a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) out.push("two windows overlap"); }));
+        const line = parseFloat(getComputedStyle(document.querySelector(".typed")).lineHeight), free = page.clientHeight - document.querySelector(".typed").offsetTop + page.offsetTop;
+        if (free < 5 * line) out.push(`no room for five lines: ${free} of ${5 * line}`);
+        for (const l of cebularz.ctx.t("pages").flat()) { const s = document.createElement("span"); s.textContent = "> " + l; document.querySelector(".typed").append(s); if (s.offsetWidth > page.clientWidth - 18) out.push("too long: " + l); s.remove(); }
+        const icons = [...document.querySelectorAll(".shortcut")].map(box).filter((r) => r.top < innerHeight - 60);
+        if (icons.length < 8) out.push(`only ${icons.length} icons`);
+        return out;
+      });
+      const rows = await page.evaluate(() => { // both lists, every row
+        const out = [];
+        for (const id of ["bcm", "spectacles"]) { cebularz.ctx.player()?.win.load(id); for (const n of document.querySelectorAll(".rows span, .rows b")) if (n.scrollWidth > n.clientWidth + 1) out.push("cut: " + n.textContent); }
+        return out;
+      });
+      for (const x of [...wrong, ...rows]) errors.push(`${here}: ${x}`);
+      if (shots) await page.screenshot({ path: join(shots, `first_${width}_${locale.slice(0, 2)}.png`) });
+      await context.close();
+    }
+  }
+  console.log("first view on 9 screens");
+}
+{ // a damaged address still opens the desktop
+  const page = await (await browser.newContext(DEVICES.desktop)).newPage();
+  page.on("pageerror", (e) => errors.push(`damaged address: ${e.message}`));
+  await page.goto(url + "#%E0%A4%A");
+  await page.waitForFunction(() => window.cebularz?.wm.wins.length === 4, null, { timeout: 8000 }).catch(() => errors.push("damaged address: no desktop"));
+}
+{ // whoever does not want movement gets a page that stands still
+  const page = await (await browser.newContext({ ...DEVICES.desktop, reducedMotion: "reduce" })).newPage();
+  await page.goto(url);
+  await page.waitForFunction(() => window.cebularz);
+  await page.waitForTimeout(600);
+  const still = await page.evaluate(() => [document.querySelector("video").paused, document.querySelectorAll(".typed p").length]);
+  if (still.join() !== "true,5") errors.push(`reduced motion: ${still}`);
 }
 await browser.close();
 server.close();
 if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
+console.log("no errors");

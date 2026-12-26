@@ -1,0 +1,559 @@
+{
+ "about": {
+  "what": "random locks of buslock, the keys as bits on the wire; made by tools/vectors.py",
+  "uart": "wire: start bit 0, data bits from the lowest, parity bit if there is one, stop bit 1",
+  "spi": "wire: the bits in the order of the clock pulses; mode = 2 * CPOL + CPHA",
+  "can": "wire: from the start bit to the end of the frame, stuffed bits included, acknowledge bit pulled to 0; stuffed: places of the stuffed bits in it, counted from 0; crc: 15 bits",
+  "modbus": "question and answer in hex, both with the CRC-16, its low byte first"
+ },
+ "locks": [
+  {
+   "seed": 101,
+   "uart": {
+    "line": "115200 8E1",
+    "message": "KEY=78; NEXT=SPI; RATE=125000; MODE=1; LENGTH=58",
+    "key": "78",
+    "wire": "00001111001"
+   },
+   "spi": {
+    "rate": 125000,
+    "mode": 1,
+    "message": "KEY=9B; NEXT=CAN; RATE=250000; KNOCK=4A7#477C; LISTEN=6C7",
+    "key": "9B",
+    "wire": "10011011"
+   },
+   "can": {
+    "rate": 250000,
+    "message": "KEY=18F#E19D42B1F48373C8; NEXT=MODBUS; LINE=9600 8E1; SLAVE=113; REGISTERS=73-94",
+    "knock": {
+     "frame": "4A7#477C",
+     "wire": "010010100111000001100100011101111100000111100101101011011111111",
+     "stuffed": [
+      17,
+      34,
+      39
+     ],
+     "crc": "1CB5"
+    },
+    "key": {
+     "frame": "18F#E19D42B1F48373C8",
+     "wire": "00011000111100010001110000110011101010000101011000111110010010000011101110011110010001111011001100111011111111",
+     "stuffed": [
+      55,
+      66
+     ],
+     "crc": "7B33"
+    }
+   },
+   "modbus": {
+    "line": "9600 8E1",
+    "question": "7103004800164F22",
+    "answer": "71032C4E6F7468696E672069732068696464656E206F6E2061207769726520796F752063616E2073616D706C652E0010B1",
+    "text": "Nothing is hidden on a wire you can sample."
+   }
+  },
+  {
+   "seed": 102,
+   "uart": {
+    "line": "38400 8N1",
+    "message": "KEY=8E; NEXT=SPI; RATE=2000000; MODE=1; LENGTH=58",
+    "key": "8E",
+    "wire": "0011100011"
+   },
+   "spi": {
+    "rate": 2000000,
+    "mode": 1,
+    "message": "KEY=63; NEXT=CAN; RATE=500000; KNOCK=130#F590; LISTEN=56A",
+    "key": "63",
+    "wire": "01100011"
+   },
+   "can": {
+    "rate": 500000,
+    "message": "KEY=4EE#9BF6D0941B9D100B; NEXT=MODBUS; LINE=38400 8O1; SLAVE=140; REGISTERS=635-654",
+    "knock": {
+     "frame": "130#F590",
+     "wire": "00010011000001000010111101011001000001101011100110011011111111",
+     "stuffed": [
+      13,
+      37
+     ],
+     "crc": "2B99"
+    },
+    "key": {
+     "frame": "4EE#9BF6D0941B9D100B",
+     "wire": "01001110111000010001001101111101011011010000100101000001110111001110100010000010001011101011111000001011011111111",
+     "stuffed": [
+      30,
+      55,
+      78,
+      95,
+      100
+     ],
+     "crc": "57C1"
+    }
+   },
+   "modbus": {
+    "line": "38400 8O1",
+    "question": "8C03027A00147B79",
+    "answer": "8C032841736B207468652062757320706F6C6974656C7920616E642069742077696C6C20616E737765722E01F8",
+    "text": "Ask the bus politely and it will answer."
+   }
+  },
+  {
+   "seed": 103,
+   "uart": {
+    "line": "19200 8O1",
+    "message": "KEY=14; NEXT=SPI; RATE=2000000; MODE=0; LENGTH=59",
+    "key": "14",
+    "wire": "00010100011"
+   },
+   "spi": {
+    "rate": 2000000,
+    "mode": 0,
+    "message": "KEY=A8; NEXT=CAN; RATE=1000000; KNOCK=7D6#C3E3; LISTEN=5B7",
+    "key": "A8",
+    "wire": "10101000"
+   },
+   "can": {
+    "rate": 1000000,
+    "message": "KEY=3A7#DBB48F56C93D45DF; NEXT=MODBUS; LINE=38400 8N1; SLAVE=126; REGISTERS=85-103",
+    "knock": {
+     "frame": "7D6#C3E3",
+     "wire": "011111001011000001010110000111110000111010011100001001011111111",
+     "stuffed": [
+      6,
+      17,
+      32
+     ],
+     "crc": "5384"
+    },
+    "key": {
+     "frame": "3A7#DBB48F56C93D45DF",
+     "wire": "0011101001110001000110110111011010010001111010101101100100100111101010001011101111101101110100011111011111111",
+     "stuffed": [
+      83
+     ],
+     "crc": "6E8F"
+    }
+   },
+   "modbus": {
+    "line": "38400 8N1",
+    "question": "7E03005400134E18",
+    "answer": "7E0326596F752063616E2072656164206120627573206E6F772C207769726520627920776972652E00548C",
+    "text": "You can read a bus now, wire by wire."
+   }
+  },
+  {
+   "seed": 104,
+   "uart": {
+    "line": "19200 8O1",
+    "message": "KEY=C6; NEXT=SPI; RATE=250000; MODE=3; LENGTH=56",
+    "key": "C6",
+    "wire": "00110001111"
+   },
+   "spi": {
+    "rate": 250000,
+    "mode": 3,
+    "message": "KEY=55; NEXT=CAN; RATE=125000; KNOCK=7AE#CE; LISTEN=029",
+    "key": "55",
+    "wire": "01010101"
+   },
+   "can": {
+    "rate": 125000,
+    "message": "KEY=6FA#FD3C55D1B4F94704; NEXT=MODBUS; LINE=9600 8N1; SLAVE=230; REGISTERS=151-167",
+    "knock": {
+     "frame": "7AE#CE",
+     "wire": "01111010111000001001110011100100001101111011011111111",
+     "stuffed": [
+      16
+     ],
+     "crc": "21BD"
+    },
+    "key": {
+     "frame": "6FA#FD3C55D1B4F94704",
+     "wire": "0110111110010000100011111010100111100010101011101000110110100111110001010001110000011001110101000010101011111111",
+     "stuffed": [
+      9,
+      25,
+      66,
+      83
+     ],
+     "crc": "750A"
+    }
+   },
+   "modbus": {
+    "line": "9600 8N1",
+    "question": "E60300960011723D",
+    "answer": "E60322546865206C617374206C6F636B206973206F70656E2E20476F6F6420776F726B2E00BD1A",
+    "text": "The last lock is open. Good work."
+   }
+  },
+  {
+   "seed": 105,
+   "uart": {
+    "line": "115200 8N1",
+    "message": "KEY=F4; NEXT=SPI; RATE=125000; MODE=2; LENGTH=58",
+    "key": "F4",
+    "wire": "0001011111"
+   },
+   "spi": {
+    "rate": 125000,
+    "mode": 2,
+    "message": "KEY=87; NEXT=CAN; RATE=500000; KNOCK=707#EE29; LISTEN=4BC",
+    "key": "87",
+    "wire": "10000111"
+   },
+   "can": {
+    "rate": 500000,
+    "message": "KEY=2CB#24578DD9C0632A59; NEXT=MODBUS; LINE=9600 8N1; SLAVE=26; REGISTERS=676-696",
+    "knock": {
+     "frame": "707#EE29",
+     "wire": "0111000001111000001101110111000101001001111101111100001011111111",
+     "stuffed": [
+      9,
+      18,
+      44,
+      50
+     ],
+     "crc": "1FF8"
+    },
+    "key": {
+     "frame": "2CB#24578DD9C0632A59",
+     "wire": "001011001011000100000110010001010111100011011101100111000001001100011001010100101100101100111110010001011111111",
+     "stuffed": [
+      21,
+      59,
+      95
+     ],
+     "crc": "33E8"
+    }
+   },
+   "modbus": {
+    "line": "9600 8N1",
+    "question": "1A0302A300157674",
+    "answer": "1A032A466F75722062757365732C20666F757220636865636B73756D732C206F6E65206F70656E20646F6F722EEEB9",
+    "text": "Four buses, four checksums, one open door."
+   }
+  },
+  {
+   "seed": 106,
+   "uart": {
+    "line": "57600 8N1",
+    "message": "KEY=8F; NEXT=SPI; RATE=2000000; MODE=3; LENGTH=56",
+    "key": "8F",
+    "wire": "0111100011"
+   },
+   "spi": {
+    "rate": 2000000,
+    "mode": 3,
+    "message": "KEY=0F; NEXT=CAN; RATE=500000; KNOCK=5B0#30; LISTEN=7D4",
+    "key": "0F",
+    "wire": "00001111"
+   },
+   "can": {
+    "rate": 500000,
+    "message": "KEY=736#5D7949CF4C29A9F8; NEXT=MODBUS; LINE=19200 8E1; SLAVE=112; REGISTERS=462-481",
+    "knock": {
+     "frame": "5B0#30",
+     "wire": "01011011000001000001100110000011101111100100111011111111",
+     "stuffed": [
+      13,
+      19,
+      30,
+      39
+     ],
+     "crc": "37D3"
+    },
+    "key": {
+     "frame": "736#5D7949CF4C29A9F8",
+     "wire": "011100110110000100001011101011110010100100111001111010011000010100110101001111101000001010001100000111011111111",
+     "stuffed": [
+      79,
+      86,
+      99
+     ],
+     "crc": "08C1"
+    }
+   },
+   "modbus": {
+    "line": "19200 8E1",
+    "question": "700301CD0014DF27",
+    "answer": "70032841736B207468652062757320706F6C6974656C7920616E642069742077696C6C20616E737765722EAC84",
+    "text": "Ask the bus politely and it will answer."
+   }
+  },
+  {
+   "seed": 107,
+   "uart": {
+    "line": "57600 8E1",
+    "message": "KEY=C4; NEXT=SPI; RATE=500000; MODE=1; LENGTH=58",
+    "key": "C4",
+    "wire": "00010001111"
+   },
+   "spi": {
+    "rate": 500000,
+    "mode": 1,
+    "message": "KEY=6D; NEXT=CAN; RATE=125000; KNOCK=1F9#AD4B; LISTEN=4F6",
+    "key": "6D",
+    "wire": "01101101"
+   },
+   "can": {
+    "rate": 125000,
+    "message": "KEY=4A7#F9722A981252E508; NEXT=MODBUS; LINE=38400 8O1; SLAVE=233; REGISTERS=288-309",
+    "knock": {
+     "frame": "1F9#AD4B",
+     "wire": "00011111010010000011010101101010010110011010111010111011111111",
+     "stuffed": [
+      8,
+      18
+     ],
+     "crc": "1AEB"
+    },
+    "key": {
+     "frame": "4A7#F9722A981252E508",
+     "wire": "01001010011100010001111100010111001000101010100110000010100100101001011100101000010001001010001101111011111111",
+     "stuffed": [
+      24,
+      54
+     ],
+     "crc": "4A37"
+    }
+   },
+   "modbus": {
+    "line": "38400 8O1",
+    "question": "E903011F0016E316",
+    "answer": "E9032C4E6F7468696E672069732068696464656E206F6E2061207769726520796F752063616E2073616D706C652E00F5E2",
+    "text": "Nothing is hidden on a wire you can sample."
+   }
+  },
+  {
+   "seed": 108,
+   "uart": {
+    "line": "9600 8O1",
+    "message": "KEY=63; NEXT=SPI; RATE=500000; MODE=3; LENGTH=58",
+    "key": "63",
+    "wire": "01100011011"
+   },
+   "spi": {
+    "rate": 500000,
+    "mode": 3,
+    "message": "KEY=33; NEXT=CAN; RATE=125000; KNOCK=10C#FE36; LISTEN=5B9",
+    "key": "33",
+    "wire": "00110011"
+   },
+   "can": {
+    "rate": 125000,
+    "message": "KEY=687#51682A2E94F9B633; NEXT=MODBUS; LINE=38400 8E1; SLAVE=49; REGISTERS=115-133",
+    "knock": {
+     "frame": "10C#FE36",
+     "wire": "00010000110000010010111110110001101100100100001101111011111111",
+     "stuffed": [
+      15,
+      25
+     ],
+     "crc": "2437"
+    },
+    "key": {
+     "frame": "687#51682A2E94F9B633",
+     "wire": "011010000111000100001010001011010000011010100010111010010100111110001101101100011001111101010111100011011111111",
+     "stuffed": [
+      37,
+      65,
+      88
+     ],
+     "crc": "7AF1"
+    }
+   },
+   "modbus": {
+    "line": "38400 8E1",
+    "question": "310300720013A1EC",
+    "answer": "310326596F752063616E2072656164206120627573206E6F772C207769726520627920776972652E00DA56",
+    "text": "You can read a bus now, wire by wire."
+   }
+  },
+  {
+   "seed": 109,
+   "uart": {
+    "line": "57600 8O1",
+    "message": "KEY=0F; NEXT=SPI; RATE=125000; MODE=1; LENGTH=59",
+    "key": "0F",
+    "wire": "01111000011"
+   },
+   "spi": {
+    "rate": 125000,
+    "mode": 1,
+    "message": "KEY=81; NEXT=CAN; RATE=1000000; KNOCK=23D#0B90; LISTEN=1D6",
+    "key": "81",
+    "wire": "10000001"
+   },
+   "can": {
+    "rate": 1000000,
+    "message": "KEY=3AD#1954A3EA59D8D484; NEXT=MODBUS; LINE=9600 8N1; SLAVE=116; REGISTERS=519-540",
+    "knock": {
+     "frame": "23D#0B90",
+     "wire": "001000111101000001100000110111001000001100010010101101011111111",
+     "stuffed": [
+      17,
+      24,
+      38
+     ],
+     "crc": "2256"
+    },
+    "key": {
+     "frame": "3AD#1954A3EA59D8D484",
+     "wire": "00111010110100010000010110010101010010100011111001010010110011101100011010100100001001010101010010101011111111",
+     "stuffed": [
+      21,
+      47
+     ],
+     "crc": "554A"
+    }
+   },
+   "modbus": {
+    "line": "9600 8N1",
+    "question": "7403020600162ED8",
+    "answer": "74032C4E6F7468696E672069732068696464656E206F6E2061207769726520796F752063616E2073616D706C652E00CF2C",
+    "text": "Nothing is hidden on a wire you can sample."
+   }
+  },
+  {
+   "seed": 110,
+   "uart": {
+    "line": "115200 8N1",
+    "message": "KEY=6A; NEXT=SPI; RATE=1000000; MODE=2; LENGTH=58",
+    "key": "6A",
+    "wire": "0010101101"
+   },
+   "spi": {
+    "rate": 1000000,
+    "mode": 2,
+    "message": "KEY=A4; NEXT=CAN; RATE=125000; KNOCK=77A#4E80; LISTEN=7EE",
+    "key": "A4",
+    "wire": "10100100"
+   },
+   "can": {
+    "rate": 125000,
+    "message": "KEY=31B#01B7E8508C24D1BE; NEXT=MODBUS; LINE=9600 8N1; SLAVE=209; REGISTERS=527-543",
+    "knock": {
+     "frame": "77A#4E80",
+     "wire": "01110111101000001010010011101000001000010000111001011011111111",
+     "stuffed": [
+      16,
+      34
+     ],
+     "crc": "10E5"
+    },
+    "key": {
+     "frame": "31B#01B7E8508C24D1BE",
+     "wire": "0011000110110001000001000001110110111110101000010100001000110000100100110100011011111001101010011011011011111111",
+     "stuffed": [
+      21,
+      27,
+      39,
+      85
+     ],
+     "crc": "6A6D"
+    }
+   },
+   "modbus": {
+    "line": "9600 8N1",
+    "question": "D103020E0011F62D",
+    "answer": "D10322546865206C617374206C6F636B206973206F70656E2E20476F6F6420776F726B2E008828",
+    "text": "The last lock is open. Good work."
+   }
+  },
+  {
+   "seed": 111,
+   "uart": {
+    "line": "38400 8E1",
+    "message": "KEY=32; NEXT=SPI; RATE=1000000; MODE=3; LENGTH=56",
+    "key": "32",
+    "wire": "00100110011"
+   },
+   "spi": {
+    "rate": 1000000,
+    "mode": 3,
+    "message": "KEY=9E; NEXT=CAN; RATE=250000; KNOCK=69F#B2; LISTEN=797",
+    "key": "9E",
+    "wire": "10011110"
+   },
+   "can": {
+    "rate": 250000,
+    "message": "KEY=1B4#49EDF06B2138208F; NEXT=MODBUS; LINE=9600 8N1; SLAVE=172; REGISTERS=475-495",
+    "knock": {
+     "frame": "69F#B2",
+     "wire": "0110100111110000010011011001000011110000010011011111111",
+     "stuffed": [
+      12,
+      17,
+      41
+     ],
+     "crc": "0F01"
+    },
+    "key": {
+     "frame": "1B4#49EDF06B2138208F",
+     "wire": "000110110100000110000100100111101101111100000101101011001000010011100000110000011000111101110000011010111011111111",
+     "stuffed": [
+      15,
+      40,
+      45,
+      72,
+      79,
+      97
+     ],
+     "crc": "382B"
+    }
+   },
+   "modbus": {
+    "line": "9600 8N1",
+    "question": "AC0301DA0015BDBF",
+    "answer": "AC032A466F75722062757365732C20666F757220636865636B73756D732C206F6E65206F70656E20646F6F722E4F49",
+    "text": "Four buses, four checksums, one open door."
+   }
+  },
+  {
+   "seed": 112,
+   "uart": {
+    "line": "115200 8O1",
+    "message": "KEY=4D; NEXT=SPI; RATE=1000000; MODE=3; LENGTH=58",
+    "key": "4D",
+    "wire": "01011001011"
+   },
+   "spi": {
+    "rate": 1000000,
+    "mode": 3,
+    "message": "KEY=C1; NEXT=CAN; RATE=250000; KNOCK=3DA#8E38; LISTEN=6AA",
+    "key": "C1",
+    "wire": "11000001"
+   },
+   "can": {
+    "rate": 250000,
+    "message": "KEY=555#2BDEBA86FE5A6D74; NEXT=MODBUS; LINE=9600 8E1; SLAVE=153; REGISTERS=242-261",
+    "knock": {
+     "frame": "3DA#8E38",
+     "wire": "0011110110100000101010001110001110001100011010001101011111111",
+     "stuffed": [
+      16
+     ],
+     "crc": "6346"
+    },
+    "key": {
+     "frame": "555#2BDEBA86FE5A6D74",
+     "wire": "010101010101000100000110101111011110101110101000011011111011001011010011011010111010010000011110010001011111111",
+     "stuffed": [
+      21,
+      57,
+      91
+     ],
+     "crc": "41C8"
+    }
+   },
+   "modbus": {
+    "line": "9600 8E1",
+    "question": "990300F10014082E",
+    "answer": "99032841736B207468652062757320706F6C6974656C7920616E642069742077696C6C20616E737765722EE7A2",
+    "text": "Ask the bus politely and it will answer."
+   }
+  }
+ ]
+}
