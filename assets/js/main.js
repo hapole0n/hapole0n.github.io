@@ -10,6 +10,7 @@ import { openArm } from "./apps/arm.js";
 import { openAes } from "./apps/aes.js";
 import { openBcm } from "./apps/bcm.js";
 import { openLock } from "./apps/lock.js";
+import { openEar } from "./apps/ear.js";
 import { openRadar } from "./apps/radar.js";
 import { openMotor } from "./apps/motor.js";
 import { openPlayer } from "./apps/player.js";
@@ -49,7 +50,7 @@ const FIRST = ["home", "player", "photo", "list"];
 
 /** Every program of the page: id, icon, name under the shortcut, how to open it. */
 const PROGRAMS = [
-  ["bcm", "bcm", () => "bcm stand", (c) => openBcm(c)], ["lock", "lock", () => "lock.exe", (c) => openLock(c)],
+  ["bcm", "bcm", () => "bcm stand", (c) => openBcm(c)], ["lock", "lock", () => "lock.exe", (c) => openLock(c)], ["ear", "wave", () => "drone ear", (c) => openEar(c)],
   ["aes", "key", () => "power attack", (c) => openAes(c)], ["arm", "robot", () => "arm.exe", (c) => openArm(c)], ["radar", "radar", () => "drone radar", (c) => openRadar(c)], ["motor", "motor", () => "motor.exe", (c) => openMotor(c)],
   ["player", "player", () => t("video"), (c) => openPlayer(c)],
 ];

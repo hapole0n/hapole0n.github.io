@@ -35,6 +35,19 @@ export const programs = {
     await page.locator(".lock form .btn").nth(2).click(); // solve it for me
     await page.waitForFunction(() => cebularz.wm.active.test.state().over, null, { timeout: 15000 });
   },
+  async ear(page) {
+    await page.evaluate(() => cebularz.wm.active.test.set(12));
+    await page.waitForFunction(() => cebularz.wm.active.test.state().alarm, null, { timeout: 15000 });
+    await page.locator(".ear .check").nth(0).click(); // the drone is gone
+    await page.waitForFunction(() => !cebularz.wm.active.test.state().alarm, null, { timeout: 15000 });
+    await page.locator(".ear .btn").click(); // Chromium has a microphone for tests that beeps
+    await page.waitForFunction(() => cebularz.wm.active.test.state().mic);
+    await page.waitForTimeout(300);
+    await page.locator(".ear .btn").click();
+    assert.equal((await state(page)).mic, false);
+    await page.locator(".ear .check").nth(0).click();
+    await page.waitForFunction(() => cebularz.wm.active.test.state().alarm, null, { timeout: 15000 });
+  },
   async aes(page) {
     await page.waitForFunction(() => cebularz.wm.active.test.state().n > 20);
   },

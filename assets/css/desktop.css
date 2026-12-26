@@ -292,6 +292,19 @@ span.bit { box-shadow: none; font: 11px/20px "Okna Small", Arial, sans-serif; co
 .answer { min-height: 30px; color: #800000; }
 .answer.good { color: #005020; font-weight: 700; }
 
+.ear { height: 100%; display: flex; flex-direction: column; gap: 5px; padding: 1px; }
+.ear > * { flex: none; }
+.ear p { margin: 0 3px; }
+.ear .screen { padding: 2px; line-height: 0; }
+.ear canvas { width: 100%; height: auto; display: block; }
+.ear .built { display: flex; flex-direction: column; gap: 5px; padding: 0 3px; }
+.ear .built[hidden] { display: none; }
+.alarm { flex: none; width: 190px; padding: 5px 8px; background: #06281a; color: #2ee66e; font: 700 12px/15px "Okna Mono", monospace; white-space: nowrap; overflow: hidden; }
+.alarm.on { background: #c01010; color: #fff; }
+.meter { flex: 1; height: 25px; padding: 2px; position: relative; }
+.meter i { display: block; height: 21px; background: repeating-linear-gradient(90deg, var(--navy) 0 8px, #fff 8px 10px); }
+.meter b { position: absolute; left: 24.2%; top: 2px; bottom: 2px; width: 2px; background: #c01010; }
+
 /* start and end of the session */
 #boot, #off { position: absolute; inset: 0; z-index: 9900; background: #000; color: #c0c0c0; font: 12px/16px "Okna Mono", monospace; padding: 16px; white-space: pre-wrap; }
 #off { display: flex; align-items: center; justify-content: center; text-align: center; color: #f2a01e; font: 700 22px/28px "Okna Head", Arial, sans-serif; }

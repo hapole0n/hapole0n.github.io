@@ -9,6 +9,7 @@ import { TEXTS, THEMES } from "../assets/js/texts.js";
 import { CLIPS, DRAWINGS, HACKATHONS, JOBS, PHOTOS, WORKS } from "../assets/js/things.js";
 import { crc15, frameBits, hex, readFrame } from "../assets/js/core/can.js";
 import { BUSES, LAMPS, ROCKERS, Stand } from "../assets/js/core/stand.js";
+import { Alarm, SIZE, Sounds, comb, fft, peaks, spectrum } from "../assets/js/core/ear.js";
 import { check, crc16, newLock, rows, uartBits, withCrc } from "../assets/js/core/lock.js";
 import { place } from "../assets/js/apps/hackathons.js";
 
@@ -173,4 +174,34 @@ test("2,000 random locks: the bits on the screen give the key, and only the key 
 });
 test("the lock names the usual mistakes", () => {
   assert.deepEqual([check({ kind: "uart", key: 0x5c }, "3A"), check({ kind: "uart", key: 0x5c }, "A3"), check({ kind: "uart", key: 0x5c }, "5"), check({ kind: "modbus", key: 0x1234 }, "3412")], ["backwards", "inverted", "form", "swapped"]);
+});
+
+const dice = (a) => () => { a = a + 0x6d2b79f5 | 0; let x = Math.imul(a ^ a >>> 15, 1 | a); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; };
+/** Seconds of sound go through the whole chain. Returns the share of time with the alarm and the usual tone. */
+function hear(levels, seconds, seed) {
+  const s = new Sounds(dice(seed)), alarm = new Alarm(), buffer = new Float64Array(SIZE), tones = [];
+  let on = 0, n = 0;
+  for (let t = 0; t < seconds; t += .032, n++) {
+    buffer.copyWithin(0, 512);
+    buffer.set(s.next(512, levels), SIZE - 512);
+    const c = comb(peaks(spectrum(buffer)));
+    tones.push(c.f0);
+    on += alarm.feed(c.score, .032);
+  }
+  return { share: on / n, tone: tones.sort((a, b) => a - b)[n >> 1] };
+}
+test("the Fourier transform finds a sine and keeps the energy", () => {
+  const re = Float64Array.from({ length: 256 }, (_, i) => Math.cos(2 * Math.PI * 9 * i / 256)), im = new Float64Array(256);
+  fft(re, im);
+  const size = Array.from(re, (v, i) => Math.hypot(v, im[i]));
+  assert.ok(Math.abs(size[9] - 128) < 1e-9 && Math.abs(size[247] - 128) < 1e-9 && size.every((v, i) => i === 9 || i === 247 || v < 1e-9));
+});
+test("a drone is heard and its rotor speed is right", () => {
+  for (const [levels, seed] of [[{ drone: 1 }, 1], [{ drone: .1 }, 2], [{ drone: .3, wind: .5 }, 3], [{ drone: .5, car: 1 }, 4]]) {
+    const r = hear(levels, 6, seed);
+    assert.ok(r.share > .7 && r.tone > 155 && r.tone < 182, JSON.stringify([levels, r]));
+  }
+});
+test("silence, wind and a car do not raise the alarm", () => {
+  for (const [levels, seed] of [[{}, 5], [{ wind: 1 }, 6], [{ car: 1 }, 7], [{ car: 1, wind: 1 }, 8]]) assert.equal(hear(levels, 16, seed).share, 0, JSON.stringify(levels));
 });
