@@ -21,10 +21,10 @@ export function openProjects(ctx) {
     }
   }, { root: list, rootMargin: "60px 0px" });
   const films = new IntersectionObserver((seen) => {
-    for (const { target, isIntersecting } of seen) {
+    for (const { target, intersectionRatio } of seen) { // isIntersecting means different things in different browsers
       clearTimeout(playing.get(target));
       const film = target.querySelector("video");
-      if (!isIntersecting) film?.pause();
+      if (intersectionRatio < .6) film?.pause();
       else playing.set(target, setTimeout(() => {
         const v = film || el("video", { muted: true, loop: true, playsinline: true, tabindex: "-1", "aria-hidden": "true", src: `assets/projects/${target.project.repo}.mp4` });
         v.muted = true;
@@ -55,7 +55,8 @@ export function openProjects(ctx) {
 
   function show() {
     const hits = find(projects, now, groups), name = groups.find((g) => g.id === now.group)?.[lang];
-    list.replaceChildren(...(!hits.length ? [el("div", { class: "nothing" }, img("question"), el("p", {}, t("nothing")), el("button", { class: "btn", onclick: () => { win.show(""); if (mouse) field.focus(); } }, t("everything")))]
+    list.replaceChildren(...(!projects.length ? [el("div", { class: "nothing" }, img("error"), el("p", {}, t("noNetwork")))]
+      : !hits.length ? [el("div", { class: "nothing" }, img("question"), el("p", {}, t("nothing")), el("button", { class: "btn", onclick: () => { win.show(""); if (mouse) field.focus(); } }, t("everything")))]
       : now.text.trim() ? part(t("results"), hits)
         : now.group ? part(name, hits)
           : [...part(t("mainProjects"), hits.filter((p) => p.main), true), ...groups.flatMap((g) => part(g[lang], hits.filter((p) => p.group === g.id && !p.main)))]));
