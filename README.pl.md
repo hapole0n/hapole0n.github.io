@@ -76,6 +76,7 @@ npm run serve                 # http://localhost:8770
 | polecenia dla lampy | 558 tekstów, zrozumianych albo odrzuconych tak samo jak przez bota w Pythonie |
 | dron w hałasie | program słyszy drona samego, na wietrze i obok samochodu, a sam wiatr i samochód nigdy nie włączają alarmu |
 | S-box, atak, cztery mikrofony, silnik | FIPS 197, cały klucz, 1 cm, 30 A |
+| okno z projektami | lista czterdziestu: główne na początku, brak uciętych napisów, obrazek wczytuje się dopiero, gdy jego miejsce jest na ekranie. Każdy projekt da się znaleźć po nazwie i po każdym z jego tematów |
 | strona | brak błędów w konsoli, brak uciętych napisów, pierwszy widok poniżej 2 MB i na dziewięciu ekranach |
 
 Czego nie sprawdziłem: Safari i Firefoksa programem, prawdziwego drona przed mikrofonem.

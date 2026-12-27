@@ -76,6 +76,7 @@ npm run serve                 # http://localhost:8770
 | orders to the lamp | 558 texts, understood or refused in the same way as by the Python bot |
 | the drone in the noise | a drone alone, in wind and next to a car is heard, wind and a car alone never raise the alarm |
 | S-box, power attack, four microphones, motor | FIPS 197, the whole key, 1 cm, 30 A |
+| the window with the projects | a list of forty: the main ones first, no cut text, a picture is fetched only when its place comes into view. Every project is found by its name and by each of its topics |
 | the page | no error in the console, no cut text, first film within the first view of 2 MB, the first view on nine screens |
 
 What is not tested: Safari and Firefox by a program, a real drone in front of the microphone.
