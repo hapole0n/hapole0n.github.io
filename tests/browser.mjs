@@ -85,8 +85,8 @@ if (windows) for (const [name, options] of devices) {
   }
 }
 if (part("screens")) { // the first view on many screens: nothing is cut, nothing lies outside
-  for (const [width, height, deviceScaleFactor, touch] of [[960, 500, 1, false], [1366, 650, 1, false], [1440, 790, 2, false], [1920, 970, 1, false], [2560, 1300, 1, false], [768, 1024, 2, true], [1024, 700, 2, true], [360, 640, 3, true], [412, 860, 2.6, true]]) {
-    for (const locale of ["en-US", "pl-PL"]) {
+  for (const [width, height, deviceScaleFactor, touch] of [[960, 500, 1, false], [1366, 650, 1, false], [1440, 790, 2, false], [1920, 970, 1, false], [2560, 1300, 1, false], [768, 1024, 2, true], [1024, 700, 2, true], [360, 640, 3, true], [412, 860, 2.6, true]].filter((x) => devices.some(([name]) => (name === "phone") === x[3]))) {
+    for (const locale of languages) {
       const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor, isMobile: touch, hasTouch: touch, locale }), page = await context.newPage(), here = `${width} x ${height} ${locale}`;
       await page.goto(url);
       await page.waitForFunction(() => window.cebularz);
@@ -116,7 +116,7 @@ if (part("screens")) { // the first view on many screens: nothing is cut, nothin
       await context.close();
     }
   }
-  console.log("first view on 9 screens");
+  console.log("first view on every screen");
 }
 if (part("forty")) { // forty projects: the main ones first, nothing is cut, and a picture is fetched only when its place comes into view
   const real = JSON.parse(readFileSync(join(root, "data/projects.json"), "utf8")), many = [...real], groups = ["robots", "vision", "signals", "power", "security", "games", "design"];
