@@ -1,7 +1,7 @@
 // Opens every window and program in Chromium, on a desktop and on a phone, in both languages.
 // An error on the page, a missing file, a window outside the screen or text that is cut off fails the test.
 // SHOTS=folder saves a picture of every window. CHROME=path uses another browser.
-// node tests/browser.mjs lock room: only these windows, phone or desktop: only there. The other parts have names too: screens, forty, start.
+// node tests/browser.mjs lock room: only these windows, phone or desktop, en or pl: only there. The other parts have names too: screens, forty, start.
 import { createReadStream, existsSync, mkdirSync, readFileSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import { extname, join, normalize } from "node:path";
@@ -19,15 +19,16 @@ const server = createServer((q, r) => {
   r.writeHead(part ? 206 : 200, { "content-type": type, "accept-ranges": "bytes", "content-length": to - from + 1, ...(part ? { "content-range": `bytes ${from}-${to}/${size}` } : {}) });
   createReadStream(file, { start: from, end: to }).pipe(r);
 }).listen(0);
-const url = `http://127.0.0.1:${server.address().port}/`, errors = [], shots = process.env.SHOTS, args = process.argv.slice(2);
+const url = `http://127.0.0.1:${server.address().port}/`, errors = { list: [], push(x) { this.list.push(x); console.error("ERROR", x); } }, shots = process.env.SHOTS, args = process.argv.slice(2);
 if (shots) mkdirSync(shots, { recursive: true });
 const PAPERS = ["home", "projects", "programs", "hackathons", "photos", "book", "about", "contact"];
 const DEVICES = { desktop: { viewport: { width: 1280, height: 720 } }, phone: { viewport: { width: 390, height: 780 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true } };
-const PARTS = ["screens", "forty", "start"], only = args.filter((x) => !(x in DEVICES)), devices = Object.entries(DEVICES).filter(([name]) => only.length === args.length || args.includes(name));
+const PARTS = ["screens", "forty", "start"], chosen = (all) => (all.some((x) => args.includes(x)) ? all.filter((x) => args.includes(x)) : all);
+const languages = chosen(["en", "pl"]).map((x) => ({ en: "en-US", pl: "pl-PL" })[x]), devices = chosen(Object.keys(DEVICES)).map((x) => [x, DEVICES[x]]), only = args.filter((x) => !(x in DEVICES) && x !== "en" && x !== "pl");
 const part = (name) => !args.length || only.includes(name), windows = !only.length || only.some((x) => !PARTS.includes(x));
 const browser = await chromium.launch({ args: ["--autoplay-policy=no-user-gesture-required", "--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"], executablePath: process.env.CHROME || undefined });
 if (windows) for (const [name, options] of devices) {
-  for (const locale of ["en-US", "pl-PL"]) {
+  for (const locale of languages) {
     const language = locale.slice(0, 2), here = `${name} ${language}`, context = await browser.newContext({ ...options, locale }), page = await context.newPage();
     let window = "start";
     const bad = (text) => errors.push(`${here} ${window}: ${text}`);
@@ -120,7 +121,7 @@ if (part("screens")) { // the first view on many screens: nothing is cut, nothin
 if (part("forty")) { // forty projects: the main ones first, nothing is cut, and a picture is fetched only when its place comes into view
   const real = JSON.parse(readFileSync(join(root, "data/projects.json"), "utf8")), many = [...real], groups = ["robots", "vision", "signals", "power", "security", "games", "design"];
   for (let i = 0; many.length < 40; i++) { const p = real[6 + i % (real.length - 6)]; many.push({ ...p, main: undefined, id: `copy-${i}-${p.id}`, repo: `copy-${i}-${p.repo}`, group: groups[i % 7] }); }
-  for (const [name, options] of devices) for (const locale of ["en-US", "pl-PL"]) {
+  for (const [name, options] of devices) for (const locale of languages) {
     const context = await browser.newContext({ ...options, locale }), page = await context.newPage(), here = `40 projects, ${name} ${locale}`, pictures = new Set(), films = new Set();
     page.on("pageerror", (e) => errors.push(`${here}: ${e.message}`));
     await context.route(/^https:/, (r) => r.abort());
@@ -196,5 +197,5 @@ if (part("start")) { // whoever does not want movement gets a page that stands s
 }
 await browser.close();
 server.close();
-if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
+if (errors.list.length) { console.error(errors.list.length, "errors"); process.exit(1); }
 console.log("no errors");
