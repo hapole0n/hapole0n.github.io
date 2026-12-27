@@ -2,16 +2,17 @@
 
 python tools/make_thumbs.py FOLDER [NAME ...]
 
-FOLDER holds the clones. tools/thumbs.json says which part of which picture is taken:
+FOLDER holds the repositories, or only the files that are needed. tools/thumbs.json says which part of which picture is taken:
   file  picture or film in the repository
-  at    0 is the first frame of a film, 1 the last (0 if missing)
-  box   left, top, right, bottom as parts of the size (the middle of the banner, right of the window with the name, if missing)
+  at    0 is the first frame of a film, 1 the last (if missing: the one of five moments at which the box shows most)
+  box   left, top, right, bottom as parts of the size (if missing: the widest window of the banner, without the one with the name)
   film  seconds, the film starts with the frame of the picture (none if missing)
-  sha1  of that file, whoever fills in the table sees from it which pictures are old
+  blob  beginning of the git number of that file, whoever fills in the table sees from it which pictures are old
 A repository without that file keeps the picture it has, the page shows its icon if there is none. The films need ffmpeg.
 """
 from __future__ import annotations
 
+import io
 import json
 import shutil
 import subprocess
@@ -19,12 +20,14 @@ import sys
 from collections.abc import Iterator
 from pathlib import Path
 
+import numpy as np
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "assets" / "projects"
 SIZE = (372, 210)
 MIDDLE = (0.32, 0.03, 0.78, 0.86)
+MOMENTS = (0, 0.25, 0.5, 0.75, 0.95)
 FPS = 10
 
 
@@ -39,10 +42,43 @@ def crop(frame: Image.Image, box: tuple[float, ...]) -> Image.Image:
     return frame.convert("RGB").resize(SIZE, Image.Resampling.LANCZOS, box=(x0, y0, x1, y1))
 
 
-def frames(source: Path, at: float, box: tuple[float, ...], seconds: float) -> Iterator[Image.Image]:
+def widest_window(frame: Image.Image) -> tuple[float, ...]:
+    """The inside of the widest window. A window is known by its title bar, whose upper edge is a long line of navy blue or grey. The first window has the name."""
+    pixels, unit = np.asarray(frame.convert("RGB")).astype(int), frame.width / 840
+    found: list[tuple[int, int, int]] = []
+    for colour, tolerance in (((0, 0, 128), 26), ((128, 128, 128), 12)):
+        lines = (np.abs(pixels[: frame.height // 3] - colour) < tolerance).all(axis=2)
+        for y, line in enumerate(lines):
+            edges = np.flatnonzero(np.diff(np.concatenate(([0], line, [0]))))
+            for x0, x1 in zip(edges[::2], edges[1::2], strict=True):
+                if x1 - x0 > 0.14 * frame.width and not any(min(x1, b) > max(x0, a) for a, b, _ in found):
+                    found.append((x0, x1, y))
+    others = sorted(found)[1:]
+    if not others:
+        return MIDDLE
+    x0, x1, y = max(others, key=lambda w: w[1] - w[0])
+    return x0 / frame.width, (y + 19 * unit) / frame.height, x1 / frame.width, 1 - 50 * unit / frame.height
+
+
+def fullest(film: Image.Image, box: tuple[float, ...]) -> float:
+    """The moment whose picture needs most bytes: an empty window needs few."""
+    def weight(at: float) -> int:
+        film.seek(round(at * (getattr(film, "n_frames", 1) - 1)))
+        crop(film, box).save(memory := io.BytesIO(), "webp", quality=60)
+        return memory.tell()
+
+    return max(MOMENTS if getattr(film, "is_animated", False) else (0,), key=weight)
+
+
+def frames(source: Path, at: float | None, box: tuple[float, ...] | None, seconds: float) -> Iterator[Image.Image]:
     """Pictures with FPS a second, from the frame at the given place on. After the last frame comes the first one again."""
     film = Image.open(source)
     count, now, shown = getattr(film, "n_frames", 1), 0.0, 0
+    if box is None:
+        film.seek(count // 2)
+        box = widest_window(film)
+    if at is None:
+        at = fullest(film, box)
     place = round(at * (count - 1))
     while True:
         film.seek(place)
@@ -75,7 +111,7 @@ def main(clones: Path, only: list[str]) -> None:
         source, target = clones / name / entry["file"], OUT / f"{name}.webp"
         if source.exists() and (not only or name in only):
             film = "film" in entry and shutil.which("ffmpeg")
-            pictures = list(frames(source, entry.get("at", 0), entry.get("box", MIDDLE), entry["film"] if film else 0))
+            pictures = list(frames(source, entry.get("at"), entry.get("box"), entry["film"] if film else 0))
             pictures[0].save(target, quality=72, method=6)
             if film:
                 save_film(pictures, target.with_suffix(".mp4"))
