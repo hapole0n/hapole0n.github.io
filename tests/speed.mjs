@@ -2,8 +2,11 @@
 // node tests/speed.mjs [rounds] [another folder with an older version ...]  The versions take turns, the middle value of every column counts.
 // paint: the first thing is visible, desktop: shortcuts and windows, film: it runs, all in ms. before: KB until the desktop, KB: of the whole first view.
 // "start-up text" is the first visit as a person sees it, "without" is every later one.
-import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
-import { createServer } from "node:http";
+import { execFileSync } from "node:child_process";
+import { createHash, X509Certificate } from "node:crypto";
+import { createReadStream, existsSync, mkdtempSync, readFileSync, rmSync, statSync } from "node:fs";
+import { createSecureServer } from "node:http2";
+import { tmpdir } from "node:os";
 import { extname, join, normalize, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
@@ -12,10 +15,16 @@ import { chromium } from "playwright";
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".png": "image/png", ".webp": "image/webp", ".mp4": "video/mp4", ".woff2": "font/woff2" };
 const ZIP = /html|javascript|css|json/, [rounds = "5", ...others] = process.argv.slice(2), folders = [...others.map((x) => resolve(x)), fileURLToPath(new URL("..", import.meta.url))];
 
-/** Like GitHub Pages: text is compressed, films come in parts. */
+// a certificate for this one run, only this browser accepts it
+const folder = mkdtempSync(join(tmpdir(), "speed-")), pem = (name) => join(folder, name);
+execFileSync("openssl", ["req", "-x509", "-newkey", "ec", "-pkeyopt", "ec_paramgen_curve:prime256v1", "-nodes", "-days", "2", "-subj", "/CN=localhost", "-addext", "subjectAltName=DNS:localhost", "-keyout", pem("key"), "-out", pem("cert")], { stdio: "ignore" });
+const key = readFileSync(pem("key")), cert = readFileSync(pem("cert")), pin = createHash("sha256").update(new X509Certificate(cert).publicKey.export({ type: "spki", format: "der" })).digest("base64");
+rmSync(folder, { recursive: true });
+
+/** Like GitHub Pages: HTTP/2, text is compressed, films come in parts. */
 function serve(root) {
   const packed = new Map();
-  return createServer((q, r) => {
+  return createSecureServer({ key, cert }, (q, r) => {
     const path = join(root, normalize(decodeURIComponent(new URL(q.url, "http://x").pathname)).replace(/^(\.\.[/\\])+/, "")), file = path.endsWith("/") ? path + "index.html" : path;
     if (!existsSync(file) || statSync(file).isDirectory()) { r.writeHead(404).end(); return; }
     const type = TYPES[extname(file)] || "application/octet-stream";
@@ -31,10 +40,9 @@ function serve(root) {
   }).listen(0);
 }
 
-const browser = await chromium.launch({ args: ["--autoplay-policy=no-user-gesture-required"], executablePath: process.env.CHROME || undefined });
+const browser = await chromium.launch({ args: ["--autoplay-policy=no-user-gesture-required", `--ignore-certificate-errors-spki-list=${pin}`], executablePath: process.env.CHROME || undefined });
 async function visit(url) {
-  const context = await browser.newContext({ viewport: { width: 390, height: 780 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, locale: "en-US" }), page = await context.newPage(), cdp = await context.newCDPSession(page);
-  await context.route(/^https:/, (r) => r.abort());
+  const context = await browser.newContext({ viewport: { width: 390, height: 780 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, locale: "en-US", ignoreHTTPSErrors: true }), page = await context.newPage(), cdp = await context.newCDPSession(page);
   await cdp.send("Network.enable");
   await cdp.send("Network.emulateNetworkConditions", { offline: false, latency: 150, downloadThroughput: 1.6e6 / 8, uploadThroughput: 750e3 / 8 });
   await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
@@ -60,7 +68,7 @@ async function visit(url) {
   return { paint, desktop: desk, film, before: before / 1024, KB: bytes / 1024, requests };
 }
 const servers = folders.map(serve), runs = {}, middle = (list) => Math.round(list.sort((a, b) => a - b)[Math.floor(list.length / 2)]);
-for (let n = 0; n < +rounds; n++) for (const [i, server] of servers.entries()) for (const [mode, query] of [["start-up text", "?boot"], ["without", ""]]) (runs[`${folders[i].replace(/\/$/, "").split("/").at(-1)}, ${mode}`] ??= []).push(await visit(`http://127.0.0.1:${server.address().port}/${query}`));
+for (let n = 0; n < +rounds; n++) for (const [i, server] of servers.entries()) for (const [mode, query] of [["start-up text", "?boot"], ["without", ""]]) (runs[`${folders[i].replace(/\/$/, "").split("/").at(-1)}, ${mode}`] ??= []).push(await visit(`https://localhost:${server.address().port}/${query}`));
 console.table(Object.fromEntries(Object.entries(runs).map(([name, list]) => [name, Object.fromEntries(Object.keys(list[0]).map((k) => [k, middle(list.map((r) => r[k]))]))])));
 await browser.close();
 servers.forEach((s) => s.close());

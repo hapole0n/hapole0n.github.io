@@ -30,7 +30,7 @@
 
 The window [Projects](https://hapole0n.github.io/#projects) has all public repositories. The six main ones come first, as cards with a short film. The others stand in groups, one row each. The search looks through names, topics, languages and descriptions in English and in Polish and does not need accents, a list box filters by programming language, and the numbers beside the groups follow both. The keyboard is enough: type, press Enter, or walk with the arrows.
 
-It is made for about forty projects, a test opens it with that many. Every project has a small picture from the banner of its repository, at most 12 KB. It is loaded when its place comes into view, so a phone does not fetch forty pictures to show nine.
+It is made for about forty projects, a test opens it with that many. Every project has a small picture of 2 to 17 KB from the banner of its repository. It is loaded when its place comes into view: of forty pictures a phone fetches 8 at first, a desktop 10.
 
 ## What is true and what is a model
 
