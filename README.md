@@ -24,9 +24,17 @@
 
 ![A lamp from the car electronics stand is broken, the second byte of a frame names it](docs/assets/bcm.webp)
 
+## Projects
+
+![The window with the projects: six cards on top, groups with numbers on the left, a search field and a list of languages above](docs/assets/projects.webp)
+
+The window [Projects](https://hapole0n.github.io/#projects) has all public repositories. The six main ones come first, as cards with a short film. The others stand in seven groups, one row each. The search looks through names, topics, languages and descriptions in English and in Polish and does not need accents, a list box filters by programming language, and the numbers beside the groups follow both. The keyboard is enough: type, press Enter, or walk with the arrows.
+
+It is made for about forty projects, a test opens it with that many. Every project has a small picture from the banner of its repository, at most 12 KB. It is loaded when its place comes into view, so a phone does not fetch forty pictures to show nine.
+
 ## What is true and what is a model
 
-- `bcm stand`: identifiers, lengths and contents of the frames were read from photos of the real stand. The buttons, the timing and the bits for broken lamps in `1020C040` are mine for this page. The program of the stand is not public.
+- `bcm stand`: identifiers, lengths and contents of the frames were read from photos of the real stand. The buttons, the timing and the bits for broken lamps in `1020C040` are invented for this page. The program of the stand is not public.
 - `drone ear` is a teaching demo, not the code of DDDS. Sounds, distance and loudness are a simple model. The sound of the microphone stays in the browser.
 - The listening post of DDDS, in `3d_model.avi` and on four pictures, is a 3D model: planned, not built yet. 3D design of the post at EDTH in Warsaw: Kateryna Zinchuk. This model: Blender, December 2026, after the blueprint by Ihor Paukov.
 - `lock.exe` has random codes, never those of the exercise at the university.
@@ -42,10 +50,11 @@ assets/js/apps/   one file for one window or program
 assets/js/things.js   films, photos, hackathons, talks and work in both languages
 assets/js/texts.js    all other words in both languages
 data/projects.json    list of projects, tools/make_page.py writes it into index.html as well
+assets/projects/  their small pictures and films, tools/make_thumbs.py cuts them from the banners
 tools/            fonts, map, films, photos and the pictures on this page
 ```
 
-A repository is linked only when it is in `data/projects.json`: one line there switches on the button in every window. DDDS has a window of its own, without a link until then.
+A repository is linked only when it is in `data/projects.json`: one line there puts it into its group and switches on the button in every window.
 
 The first view is about 0.7 MB, programs and films are loaded when they are opened. For somebody who has asked the system for less movement the first view stands still. Programs move after they are opened.
 

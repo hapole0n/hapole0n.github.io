@@ -24,9 +24,17 @@
 
 ![Lampa na stanowisku ma przerwany obwód, drugi bajt ramki ją wskazuje](docs/assets/bcm.webp)
 
+## Projekty
+
+![Okno z projektami: na górze sześć kart, po lewej grupy z liczbami, wyżej pole wyszukiwania i lista języków](docs/assets/projects.webp)
+
+W oknie [Projekty](https://hapole0n.github.io/#projects) są wszystkie publiczne repozytoria. Sześć głównych stoi na początku, na kartach z krótkim filmem. Pozostałe są w siedmiu grupach, każde w jednym wierszu. Wyszukiwarka przegląda nazwy, tematy, języki i opisy po polsku i po angielsku, nawet jeśli ktoś pisze bez polskich znaków. Z listy można wybrać język programowania, a liczby obok grup zmieniają się razem z wyszukiwaniem i filtrem. Wystarczy klawiatura: wpisz słowo i naciśnij Enter albo przejdź do projektu strzałkami.
+
+Okno jest przygotowane na około czterdzieści projektów i test otwiera je z taką listą. Każdy projekt ma mały obrazek z banera swojego repozytorium, najwyżej 12 KB. Wczytuje się dopiero wtedy, gdy jego miejsce pojawia się na ekranie, więc telefon nie pobiera czterdziestu obrazków, żeby pokazać dziewięć.
+
 ## Co jest prawdziwe, a co jest modelem
 
-- `bcm stand`: identyfikatory, długości i zawartość ramek odczytałem ze zdjęć prawdziwego stanowiska. Przyciski, odstępy czasu i bity uszkodzonych lamp w `1020C040` wymyśliłem na potrzeby strony. Program stanowiska nie jest publiczny.
+- `bcm stand`: identyfikatory, długości i zawartość ramek są odczytane ze zdjęć prawdziwego stanowiska. Przyciski, odstępy czasu i bity uszkodzonych lamp w `1020C040` są wymyślone na potrzeby strony. Program stanowiska nie jest publiczny.
 - `drone ear` to demo do nauki, nie kod DDDS. Dźwięki, odległość i głośność to prosty model. Dźwięk z mikrofonu zostaje w przeglądarce.
 - Punkt nasłuchowy DDDS, w `3d_model.avi` i na czterech obrazkach, to model 3D: w planach, jeszcze nie zbudowany. Projekt 3D punktu nasłuchowego na EDTH w Warszawie: Kateryna Zinchuk. Ten model: Blender, grudzień 2026, na podstawie rysunku technicznego, który wykonał Ihor Paukov.
 - `lock.exe` ma losowe kody, nigdy te z ćwiczenia na uczelni.
@@ -42,10 +50,11 @@ assets/js/apps/   jeden plik na jedno okno albo program
 assets/js/things.js   filmy, zdjęcia, hackathony, wystąpienia i praca w obu językach
 assets/js/texts.js    pozostałe słowa w obu językach
 data/projects.json    lista projektów, tools/make_page.py wpisuje ją także do index.html
+assets/projects/  ich małe obrazki i filmy, tools/make_thumbs.py wycina je z banerów
 tools/            czcionki, mapa, filmy, zdjęcia i obrazki na tej stronie
 ```
 
-Odnośnik do repozytorium pojawia się tylko wtedy, gdy repozytorium jest w `data/projects.json`: jeden wpis włącza przycisk we wszystkich oknach. DDDS ma własne okno, do tego czasu bez odnośnika.
+Odnośnik do repozytorium pojawia się tylko wtedy, gdy repozytorium jest w `data/projects.json`: jeden wpis umieszcza je w grupie i włącza przycisk we wszystkich oknach.
 
 Pierwszy widok ma około 0,7 MB, programy i filmy wczytują się przy otwarciu. Gdy ktoś prosi w systemie o mniej ruchu, pierwszy widok stoi w miejscu. Programy ruszają się po otwarciu.
 

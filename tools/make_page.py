@@ -2,7 +2,8 @@
 
 python tools/make_page.py
 
-The projects come from data/projects.json, so a repository that is not in that file is not linked anywhere.
+The projects come from data/projects.json, so a repository that is not in that file is not linked anywhere. The names of
+their groups come from assets/js/texts.js, where the window has them from.
 """
 from __future__ import annotations
 
@@ -35,10 +36,23 @@ OUTRO = """<h2>Hackathons in 2026</h2>
 <p><a href="mailto:mail@kropyva.com">mail@kropyva.com</a>, <a href="https://www.linkedin.com/in/oleh-kropyva/">LinkedIn</a>, <a href="https://github.com/hapole0n">github.com/hapole0n</a>, <a href="https://kropyva.com">kropyva.com</a></p>"""
 
 
+def lists(projects: list[dict]) -> list[str]:
+    """Main projects first, then the other ones in their groups, as in the window."""
+    texts = (ROOT / "assets" / "js" / "texts.js").read_text(encoding="utf-8").split("export const GROUPS", 1)[1]
+    parts = [("Main projects", [p for p in projects if p.get("main")])]
+    parts += [(name, [p for p in projects if p["group"] == key and not p.get("main")]) for key, name in re.findall(r'id: "(\w+)", en: "([^"]+)"', texts)]
+    out = []
+    for name, part in parts:
+        if part:
+            out += [f"<h3>{html.escape(name)}</h3>", "<ul>"]
+            out += [f'<li><a href="https://github.com/hapole0n/{p["repo"]}">{html.escape(p["name"])}</a>. {html.escape(p["en"]["text"])}</li>' for p in part]
+            out.append("</ul>")
+    return out
+
+
 def main() -> None:
     projects = json.loads((ROOT / "data" / "projects.json").read_text(encoding="utf-8"))
-    rows = [f'<li><a href="https://github.com/hapole0n/{p["repo"]}">{html.escape(p["name"])}</a>. {html.escape(p["en"]["text"])}</li>' for p in projects]
-    body = "\n".join([INTRO, "<ul>", *rows, "</ul>", OUTRO])
+    body = "\n".join([INTRO, *lists(projects), OUTRO])
     page = ROOT / "index.html"
     text = page.read_text(encoding="utf-8")
     text = re.sub(r"(<!-- plain:start -->\n).*?(<!-- plain:end -->)", lambda m: m[1] + body + "\n" + m[2], text, flags=re.S)

@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.2.0, 27 December 2026
+
+Added
+- The window "Projects" is made for about forty repositories: six main projects as cards with a short film, the others in seven groups, a search field, a filter by programming language, numbers beside every group.
+- Every project has a small picture, cut from the banner of its repository by `tools/make_thumbs.py`. A picture is loaded when its place comes into view, a film when its card has stood there for a moment.
+- `npm run speed` measures the first visit of a phone and compares it with an older version.
+
+Changed
+- The list for readers without JavaScript has the same order: main projects, then the groups.
+- The window of a project shows the small picture at once, the banner covers it when it has arrived.
+- The first film is loaded while the start-up text is on the screen, and all modules of the first view are asked for at once.
+- On a phone "Projects" is the first icon.
+
 ## 2.1.1, 26 December 2026
 
 Changed

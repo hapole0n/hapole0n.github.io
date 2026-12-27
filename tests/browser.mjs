@@ -1,7 +1,7 @@
 // Opens every window and program in Chromium, on a desktop and on a phone, in both languages.
 // An error on the page, a missing file, a window outside the screen or text that is cut off fails the test.
 // SHOTS=folder saves a picture of every window. CHROME=path uses another browser. node tests/browser.mjs lock room: only these windows.
-import { createReadStream, existsSync, mkdirSync, statSync } from "node:fs";
+import { createReadStream, existsSync, mkdirSync, readFileSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -48,7 +48,7 @@ for (const [name, options] of Object.entries(DEVICES)) {
       const state = await page.evaluate(() => {
         const w = cebularz.wm.active?.node, r = w?.getBoundingClientRect();
         // buttons, labels and status lines must show all of their text
-        const cut = w ? [...w.querySelectorAll(".btn, .status span, .check, .tree button, header span, h1, h2, .caption")].filter((n) => n.offsetParent && n.textContent && (n.scrollWidth > n.clientWidth + 1 || n.scrollHeight > n.clientHeight + 4)).map((n) => n.textContent) : [];
+        const cut = w ? [...w.querySelectorAll(".btn, .status span, .check, .tree button, header span, h1, h2, h3, .card b, .line b, .caption")].filter((n) => n.offsetParent && n.textContent && (n.scrollWidth > n.clientWidth + 1 || n.scrollHeight > n.clientHeight + 4)).map((n) => n.textContent) : [];
         return r && { box: [r.left, r.top, r.right, innerWidth].map(Math.round), cut };
       });
       if (!state) { bad("did not open"); continue; }
@@ -114,6 +114,45 @@ for (const [name, options] of Object.entries(DEVICES)) {
   }
   console.log("first view on 9 screens");
 }
+{ // forty projects: the main ones first, nothing is cut, and a picture is fetched only when its place comes into view
+  const real = JSON.parse(readFileSync(join(root, "data/projects.json"), "utf8")), many = [...real], groups = ["robots", "vision", "signals", "power", "security", "games", "design"];
+  for (let i = 0; many.length < 40; i++) { const p = real[6 + i % (real.length - 6)]; many.push({ ...p, main: undefined, id: `copy-${i}-${p.id}`, repo: `copy-${i}-${p.repo}`, group: groups[i % 7] }); }
+  for (const [name, options] of Object.entries(DEVICES)) for (const locale of ["en-US", "pl-PL"]) {
+    const context = await browser.newContext({ ...options, locale }), page = await context.newPage(), here = `40 projects, ${name} ${locale}`, pictures = new Set(), films = new Set();
+    page.on("pageerror", (e) => errors.push(`${here}: ${e.message}`));
+    await context.route(/^https:/, (r) => r.abort());
+    await page.route("**/data/projects.json", (r) => r.fulfill({ json: many }));
+    await page.route("**/assets/projects/*", (r) => {
+      const file = r.request().url().split("/").at(-1);
+      (file.endsWith("mp4") ? films : pictures).add(file);
+      return r.fulfill({ path: join(root, "assets/projects", file.replace(/^copy-\d+-/, "")), contentType: TYPES[extname(file)] });
+    });
+    await page.goto(url);
+    await page.waitForFunction(() => window.cebularz);
+    if (pictures.size) errors.push(`${here}: the first view loads small pictures`);
+    await page.evaluate(() => { cebularz.wm.closeAll(); return cebularz.run("projects").then(() => 0); });
+    await page.waitForTimeout(700);
+    const first = pictures.size, state = await page.evaluate(() => {
+      const list = document.querySelector(".finder .list"), box = (n) => n.getBoundingClientRect(), view = box(list), items = [...list.querySelectorAll(".card, .line")], small = innerWidth < 700;
+      return { items: items.length, cards: items.slice(0, 6).filter((n) => n.matches(".card") && box(n).bottom <= view.bottom).length, wide: list.scrollWidth - list.clientWidth, low: Math.round(Math.min(...items.map((n) => box(n).height))), small,
+        seen: items.filter((n) => box(n).top < view.bottom + 70).length, cut: [...document.querySelectorAll(".finder h3 span, .finder .tree button, .finder b")].filter((n) => n.offsetParent && n.scrollWidth > n.clientWidth + 1).map((n) => n.textContent) };
+    });
+    if (state.items !== 40) errors.push(`${here}: ${state.items} in the window`);
+    if (state.cards !== 6) errors.push(`${here}: only ${state.cards} main projects are in view at once`);
+    if (state.wide > 0) errors.push(`${here}: wider than the window by ${state.wide}`);
+    if (state.small && state.low < 44) errors.push(`${here}: a row of ${state.low} pixels is too low for a thumb`);
+    if (state.cut.length) errors.push(`${here}: cut: ${state.cut.join(" | ")}`);
+    if (first > state.seen || first < 6) errors.push(`${here}: ${first} pictures loaded, ${state.seen} in view`);
+    if (shots) await page.screenshot({ path: join(shots, `forty_${name}_${locale.slice(0, 2)}.png`) });
+    for (let k = 0; k < 60; k++) if (await page.evaluate(() => { const l = document.querySelector(".finder .list"), y = l.scrollTop; l.scrollTop += l.clientHeight * .7; return l.scrollTop === y; })) break; else await page.waitForTimeout(60);
+    await page.waitForTimeout(300);
+    if (pictures.size !== 40) errors.push(`${here}: ${pictures.size} pictures after scrolling to the end`);
+    if (films.size > 6) errors.push(`${here}: ${films.size} films`);
+    if (shots) await page.screenshot({ path: join(shots, `forty_end_${name}_${locale.slice(0, 2)}.png`) });
+    console.log(here, `${first} pictures at first, ${pictures.size} after scrolling to the end, ${films.size} films`);
+    await context.close();
+  }
+}
 { // the size changes while the list of projects is still on its way, as on a phone that hides its address bar
   for (const [device, from, to] of [["phone", [390, 660], [390, 780]], ["phone", [780, 390], [390, 780]], ["desktop", [900, 600], [1280, 720]]]) {
     const size = ([width, height]) => ({ width, height }), page = await (await browser.newContext({ ...DEVICES[device], viewport: size(from) })).newPage(), here = `slow list, ${from} to ${to}`;
@@ -148,6 +187,9 @@ for (const [name, options] of Object.entries(DEVICES)) {
   await page.waitForTimeout(600);
   const still = await page.evaluate(() => [document.querySelector("video").paused, document.querySelectorAll(".typed p").length]);
   if (still.join() !== "true,5") errors.push(`reduced motion: ${still}`);
+  await page.evaluate(() => cebularz.run("projects").then(() => 0));
+  await page.waitForTimeout(700);
+  if (await page.locator(".finder video").count()) errors.push("reduced motion: films in the window of the projects");
 }
 await browser.close();
 server.close();
