@@ -83,7 +83,7 @@ def frames(source: Path, at: float | None, box: tuple[float, ...] | None, second
     while True:
         film.seek(place)
         picture = crop(film, box)               # reads the frame, only then its duration is known
-        now += film.info.get("duration", 100) / 1000
+        now += max(20, film.info.get("duration", 100)) / 1000
         while shown / FPS < now - 1e-6:
             yield picture
             shown += 1
