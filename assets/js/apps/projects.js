@@ -5,7 +5,8 @@ import { find, languages } from "../core/find.js";
 const picture = (p) => `assets/projects/${p.repo}.webp`;
 
 export function openProjects(ctx) {
-  const { wm, t, projects, groups, run } = ctx, lang = ctx.lang(), now = { text: "", group: "", lang: "" };
+  const { wm, t, projects, run } = ctx, lang = ctx.lang(), now = { text: "", group: "", lang: "" }, groups = ctx.groups.filter((g) => projects.some((p) => p.group === g.id));
+  const mouse = !matchMedia("(pointer: coarse)").matches; // on a phone a focus in the field would open the keyboard
   const list = el("div", { class: "scroll list" }), tree = el("div", { class: "tree down scroll" }), nodes = new Map(), playing = new Map();
 
   // a picture is fetched when its place comes into view, a film when its card has stood there for a moment
@@ -54,7 +55,7 @@ export function openProjects(ctx) {
 
   function show() {
     const hits = find(projects, now, groups), name = groups.find((g) => g.id === now.group)?.[lang];
-    list.replaceChildren(...(!hits.length ? [el("div", { class: "nothing" }, img("question"), el("p", {}, t("nothing")), el("button", { class: "btn", onclick: () => { win.show(""); field.focus(); } }, t("everything")))]
+    list.replaceChildren(...(!hits.length ? [el("div", { class: "nothing" }, img("question"), el("p", {}, t("nothing")), el("button", { class: "btn", onclick: () => { win.show(""); if (mouse) field.focus(); } }, t("everything")))]
       : now.text.trim() ? part(t("results"), hits)
         : now.group ? part(name, hits)
           : [...part(t("mainProjects"), hits.filter((p) => p.main), true), ...groups.flatMap((g) => part(g[lang], hits.filter((p) => p.group === g.id && !p.main)))]));
@@ -75,7 +76,7 @@ export function openProjects(ctx) {
   const speech = el("select", { class: "field", "aria-label": t("programming"), onchange: () => { now.lang = speech.value; show(); } });
   const count = el("span", { class: "thin", role: "status" }, ""), hint = el("span", { class: "thin" }, "");
   const body = el("div", { class: "finder" }, el("div", { class: "tools" }, el("label", { class: "row grow" }, el("span", {}, t("find")), field), group, speech), el("div", { class: "files" }, tree, el("div", { class: "down frame grow" }, list)));
-  const win = wm.open({ id: "projects", title: t("projects"), icon: "folder", w: 700, h: Math.min(560, wm.desk.offsetHeight - 6), x: 170, y: 6, body, status: ["", ""] });
+  const win = wm.open({ id: "projects", title: t("projects"), icon: "folder", w: 740, h: Math.min(560, wm.desk.offsetHeight - 6), x: 170, y: 6, body, status: ["", ""] });
   if (win.show) return win; // it was open already
   win.status.replaceChildren(count, hint);
   win.show = (id) => { Object.assign(now, { text: "", lang: "", group: groups.some((g) => g.id === id) ? id : "" }); field.value = ""; show(); };
@@ -92,7 +93,7 @@ export function openProjects(ctx) {
     (to < 0 ? field : here[to])?.focus();
   });
   show();
-  if (!matchMedia("(pointer: coarse)").matches) field.focus({ preventScroll: true }); // on a phone this would open the keyboard
+  if (mouse) field.focus({ preventScroll: true });
   return win;
 }
 

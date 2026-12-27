@@ -240,6 +240,8 @@ button.shot.drawing > img { object-fit: contain; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 6px; padding: 5px 5px 8px; }
 .card, .line { border: 0; background: none; text-align: left; padding: 4px; }
 .card b, .line b, .card span > span, .line span > span { display: block; }
+.card { display: flex; flex-direction: column; }
+.card .thumb { flex: none; }
 .card b { color: var(--navy); margin: 3px 2px 0; }
 .card span > span { margin: 0 2px; }
 .lines { padding: 2px 3px 6px; }

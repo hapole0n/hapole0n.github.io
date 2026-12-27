@@ -28,7 +28,7 @@
 
 ![The window with the projects: six cards on top, groups with numbers on the left, a search field and a list of languages above](docs/assets/projects.webp)
 
-The window [Projects](https://hapole0n.github.io/#projects) has all public repositories. The six main ones come first, as cards with a short film. The others stand in seven groups, one row each. The search looks through names, topics, languages and descriptions in English and in Polish and does not need accents, a list box filters by programming language, and the numbers beside the groups follow both. The keyboard is enough: type, press Enter, or walk with the arrows.
+The window [Projects](https://hapole0n.github.io/#projects) has all public repositories. The six main ones come first, as cards with a short film. The others stand in groups, one row each. The search looks through names, topics, languages and descriptions in English and in Polish and does not need accents, a list box filters by programming language, and the numbers beside the groups follow both. The keyboard is enough: type, press Enter, or walk with the arrows.
 
 It is made for about forty projects, a test opens it with that many. Every project has a small picture from the banner of its repository, at most 12 KB. It is loaded when its place comes into view, so a phone does not fetch forty pictures to show nine.
 
@@ -62,9 +62,10 @@ The first view is about 0.7 MB, programs and films are loaded when they are open
 
 ```bash
 npm ci
-npm test                      # 31 tests without a browser
+npm test                      # 35 tests without a browser
 npx playwright install chromium
 npm run test:browser          # every window on a desktop and on a phone, in both languages
+npm run speed                 # the first visit of a phone, in milliseconds and KB
 npm run serve                 # http://localhost:8770
 ```
 

@@ -3,7 +3,7 @@
 ## 2.2.0, 27 December 2026
 
 Added
-- The window "Projects" is made for about forty repositories: six main projects as cards with a short film, the others in seven groups, a search field, a filter by programming language, numbers beside every group.
+- The window "Projects" is made for about forty repositories: six main projects as cards with a short film, the others in groups, a search field, a filter by programming language, numbers beside every group.
 - Every project has a small picture, cut from the banner of its repository by `tools/make_thumbs.py`. A picture is loaded when its place comes into view, a film when its card has stood there for a moment.
 - `npm run speed` measures the first visit of a phone and compares it with an older version.
 

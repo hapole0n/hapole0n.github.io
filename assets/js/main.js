@@ -233,4 +233,5 @@ ctx.hold = false;
 const film = desk.querySelector("video");
 if (film?.currentTime) film.currentTime = 0;
 hello();
+setTimeout(() => import("./apps/projects.js").catch(() => {}), 3000); // the window that most visitors open is there before the click
 window.cebularz = { run, wm, ctx };

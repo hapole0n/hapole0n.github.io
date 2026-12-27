@@ -28,7 +28,7 @@
 
 ![Okno z projektami: na górze sześć kart, po lewej grupy z liczbami, wyżej pole wyszukiwania i lista języków](docs/assets/projects.webp)
 
-W oknie [Projekty](https://hapole0n.github.io/#projects) są wszystkie publiczne repozytoria. Sześć głównych stoi na początku, na kartach z krótkim filmem. Pozostałe są w siedmiu grupach, każde w jednym wierszu. Wyszukiwarka przegląda nazwy, tematy, języki i opisy po polsku i po angielsku, nawet jeśli ktoś pisze bez polskich znaków. Z listy można wybrać język programowania, a liczby obok grup zmieniają się razem z wyszukiwaniem i filtrem. Wystarczy klawiatura: wpisz słowo i naciśnij Enter albo przejdź do projektu strzałkami.
+W oknie [Projekty](https://hapole0n.github.io/#projects) są wszystkie publiczne repozytoria. Sześć głównych stoi na początku, na kartach z krótkim filmem. Pozostałe są podzielone na grupy, każde w jednym wierszu. Wyszukiwarka przegląda nazwy, tematy, języki i opisy po polsku i po angielsku, nawet jeśli ktoś pisze bez polskich znaków. Z listy można wybrać język programowania, a liczby obok grup zmieniają się razem z wyszukiwaniem i filtrem. Wystarczy klawiatura: wpisz słowo i naciśnij Enter albo przejdź do projektu strzałkami.
 
 Okno jest przygotowane na około czterdzieści projektów i test otwiera je z taką listą. Każdy projekt ma mały obrazek z banera swojego repozytorium, najwyżej 12 KB. Wczytuje się dopiero wtedy, gdy jego miejsce pojawia się na ekranie, więc telefon nie pobiera czterdziestu obrazków, żeby pokazać dziewięć.
 
@@ -62,9 +62,10 @@ Pierwszy widok ma około 0,7 MB, programy i filmy wczytują się przy otwarciu. 
 
 ```bash
 npm ci
-npm test                      # 31 testów bez przeglądarki
+npm test                      # 35 testów bez przeglądarki
 npx playwright install chromium
 npm run test:browser          # każde okno na komputerze i na telefonie, w obu językach
+npm run speed                 # pierwsza wizyta z telefonu, w milisekundach i KB
 npm run serve                 # http://localhost:8770
 ```
 

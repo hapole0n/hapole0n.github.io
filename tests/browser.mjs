@@ -1,6 +1,7 @@
 // Opens every window and program in Chromium, on a desktop and on a phone, in both languages.
 // An error on the page, a missing file, a window outside the screen or text that is cut off fails the test.
-// SHOTS=folder saves a picture of every window. CHROME=path uses another browser. node tests/browser.mjs lock room: only these windows.
+// SHOTS=folder saves a picture of every window. CHROME=path uses another browser.
+// node tests/browser.mjs lock room: only these windows, phone or desktop: only there. The other parts have names too: screens, forty, start.
 import { createReadStream, existsSync, mkdirSync, readFileSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import { extname, join, normalize } from "node:path";
@@ -18,12 +19,14 @@ const server = createServer((q, r) => {
   r.writeHead(part ? 206 : 200, { "content-type": type, "accept-ranges": "bytes", "content-length": to - from + 1, ...(part ? { "content-range": `bytes ${from}-${to}/${size}` } : {}) });
   createReadStream(file, { start: from, end: to }).pipe(r);
 }).listen(0);
-const url = `http://127.0.0.1:${server.address().port}/`, errors = [], shots = process.env.SHOTS, only = process.argv.slice(2);
+const url = `http://127.0.0.1:${server.address().port}/`, errors = [], shots = process.env.SHOTS, args = process.argv.slice(2);
 if (shots) mkdirSync(shots, { recursive: true });
 const PAPERS = ["home", "projects", "programs", "hackathons", "photos", "book", "about", "contact"];
 const DEVICES = { desktop: { viewport: { width: 1280, height: 720 } }, phone: { viewport: { width: 390, height: 780 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true } };
+const PARTS = ["screens", "forty", "start"], only = args.filter((x) => !(x in DEVICES)), devices = Object.entries(DEVICES).filter(([name]) => only.length === args.length || args.includes(name));
+const part = (name) => !args.length || only.includes(name), windows = !only.length || only.some((x) => !PARTS.includes(x));
 const browser = await chromium.launch({ args: ["--autoplay-policy=no-user-gesture-required", "--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"], executablePath: process.env.CHROME || undefined });
-for (const [name, options] of Object.entries(DEVICES)) {
+if (windows) for (const [name, options] of devices) {
   for (const locale of ["en-US", "pl-PL"]) {
     const language = locale.slice(0, 2), here = `${name} ${language}`, context = await browser.newContext({ ...options, locale }), page = await context.newPage();
     let window = "start";
@@ -80,7 +83,7 @@ for (const [name, options] of Object.entries(DEVICES)) {
     await context.close();
   }
 }
-{ // the first view on many screens: nothing is cut, nothing lies outside
+if (part("screens")) { // the first view on many screens: nothing is cut, nothing lies outside
   for (const [width, height, deviceScaleFactor, touch] of [[960, 500, 1, false], [1366, 650, 1, false], [1440, 790, 2, false], [1920, 970, 1, false], [2560, 1300, 1, false], [768, 1024, 2, true], [1024, 700, 2, true], [360, 640, 3, true], [412, 860, 2.6, true]]) {
     for (const locale of ["en-US", "pl-PL"]) {
       const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor, isMobile: touch, hasTouch: touch, locale }), page = await context.newPage(), here = `${width} x ${height} ${locale}`;
@@ -114,10 +117,10 @@ for (const [name, options] of Object.entries(DEVICES)) {
   }
   console.log("first view on 9 screens");
 }
-{ // forty projects: the main ones first, nothing is cut, and a picture is fetched only when its place comes into view
+if (part("forty")) { // forty projects: the main ones first, nothing is cut, and a picture is fetched only when its place comes into view
   const real = JSON.parse(readFileSync(join(root, "data/projects.json"), "utf8")), many = [...real], groups = ["robots", "vision", "signals", "power", "security", "games", "design"];
   for (let i = 0; many.length < 40; i++) { const p = real[6 + i % (real.length - 6)]; many.push({ ...p, main: undefined, id: `copy-${i}-${p.id}`, repo: `copy-${i}-${p.repo}`, group: groups[i % 7] }); }
-  for (const [name, options] of Object.entries(DEVICES)) for (const locale of ["en-US", "pl-PL"]) {
+  for (const [name, options] of devices) for (const locale of ["en-US", "pl-PL"]) {
     const context = await browser.newContext({ ...options, locale }), page = await context.newPage(), here = `40 projects, ${name} ${locale}`, pictures = new Set(), films = new Set();
     page.on("pageerror", (e) => errors.push(`${here}: ${e.message}`));
     await context.route(/^https:/, (r) => r.abort());
@@ -153,7 +156,7 @@ for (const [name, options] of Object.entries(DEVICES)) {
     await context.close();
   }
 }
-{ // the size changes while the list of projects is still on its way, as on a phone that hides its address bar
+if (part("start")) { // the size changes while the list of projects is still on its way, as on a phone that hides its address bar
   for (const [device, from, to] of [["phone", [390, 660], [390, 780]], ["phone", [780, 390], [390, 780]], ["desktop", [900, 600], [1280, 720]]]) {
     const size = ([width, height]) => ({ width, height }), page = await (await browser.newContext({ ...DEVICES[device], viewport: size(from) })).newPage(), here = `slow list, ${from} to ${to}`;
     page.on("pageerror", (e) => errors.push(`${here}: ${e.message}`));
@@ -174,13 +177,13 @@ for (const [name, options] of Object.entries(DEVICES)) {
     await page.context().close();
   }
 }
-{ // a damaged address still opens the desktop
+if (part("start")) { // a damaged address still opens the desktop
   const page = await (await browser.newContext(DEVICES.desktop)).newPage();
   page.on("pageerror", (e) => errors.push(`damaged address: ${e.message}`));
   await page.goto(url + "#%E0%A4%A");
   await page.waitForFunction(() => window.cebularz?.wm.wins.length === 4, null, { timeout: 8000 }).catch(() => errors.push("damaged address: no desktop"));
 }
-{ // whoever does not want movement gets a page that stands still
+if (part("start")) { // whoever does not want movement gets a page that stands still
   const page = await (await browser.newContext({ ...DEVICES.desktop, reducedMotion: "reduce" })).newPage();
   await page.goto(url);
   await page.waitForFunction(() => window.cebularz);
