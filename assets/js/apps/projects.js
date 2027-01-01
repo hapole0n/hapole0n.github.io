@@ -2,7 +2,15 @@
 import { el, img, iconUrl } from "../wm.js";
 import { find, languages } from "../core/find.js";
 
-const picture = (p) => `assets/projects/${p.repo}.webp`;
+/** The small picture of a project, or its icon while there is none (plain), or when the picture does not come. */
+function picture(p) {
+  const icon = () => el("img", { class: "icon", src: iconUrl(p.icon), alt: "" });
+  if (p.plain) return icon();
+  const pic = el("img", { class: "smooth", alt: "", draggable: "false" });
+  pic.addEventListener("error", () => pic.replaceWith(icon()), { once: true });
+  pic.src = `assets/projects/${p.repo}.webp`;
+  return pic;
+}
 
 export function openProjects(ctx) {
   const { wm, t, projects, run } = ctx, lang = ctx.lang(), now = { text: "", group: "", lang: "" }, groups = ctx.groups.filter((g) => projects.some((p) => p.group === g.id));
@@ -14,10 +22,7 @@ export function openProjects(ctx) {
     for (const { target, isIntersecting } of seen) {
       if (!isIntersecting) continue;
       near.unobserve(target);
-      const p = target.project, pic = el("img", { class: "smooth", alt: "", draggable: "false" });
-      pic.addEventListener("error", () => pic.replaceWith(el("img", { class: "icon", src: iconUrl(p.icon), alt: "" })), { once: true });
-      pic.src = picture(p);
-      target.prepend(pic);
+      target.prepend(picture(target.project));
     }
   }, { root: list, rootMargin: "60px 0px" });
   const films = new IntersectionObserver((seen) => {
@@ -108,13 +113,12 @@ export function openProject(ctx, id) {
   const films = work?.clips ? work.clips.map((x) => clips.find((c) => c.id === x)) : one ? [one] : [], pictures = (work?.photos || []).map((x) => ctx.photos.find((q) => q.id === x));
   let top = null;
   if (p.banner) { // the small picture is there at once, the banner covers it when it has arrived. Without a banner the small picture stays
-    const small = el("img", { alt: "", src: picture(p) }), shot = el("img", { class: "large", alt: "", hidden: true }), tries = [p.banner, p.banner.replace(/\.gif$/, ".webp"), p.banner.replace(/\.webp$/, ".gif")].filter((x, i, all) => all.indexOf(x) === i); // a new banner may have the other format
+    const shot = el("img", { class: "large", alt: "", hidden: true }), tries = [p.banner, p.banner.replace(/\.gif$/, ".webp"), p.banner.replace(/\.webp$/, ".gif")].filter((x, i, all) => all.indexOf(x) === i); // a new banner may have the other format
     const next = () => { const x = tries.shift(); if (x) shot.src = x; else shot.remove(); };
-    small.addEventListener("error", () => small.replaceWith(el("div", { class: "nopic" }, img(p.icon))), { once: true });
     shot.addEventListener("load", () => { shot.hidden = false; });
     shot.addEventListener("error", next);
     if (!navigator.connection?.saveData) next();
-    top = el("div", { class: "shot down" }, small, shot);
+    top = el("div", { class: "shot down" }, picture(p), shot);
   }
   const body = el("div", { class: "project pad scroll", style: { height: "100%" } }, top, el("h2", {}, p.name), el("p", {}, d.text),
     d.facts.length ? el("div", { class: "down", style: { padding: "2px" } }, el("table", {}, d.facts.map(([k, v]) => el("tr", {}, el("td", {}, k), el("td", {}, v))))) : null,

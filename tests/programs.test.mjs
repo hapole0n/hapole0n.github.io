@@ -128,13 +128,14 @@ test("the plain list has every project, the main ones first, then the groups", (
 });
 
 test("every project has a small picture, the six main ones also a short film", () => {
-  const size = (name) => statSync(new URL(`assets/projects/${name}`, root)).size, files = readdirSync(new URL("assets/projects/", root));
+  const size = (name) => statSync(new URL(`assets/projects/${name}`, root)).size, files = readdirSync(new URL("assets/projects/", root)), table = JSON.parse(readFileSync(new URL("tools/thumbs.json", root), "utf8"));
+  const shown = projects.filter((p) => !p.plain); // a repository without a banner has an icon instead
   assert.equal(projects.filter((p) => p.main).length, 6);
   assert.ok(projects.slice(0, 6).every((p) => p.main), "the main projects come first in the file");
-  for (const p of projects) assert.ok(size(`${p.repo}.webp`) < 20000, p.repo);
+  for (const p of shown) assert.ok(size(`${p.repo}.webp`) < 20000, p.repo);
   for (const p of projects.filter((x) => x.main)) assert.ok(size(`${p.repo}.mp4`) < 90000, p.repo);
-  assert.deepEqual(files.sort(), projects.flatMap((p) => [...(p.main ? [`${p.repo}.mp4`] : []), `${p.repo}.webp`]).sort(), "a file nobody needs");
-  assert.deepEqual(Object.keys(JSON.parse(readFileSync(new URL("tools/thumbs.json", root), "utf8"))), projects.map((p) => p.repo));
+  assert.deepEqual(files.sort(), shown.flatMap((p) => [...(p.main ? [`${p.repo}.mp4`] : []), `${p.repo}.webp`]).sort(), "a file nobody needs");
+  assert.deepEqual(Object.keys(table), projects.map((p) => p.repo));
 });
 
 test("search: small letters, accents, whole words first, every word has to fit", () => {
