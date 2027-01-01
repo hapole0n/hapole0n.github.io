@@ -130,7 +130,9 @@ function popup(near, rows) {
 $("start").addEventListener("click", (e) => { e.stopPropagation(); menu(!root.querySelector(".startmenu")); });
 root.addEventListener("pointerdown", (e) => { if (!e.target.closest(".startmenu, .popup, #start")) menu(false); });
 window.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") { if (root.querySelector(".startmenu")) menu(false); else if (wm.active) wm.close(wm.active); }
+  if (e.key === "Escape" && !ctx.hold) { // during the start-up text it only skips the text
+    if (root.querySelector(".startmenu")) menu(false); else if (wm.active) wm.close(wm.active);
+  }
 });
 
 async function setLang(l) {
