@@ -25,6 +25,7 @@ export function openPage(ctx, place = {}) {
   let nr = 0, at = 0, timer;
   const type = () => {
     clearTimeout(timer);
+    if (ctx.hold) { timer = setTimeout(type, 45); return; } // the start-up text is still in front
     const lines = pages[nr], all = lines.reduce((n, l) => n + l.length + 1, 0);
     if (ctx.calm()) at = all;
     let left = at;

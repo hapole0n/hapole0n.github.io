@@ -63,8 +63,8 @@ export function openPlayer(ctx, first = "bcm", place = {}) {
     more.replaceChildren(img(c.event ? "globe" : ctx.project(c.work) ? "folder" : "joystick", true), c.event || ctx.project(c.work) ? t("more") : t("runDemo"));
     more.onclick = () => ctx.run(target);
     ctx.onclip?.(c, i);
-    new Image().src = `assets/media/${clips[(i + 1) % clips.length].id}.webp`; // the first frame of the next film, so nothing goes black in between
   }
+  v.addEventListener("playing", () => { new Image().src = `assets/media/${clips[(i + 1) % clips.length].id}.webp`; }); // the first frame of the next film, so nothing goes black in between. Not before this one runs
   bar.addEventListener("input", () => { v.currentTime = (bar.value / 1000) * (v.duration || 0); });
   v.addEventListener("ended", () => { // a short film runs twice, then comes the next one
     if (v.duration < 4.5 && ++rounds < 2) { v.currentTime = 0; v.play().catch(() => {}); } else load(i + 1);

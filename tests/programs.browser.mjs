@@ -9,6 +9,47 @@ export const programs = {
     assert.equal(await page.evaluate(() => cebularz.wm.active.test.now()), "alien");
     await page.waitForFunction(() => document.querySelector(".detail .view img").naturalWidth > 500);
   },
+  async projects(page, { name }) {
+    const items = page.locator(".finder .card, .finder .line"), cards = page.locator(".finder .card"), last = page.locator(".finder .line").last(), all = await page.evaluate(() => cebularz.ctx.projects.length);
+    assert.equal(await cards.count(), 6);
+    assert.equal(await items.count(), all);
+    await page.waitForFunction(() => document.querySelector(".finder .card img")?.naturalWidth === 372);
+    assert.equal(await last.locator("img").count(), 0, "a picture is loaded that nobody sees");
+    await page.waitForFunction(() => document.querySelector(".finder .card video.on")?.currentTime > .1); // a short film runs in the first card
+    await last.scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => [...document.querySelectorAll(".finder .line")].at(-1).querySelector("img")?.naturalWidth > 0);
+    await page.waitForFunction(() => [...document.querySelectorAll(".finder .card video")].every((v) => v.paused)); // and stands still when nobody sees it
+    const field = page.locator(".finder input");
+    await field.fill("uart");
+    await field.press("ArrowDown"); // from the field to the best one
+    assert.equal(await page.evaluate(() => document.activeElement.dataset.repo), await items.first().getAttribute("data-repo"), "arrow down after a search");
+    await field.fill("UART modbus");
+    assert.ok(await items.count() < all && await items.first().getAttribute("data-repo") === "bus-lock", "the search for UART and Modbus");
+    await field.press("Enter"); // opens the best one
+    await page.waitForFunction(() => cebularz.wm.active.id === "project:bus-lock");
+    await page.evaluate(() => cebularz.wm.close(cebularz.wm.active));
+    await field.press("Escape"); // the first one empties the field, the window stays
+    assert.equal(await items.count(), all);
+    await field.fill("no such project");
+    await page.locator(".nothing .btn").click();
+    assert.equal(await items.count(), all);
+    await page.locator(".finder select").nth(1).selectOption("Java");
+    assert.deepEqual(await items.evaluateAll((n) => n.map((x) => x.dataset.repo)), ["java-swing-games"]);
+    await page.locator(".finder select").nth(1).selectOption("");
+    if (name === "phone") await page.locator(".finder select").nth(0).selectOption("security"); else {
+      await page.locator(".finder .tree [data-group=security]").press("Enter");
+      assert.equal(await page.evaluate(() => document.activeElement.dataset.group), "security", "the focus stays on the group");
+    }
+    const shown = await items.evaluateAll((n) => n.map((x) => x.dataset.repo)), want = await page.evaluate(() => cebularz.ctx.projects.filter((p) => p.group === "security").map((p) => p.repo));
+    assert.deepEqual(shown, want);
+    if (name === "desktop") { // arrows walk over the rows
+      await page.locator(".finder .line").first().focus();
+      await page.keyboard.press("ArrowDown");
+      assert.equal(await page.evaluate(() => document.activeElement.dataset.repo), want[1]);
+    }
+    await page.evaluate(() => cebularz.wm.active.show(""));
+    await page.waitForFunction(() => document.querySelector(".finder .card video.on"));
+  },
   async "project:ddds"(page, { name, language }) {
     const window = page.locator(".win.active"), captions = await window.locator("figcaption").allTextContents();
     assert.equal(captions.length, 2);

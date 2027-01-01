@@ -1,59 +1,16 @@
 // Windows with text, lists and pictures.
 import { el, img } from "../wm.js";
 
-/** A folder: tree on the left, icons on the right. groups: [id, name, icon, [[icon, name, hint, action], ...]]. */
-function folder(ctx, { id, title, icon, groups, ...place }) {
-  const { wm, t } = ctx, grid = el("div", { class: "grid down scroll" }), tree = el("div", { class: "tree down scroll" });
-  const count = el("span", { class: "thin" }, ""), hint = el("span", { class: "thin" }, "");
-  const show = (k) => {
-    const group = groups.find((g) => g[0] === k) || groups[0];
-    grid.replaceChildren(...group[3].map(([ic, name, line, go]) => el("button", { onclick: go, title: line, onpointerenter: () => { hint.textContent = line; }, onfocus: () => { hint.textContent = line; } }, img(ic), el("span", {}, name))));
-    tree.replaceChildren(...groups.map((g) => el("button", { class: g === group ? "on" : "", onclick: () => show(g[0]) }, img(g[2], true), g[1])));
-    count.textContent = `${group[3].length} ${t("objects")}`;
-    hint.textContent = "";
-    grid.scrollTop = 0;
-  };
-  const win = wm.open({ id, title, icon, w: 520, h: 330, x: 210, y: 46, ...place, body: el("div", { class: "files" }, groups.length > 1 ? tree : null, grid), status: ["", ""] });
-  win.status.replaceChildren(count, hint);
-  show(groups[0][0]);
-  win.show = show;
-  return win;
-}
-
-export function openProjects(ctx) {
-  const { t, projects, themes, run, lang } = ctx;
-  const cells = (list) => list.map((p) => [p.icon, p.name, p[lang()].line, () => run("project:" + p.id)]);
-  return folder(ctx, { id: "projects", title: t("projects"), icon: "folder", groups: [["all", t("all"), "computer", cells(projects)],
-    ...themes.map((th) => [th.id, th[lang()], "folder", cells(projects.filter((p) => p.themes.includes(th.id)))]).filter((g) => g[3].length)] });
-}
-
+/** A folder with the programs of the page. */
 export function openPrograms(ctx) {
-  const { t, programs, run } = ctx;
-  return folder(ctx, { id: "programs", title: t("demos"), icon: "joystick", w: 420, h: 290, groups: [["all", t("demos"), "joystick", programs.map(([id, icon, name]) => [icon, name(), t("programs")[id], () => run(id)])]] });
-}
-
-/** Window of a project: banner, text, facts, buttons and pictures. Before its repository is public there is no banner and no link. */
-export function openProject(ctx, id) {
-  const { wm, t, run, lang, clips } = ctx, p = ctx.project(id);
-  if (!p) return null;
-  // the entry may name a program and a film, otherwise the ones that belong to the same work are taken
-  const work = ctx.works.find((w) => (p.repo ? w.repo === p.repo : w.id === p.id)), app = p.app || work?.app, d = p[lang()];
-  const one = clips.find((c) => c.id === p.clip) || clips.find((c) => work && c.work === work.id) || clips.find((c) => ctx.hackathons.find((h) => h.id === c.event)?.repo === p.repo);
-  const films = work?.clips ? work.clips.map((x) => clips.find((c) => c.id === x)) : one ? [one] : [], pictures = (work?.photos || []).map((x) => ctx.photos.find((q) => q.id === x));
-  let top = null;
-  if (p.banner) {
-    const shot = el("img", { alt: "", src: p.banner, loading: "eager" }), tries = [p.banner.replace(/\.gif$/, ".webp"), p.banner.replace(/\.webp$/, ".gif")].filter((x) => x !== p.banner); // a new banner may have the other format
-    shot.addEventListener("error", () => { const next = tries.shift(); if (next) shot.src = next; else shot.replaceWith(el("div", { class: "nopic" }, img(p.icon))); });
-    top = el("div", { class: "shot down" }, shot);
-  }
-  const body = el("div", { class: "project pad scroll", style: { height: "100%" } }, top, el("h2", {}, p.name), el("p", {}, d.text),
-    d.facts.length ? el("div", { class: "down", style: { padding: "2px" } }, el("table", {}, d.facts.map(([k, v]) => el("tr", {}, el("td", {}, k), el("td", {}, v))))) : null,
-    el("div", { class: "row wrap", style: { marginTop: "8px" } }, p.repo ? el("a", { class: "btn", href: `https://github.com/hapole0n/${p.repo}`, target: "_blank", rel: "noopener" }, img("globe", true), t("openRepo")) : null,
-      ctx.has(app) ? el("button", { class: "btn", onclick: () => run(app) }, img("joystick", true), t("runDemo")) : null,
-      films.map((c) => el("button", { class: "btn", title: c[lang()], onclick: () => run("clip:" + c.id) }, img("player", true), films.length > 1 ? c.file : t("watch")))),
-    pictures.length ? el("div", { class: "pair" }, pictures.map((q) => el("figure", {}, el("button", { class: "down", "aria-label": `${t("open")}: ${q[lang()]}`, onclick: () => run("photo:" + q.id) }, el("img", { class: "smooth", src: `assets/photos/${q.id}.webp`, alt: "" })), el("figcaption", {}, q[lang()])))) : null,
-    [...new Set(pictures.map(ctx.credit))].filter(Boolean).map((x) => el("p", { class: "credit" }, x)));
-  return wm.open({ id: "project:" + p.id, title: p.name, icon: p.icon, w: 448, h: wm.small ? undefined : Math.min(!pictures.length ? 410 : p.banner ? 590 : 504, wm.desk.offsetHeight - 6), x: 260, y: 8, body, status: [p.date, p.repo ? "hapole0n/" + p.repo : t("codePrivate")] });
+  const { wm, t, programs, run } = ctx, hint = el("span", { class: "thin" }, "");
+  const grid = el("div", { class: "grid down scroll" }, programs.map(([id, icon, name]) => {
+    const line = t("programs")[id], tell = () => { hint.textContent = line; };
+    return el("button", { onclick: () => run(id), title: line, onpointerenter: tell, onfocus: tell }, img(icon), el("span", {}, name()));
+  }));
+  const win = wm.open({ id: "programs", title: t("demos"), icon: "joystick", w: 420, h: 290, x: 210, y: 46, body: el("div", { class: "files" }, grid), status: ["", ""] });
+  win.status.replaceChildren(el("span", { class: "thin" }, `${programs.length} ${t("objects")}`), hint);
+  return win;
 }
 
 export function openAbout(ctx) {

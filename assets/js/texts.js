@@ -3,6 +3,8 @@ export const TEXTS = {
   en: {
     projects: "Projects", hackathons: "Hackathons", photos: "Photos", contact: "Contact",
     all: "Everything", objects: "objects", openRepo: "Open on GitHub", runDemo: "Try it here", watch: "Watch", start: "Start", video: "Video", demos: "Programs",
+    find: "Find:", findHint: "name, topic or language", group: "Group", allGroups: "All groups", programming: "Programming language", allLanguages: "All languages", mainProjects: "Main projects", results: "Found",
+    nothing: "Nothing fits. Try another word.", everything: "Show everything", found: (n, all) => (n < all ? `${n} of ${all} projects` : n === 1 ? "1 project" : `${n} projects`),
     pages: [["I build hardware, robots, software.", "Master's student in Lublin, Poland.", "4 years in car electronics.", "9 hackathons in 2026:", "2nd, 2nd, 4th and 5th place."],
       ["My project DDDS hears drones.", "Microphones, a direction, a map.", "Shown live in Rzeszów and Kraków.", "Looking for teammates", "and for investors."],
       ["Thesis: a stand with a real module", "from an Opel Astra J, on CAN bus.", "I woke it up without the car.", "It stays at the university:", "students learn on it now."],
@@ -74,6 +76,8 @@ export const TEXTS = {
     
     projects: "Projekty", hackathons: "Hackathony", photos: "Zdjęcia", contact: "Kontakt",
     all: "Wszystko", objects: "obiektów", openRepo: "Otwórz na GitHubie", runDemo: "Wypróbuj tutaj", watch: "Obejrzyj", start: "Start", video: "Wideo", demos: "Programy",
+    find: "Szukaj:", findHint: "nazwa, temat lub język", group: "Grupa", allGroups: "Wszystkie grupy", programming: "Język programowania", allLanguages: "Wszystkie języki", mainProjects: "Główne projekty", results: "Znalezione",
+    nothing: "Nic nie pasuje. Spróbuj innego słowa.", everything: "Pokaż wszystko", found: (n, all) => (n < all ? `${n} z ${all} projektów` : n === 1 ? "1 projekt" : n % 10 > 1 && n % 10 < 5 && (n % 100 < 12 || n % 100 > 14) ? `${n} projekty` : `${n} projektów`),
     pages: [["Buduję sprzęt, roboty i programy.", "Studia magisterskie w Lublinie.", "4 lata w elektronice samochodowej.", "9 hackathonów w 2026 roku:", "miejsca 2., 2., 4. i 5."],
       ["Mój projekt DDDS słyszy drony.", "Mikrofony, kierunek, mapa.", "Pokazany na żywo: Rzeszów, Kraków.", "Szukam ludzi do zespołu", "i inwestorów."],
       ["Inżynierka: stanowisko z modułem", "Opla Astry J na magistrali CAN.", "Obudziłem go bez samochodu.", "Stoi na uczelni,", "studenci się na nim uczą."],
@@ -143,7 +147,13 @@ export const TEXTS = {
   },
 };
 
-export const THEMES = [
-  { id: "robots", en: "Hardware, robots", pl: "Sprzęt, roboty" }, { id: "data", en: "AI and data", pl: "AI i dane" }, { id: "security", en: "Security", pl: "Bezpieczeństwo" },
-  { id: "product", en: "Own products", pl: "Własne produkty" }, { id: "study", en: "Coursework", pl: "Prace ze studiów" },
+/** Groups of the projects, in the order of the window. The page of my GitHub profile has the same ones. */
+export const GROUPS = [
+  { id: "robots", en: "Hardware and robots", pl: "Sprzęt i roboty" },
+  { id: "vision", en: "Machine learning and vision", pl: "Uczenie maszynowe i obraz" },
+  { id: "signals", en: "Electronics and signals", pl: "Elektronika i sygnały" },
+  { id: "power", en: "Buildings and power", pl: "Budynki i energia" },
+  { id: "security", en: "Security", pl: "Bezpieczeństwo" },
+  { id: "games", en: "Games and tools", pl: "Gry i narzędzia" },
+  { id: "design", en: "Design and texts", pl: "Projekty graficzne i teksty" },
 ];

@@ -1,8 +1,8 @@
 import { Manager, el, img } from "./wm.js";
-import { TEXTS, THEMES } from "./texts.js";
+import { GROUPS, TEXTS } from "./texts.js";
 import { CLIPS, CONTACTS, HACKATHONS, JOBS, PHOTOS, WORKS } from "./things.js";
 import { Pix, loop } from "./pix.js";
-import { openAbout, openContact, openPhotos, openPrograms, openProject, openProjects } from "./apps/papers.js";
+import { openAbout, openContact, openPhotos, openPrograms } from "./apps/papers.js";
 import { hint, openHome, places } from "./apps/home.js";
 import { openHackathons } from "./apps/hackathons.js";
 import { openBook } from "./apps/book.js";
@@ -43,7 +43,8 @@ const projects = await fetch("data/projects.json").then((r) => r.json()).catch((
 const FIRST = ["home", "player", "photo", "list"];
 
 /** A program is fetched when somebody opens it for the first time, so the first view stays small. */
-const load = (file, open) => (c) => import(`./apps/${file}.js`).then((m) => m[open](c), () => hint(ctx, root, 158, 96, t("noNetwork")));
+const load = (file, open) => (c, ...more) => import(`./apps/${file}.js`).then((m) => m[open](c, ...more), () => { hint(ctx, root, 158, 96, t("noNetwork")); });
+const openProjects = load("projects", "openProjects"), openProject = load("projects", "openProject");
 /** Every program of the page: id, icon, name under the shortcut, how to open it. */
 const PROGRAMS = [
   ["bcm", "bcm", () => "bcm stand", load("bcm", "openBcm")], ["lock", "lock", () => "lock.exe", load("lock", "openLock")], ["ear", "wave", () => "drone ear", load("ear", "openEar")], ["room", "lamp", () => "room.exe", load("room", "openRoom")], ["paint", "paint", () => "Paint", load("paint", "openPaint")], ["guestbook", "guests", () => t("guestbook"), load("guestbook", "openGuestbook")],
@@ -51,12 +52,12 @@ const PROGRAMS = [
   ["player", "player", () => t("video"), (c) => openPlayer(c)],
 ];
 const ctx = {
-  wm, t, run, projects, themes: THEMES, clips: CLIPS, photos: PHOTOS, hackathons: HACKATHONS, contacts: CONTACTS, works: WORKS, jobs: JOBS, programs: PROGRAMS,
+  wm, t, run, projects, groups: GROUPS, clips: CLIPS, photos: PHOTOS, hackathons: HACKATHONS, contacts: CONTACTS, works: WORKS, jobs: JOBS, programs: PROGRAMS,
   lang: () => lang, calm: () => reduced.matches, has: (app) => PROGRAMS.some((p) => p[0] === app),
   /** The entry of data/projects.json, or nothing while the repository is not public. A work with a page of its own then has a window without a link. */
   project: (name) => {
     const work = WORKS.find((w) => w.id === name || w.repo === name), p = name && projects.find((x) => x.repo === name || x.id === name || work && x.repo === work.repo);
-    return p || (work?.page ? { id: work.id, name: work.en[0], icon: work.icon, date: work.date, themes: [], ...work.page } : undefined);
+    return p || (work?.page ? { id: work.id, name: work.en[0], icon: work.icon, date: work.date, ...work.page } : undefined);
   },
   /** The credit under a picture, in the language of the page. */
   credit: (p) => (Array.isArray(p?.credit) ? p.credit[lang === "pl" ? 1 : 0] : p?.credit),
@@ -69,11 +70,11 @@ const PAPERS = {
 export function run(name) {
   menu(false);
   const [kind, id] = name.split(":");
-  if (kind === "project") return openProject(ctx, id);
+  if (kind === "project") return ctx.project(id) ? openProject(ctx, id) : undefined;
   if (kind === "hackathon") return openHackathons(ctx, id);
   if (kind === "photo") return openPhotos(ctx, id);
   if (kind === "clip") { const w = openPlayer(ctx, id); w.load(id); return w; }
-  if (kind === "theme") { const w = openProjects(ctx); w.show(id); return w; }
+  if (kind === "group" || kind === "theme") return openProjects(ctx).then((w) => { w?.show(id); return w; }); // themes were the groups until version 2.1
   return (PAPERS[name] || PROGRAMS.find((p) => p[0] === name)?.[3])?.(ctx);
 }
 
@@ -86,7 +87,7 @@ function icons() {
   const make = ([id, icon, name], x, y, link) => box.append(el("button", { class: "shortcut" + (link ? " link" : ""), "data-id": id, style: { left: x + "px", top: y + "px" }, onclick: () => run(id) }, img(icon), el("span", {}, name())));
   const right = PROGRAMS.filter((p) => p[0] !== "player");
   if (phone) {
-    const top = places(root.offsetWidth, H, true).icons, per = Math.floor(root.offsetWidth / 77), all = [...right.map((x) => [x, true]), ...LEFT.filter((x) => x[0] !== "programs").map((x) => [x, false])], step = root.offsetWidth / per;
+    const top = places(root.offsetWidth, H, true).icons, per = Math.floor(root.offsetWidth / 77), all = [[LEFT[0], false], ...right.map((x) => [x, true]), ...LEFT.slice(1).filter((x) => x[0] !== "programs").map((x) => [x, false])], step = root.offsetWidth / per;
     Object.assign(box.style, { top: top + "px", overflowY: "auto", pointerEvents: "auto", touchAction: "pan-y" });
     all.forEach(([x, link], i) => make(x, Math.round((i % per) * step + (step - 74) / 2), 6 + Math.floor(i / per) * 62, link));
   } else {
@@ -111,7 +112,7 @@ function menu(open) {
   if (!open) return;
   const item = (icon, text, fn, sub) => el("li", {}, el("button", { onclick: (e) => { e.stopPropagation(); if (sub) popup(e.currentTarget, sub()); else fn(); }, onpointerenter: (e) => { if (e.pointerType !== "mouse") return; if (sub) popup(e.currentTarget, sub()); else root.querySelector(".popup")?.remove(); } }, img(icon), text, sub ? el("i", { class: "more" }) : null));
   const list = el("ul", {},
-    item("folder", t("projects"), null, () => [["computer", t("all"), () => run("projects")], ...THEMES.filter((x) => projects.some((p) => p.themes.includes(x.id))).map((x) => ["folder", x[lang], () => run("theme:" + x.id)])]),
+    item("folder", t("projects"), null, () => [["computer", t("all"), () => run("projects")], ...GROUPS.filter((g) => projects.some((p) => p.group === g.id)).map((g) => ["folder", g[lang], () => run("group:" + g.id)])]),
     item("joystick", t("demos"), null, () => PROGRAMS.map(([id, icon, name]) => [icon, name(), () => run(id)])),
     el("li", { class: "line" }), item("globe", t("hackathons"), () => run("hackathons")), item("photos", t("photos"), () => run("photos")), item("slides", t("book"), () => run("book")), item("cebularz", "oleh.txt", () => run("home")), item("info", t("aboutTitle"), () => run("about")), item("mail", t("contact"), () => run("contact")),
     el("li", { class: "line" }), item("globe", t("language"), () => setLang(lang === "en" ? "pl" : "en")), item("power", t("shut"), shutdown));
@@ -129,7 +130,9 @@ function popup(near, rows) {
 $("start").addEventListener("click", (e) => { e.stopPropagation(); menu(!root.querySelector(".startmenu")); });
 root.addEventListener("pointerdown", (e) => { if (!e.target.closest(".startmenu, .popup, #start")) menu(false); });
 window.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") { if (root.querySelector(".startmenu")) menu(false); else if (wm.active) wm.close(wm.active); }
+  if (e.key === "Escape" && !ctx.hold) { // during the start-up text it only skips the text
+    if (root.querySelector(".startmenu")) menu(false); else if (wm.active) wm.close(wm.active);
+  }
 });
 
 async function setLang(l) {
@@ -155,7 +158,7 @@ setInterval(clock, 5000);
 function shutdown() {
   menu(false);
   wm.closeAll();
-  const off = el("div", { id: "off", onclick: () => { off.remove(); hello(); } }, el("div", {}, t("bye").split("\n").map((x) => el("div", {}, x))));
+  const off = el("div", { id: "off", onclick: () => { off.remove(); home(); hello(); } }, el("div", {}, t("bye").split("\n").map((x) => el("div", {}, x))));
   root.append(off);
 }
 
@@ -193,7 +196,6 @@ function home() {
 const visit = (h) => run(ctx.project(h)?.id === h ? "project:" + h : h);
 function hello() {
   const h = address();
-  home();
   if (h) visit(h);
   else if (wm.small) hint(ctx, root, 30, desk.querySelector("video").getBoundingClientRect().bottom / wm.scale - 4, t("hint"), true); // over the picture, the sentence and the buttons under it stay free
   else hint(ctx, root, 158, 96);
@@ -222,9 +224,16 @@ async function boot() {
 document.documentElement.lang = lang;
 await Promise.all(['12px "Okna Sans"', '50px "Jersey 10"', '16px "VT323"'].map((f) => document.fonts.load(f))).catch(() => {});
 tray();
-await boot();
-icons(); // only now: the size may have changed since the page began to load
+ctx.hold = true;
+const text = boot(); // the start-up text lies over the desktop, the first film is loaded behind it
+icons();
 last = root.offsetWidth;
-hello();
+home();
 ready = true;
+await text;
+ctx.hold = false;
+const film = desk.querySelector("video");
+if (film?.currentTime) film.currentTime = 0;
+hello();
+setTimeout(() => import("./apps/projects.js").catch(() => {}), 3000); // the window that most visitors open is there before the click
 window.cebularz = { run, wm, ctx };
