@@ -14,10 +14,10 @@
 
 :root { --desk: #008080; --face: #c0c0c0; --light: #dfdfdf; --shadow: #808080; --navy: #000080; --ink: #000; }
 * { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; background: #008080; overflow: hidden; }
+html, body { margin: 0; background: #008080; }
+.js, .js body { height: 100%; overflow: hidden; } /* without JavaScript the plain list is there, a long page that has to scroll */
 body { font: 12px/15px "Okna Sans", "Liberation Sans", Arial, sans-serif; color: var(--ink); -webkit-font-smoothing: none; font-synthesis: none;
   -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-body.plain { overflow: auto; background: #fff; }
 [hidden] { display: none !important; }
 b, strong, th { font-weight: 700; }
 a { color: #0000c0; }
