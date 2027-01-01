@@ -49,7 +49,7 @@
 <ul>
 <li><a href="https://github.com/hapole0n/bcm-can-stand">BCM stand</a>. My engineering thesis: a body control module from an Opel Astra J works without the car. It drives twelve lamps, eight switches break their wires, both CAN buses are live on a touch screen and on an oscilloscope. Students learn on it at the department.</li>
 <li><a href="https://github.com/hapole0n/aes128-power-attack">AES key leak</a>. An AES-128 core in Verilog with simulated switching of its wires. 500 encryptions without noise, or 600 with a little noise, are enough to read the whole key, 16 of 16 bytes. A mask that is right on paper still leaks through glitches. A third core with registers in the S-box keeps its key from the same attack. Simulated chip, own keys.</li>
-<li><a href="https://github.com/hapole0n/bus-lock">Bus Lock</a>. A lock with four levels, UART, SPI, CAN and Modbus RTU, that I first opened in class on two TI LaunchPad boards and then built again in software. Decoders start from raw samples, a solver opens the lock, and you can play it in the terminal.</li>
+<li><a href="https://github.com/hapole0n/bus-lock">Bus Lock</a>. A lock with four levels, UART, SPI, CAN and Modbus RTU. We opened the real one in class on two TI LaunchPad boards, here is the same exercise in software. Decoders start from raw samples, a solver opens the lock, and you can play it in the terminal.</li>
 <li><a href="https://github.com/hapole0n/npz-zmiany-skorne">Skin texture</a>. A small network names one of five skin lesions from 17 texture features: 43.1% right on 726 test images, chance is 20%. On images from a source it had not seen it drops to 33.1%, and the repository shows why. A course project with Illia Lipsha, not a medical device.</li>
 <li><a href="https://github.com/hapole0n/trashdrop">TrashDrop</a>. Snap Spectacles steer a six-axis reBot arm and two small SO-101 arms. A camera and a classifier let the small arms sort bottles, cans and paper. Built for Alien Bazaar in Warsaw, 4th place of 20 teams.</li>
 <li><a href="https://github.com/hapole0n/ddds">DDDS</a>. My own development: microphones and a neural network recognise a drone by its sound and show the direction on a radar. 2nd of 16 in Rzeszów, 2nd place in the counter-UAS challenge in Tampere together with AeroRozum. The page also shows a 3D model of the planned listening post, not built yet. The code is not public, the page has a separate teaching demo.</li>
@@ -62,23 +62,36 @@
 <ul>
 <li><a href="https://github.com/hapole0n/flood-copilot">Flood copilot</a>. Storm Boris on the Nysa Kłodzka, hour by hour. The program puts new storage at three places and ranks them by risk removed per million euro, and it shows how often the first place changes when the inputs are wrong. Prototype from the CASSINI Hackathon in Wrocław, 5th place of 21 teams.</li>
 <li><a href="https://github.com/hapole0n/npz-tekstury-kylberg">Ten textures</a>. A classifier names rice, lentils, sand and seven other materials by texture: 98.8% right on photos it had not seen. On a second dataset it drops to 16.7%, and the repository looks for the reason. A course project with Illia Lipsha.</li>
+<li><a href="https://github.com/hapole0n/machine-learning-labs">Machine learning labs</a>. In a lab five nearest neighbours named 45 of 45 test flowers. Over 2000 splits the mean is 96.3%. Trees, SVM, k-means and other algorithms of the course are written in numpy, tested against scikit-learn and measured with intervals.</li>
+<li><a href="https://github.com/hapole0n/sunspots">Sunspots</a>. The monthly sunspot number since 1749: a program finds the 25 cycles, compares the 11 year period with random noise and forecasts five years. Tested on 269 overlapping starting months in seven cycles, it is off by 24.6 on average, the mean cycle by 33.2. A method from 1949 does equally well, 24.8. Data: WDC-SILSO.</li>
 </ul>
 <h3>Electronics and signals</h3>
 <ul>
 <li><a href="https://github.com/hapole0n/motor-control-labs">Motor control</a>. A DC motor, an H bridge and three controllers in cascade, simulated in C with every switching of the transistors. In 2024 my report said that I did not know how to do the cascade. Now it works, and the new model found a mistake in one of the old reports.</li>
+<li><a href="https://github.com/hapole0n/avr-evb-labs">AVR on EvB 4.3</a>. A timer, a voltage recorder and a frequency counter in C that our group ran on a real board in class. Later they were written again as small modules, together with a simulated board around simavr: tests press the buttons, type into the terminal and read the display.</li>
+<li><a href="https://github.com/hapole0n/spark-plug-fem">Spark plug</a>. In June 2026 it was an exercise in Ansys, and the report called the object a glow plug. The project file shows a spark plug whose electrode did not conduct. The new solver in Python gives the voltage for a spark and the temperature of the ceramic tip, with typical values and no measurement.</li>
+<li><a href="https://github.com/hapole0n/tesla-coil">Tesla coil</a>. A miniature Tesla coil that four of us wound in June 2025, about 400 turns and one transistor. The simulation of December 2026 shows why it starts by itself, how hot the transistor gets and how far a tube glows. The dimensions are estimated from photos.</li>
+<li><a href="https://github.com/hapole0n/plc-two-tanks">Two tanks</a>. In 2025 the three of us wrote a ladder program for two pumps and two tanks, and it worked with buttons and lamps. In a simulation the network that the report shows floods its tank while all sensors work. The new program never floods a tank, whatever a single sensor says.</li>
+</ul>
+<h3>Buildings and power</h3>
+<ul>
+<li><a href="https://github.com/hapole0n/electrical-installation-toolkit">Fault in the garden</a>. A machine on a 50 m extension reel has a fault to its metal case. 71.5 A flow, and the slowest allowed breaker takes 17 seconds. A residual current device, measured in class, takes 22 ms. The same program calculates a house that I designed in 2025 and finds the mistakes. A study tool.</li>
 </ul>
 <h3>Security</h3>
 <ul>
 <li><a href="https://github.com/hapole0n/hacknation_2026_bydgoszcz_cebularz_team">KROPKA</a>. A web program from HackNation 2026 for a task of the Polish Ministry of Finance. It reads public pages, takes crypto addresses out of them, scores every link with a person by written rules and shows where the money went.</li>
-<li><a href="https://github.com/hapole0n/cbsa_2026_docker_lab_pollub">Security lab</a>. A closed laboratory in Docker containers: systems with holes left in on purpose, Kali Linux and the Greenbone scanner. The report, in Polish, explains what was found and how to defend against it.</li>
+<li><a href="https://github.com/hapole0n/cbsa_2026_docker_lab_pollub">Security lab</a>. A laboratory in Docker with the Greenbone scanner and machines that are vulnerable on purpose. One scan gave 601 results, and the export lost the 97 worst. The program gvmreport finds such a gap, sorts the rest, shows what is only guessed from a version number, and puts the repairs into an order.</li>
 </ul>
 <h3>Games and tools</h3>
 <ul>
+<li><a href="https://github.com/hapole0n/petryk">Petryk</a>. A widget for the Windows 11 taskbar. It shows how much of the usage limit of Claude is left, and the hare raises a finger when somebody says its name. The name is recognised on the computer, without internet, the limits are asked from the internet. The microphone is on while the widget runs and can be switched off in the menu. I compared 310 settings of three engines on synthetic speech in four languages. Not affiliated with Anthropic.</li>
+<li><a href="https://github.com/hapole0n/telegram-lamp-bot">Lamp Bot</a>. A Telegram bot that switches lamps. It reads orders in English and Polish, such as party for 10 minutes, and gives access only to a chat with the right code. It drives a WLED strip, a REST lamp or a lamp in the browser, and has not been tried with a real lamp yet.</li>
 <li><a href="https://github.com/hapole0n/java-swing-games">Desktop Games</a>. Five small Java programs from class in 2025, written again on one desktop with a start menu: a sliding puzzle that solves itself, a matching game, a round bread that knows the way to the next corner, a runner and a calculator with repeating decimals. One click and the computer plays all five.</li>
 </ul>
 <h3>Design and texts</h3>
 <ul>
 <li><a href="https://github.com/hapole0n/beamer-theme-desktop95">Beamer theme Desktop 95</a>. A beamer theme in which every slide is a window on a computer from 1995, with a menu, a task bar that shows the progress, dialogs, terminals and 53 pixel icons. It has four colour schemes and works with three LaTeX engines.</li>
+<li><a href="https://github.com/hapole0n/desktop95-films">Desktop 95 films</a>. A command line program that draws short films of a computer desktop from 1995: windows open, text is typed, films play inside. One short scene file goes in, an AVIF, a WebP and the code for the README come out. It says in which line of the file a mistake is and what to write instead.</li>
 </ul>
 <h2>Hackathons in 2026</h2>
 <ul>

@@ -6,11 +6,21 @@
  "trashdrop": {"file": "docs/assets/banner.webp", "at": 0.82, "box": [0.688, 0.12, 0.99, 0.76], "film": 4, "blob": "5ff7fe03"},
  "ddds": {"file": "docs/assets/banner.webp", "at": 0.3, "box": [0.357, 0.13, 0.664, 0.75], "film": 4, "blob": "46b59dec"},
  "hacknation_2026_bydgoszcz_cebularz_team": {"file": "docs/assets/banner.webp", "at": 0, "box": [0.652, 0.165, 0.987, 0.78], "blob": "a7deef3c"},
+ "petryk": {"file": "docs/assets/banner.webp", "at": 0.95, "box": [0.369, 0.54, 0.564, 0.84], "blob": "1d864958"},
  "flood-copilot": {"file": "docs/assets/banner.webp", "blob": "387af263"},
  "a1x-mac-driver": {"file": "docs/assets/banner.gif", "blob": "ac467169"},
  "motor-control-labs": {"file": "docs/assets/banner.webp", "blob": "ae3f2b8c"},
+ "avr-evb-labs": {"file": "docs/assets/banner.webp", "blob": "d7aec785"},
+ "telegram-lamp-bot": {"file": "docs/assets/banner.webp", "blob": "8ca66869"},
  "npz-tekstury-kylberg": {"file": "docs/assets/banner.webp", "blob": "1c33b250"},
- "cbsa_2026_docker_lab_pollub": {"file": "docs/readme/banner.png", "at": 0, "box": [0.045, 0.25, 0.345, 0.8], "blob": "102ba533"},
+ "machine-learning-labs": {"file": "docs/assets/banner.webp", "blob": "48680172"},
+ "sunspots": {"file": "docs/assets/banner.webp", "at": 0.95, "box": [0.341, 0.12, 0.577, 0.79], "blob": "3c9d9bac"},
+ "spark-plug-fem": {"file": "docs/assets/banner.webp", "blob": "58af331b"},
+ "tesla-coil": {"file": "docs/assets/banner.webp", "blob": "52142f75"},
+ "cbsa_2026_docker_lab_pollub": {"file": "docs/assets/banner.gif", "blob": "325241fc"},
+ "electrical-installation-toolkit": {"file": "docs/assets/banner.webp", "blob": "ad336f48"},
  "java-swing-games": {"file": "docs/assets/banner.gif", "at": 0.2, "box": [0.318, 0.03, 0.995, 0.9], "blob": "a578caf4"},
- "beamer-theme-desktop95": {"file": "docs/assets/banner.webp", "at": 0.95, "box": [0.413, 0.085, 0.98, 0.62], "blob": "91eec45a"}
+ "beamer-theme-desktop95": {"file": "docs/assets/banner.webp", "at": 0.95, "box": [0.413, 0.085, 0.98, 0.62], "blob": "91eec45a"},
+ "desktop95-films": {"file": "docs/assets/banner.webp", "blob": "2c963e31"},
+ "plc-two-tanks": {"file": "docs/assets/banner.webp", "at": 0.95, "box": [0.68, 0.13, 0.9875, 0.787], "blob": "3df76494"}
 }
