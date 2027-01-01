@@ -14,6 +14,8 @@ from pathlib import Path
 from fontTools import subset
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
+from fontTools.ttLib import newTable
+from fontTools.ttLib.tables.ttProgram import Program
 from PIL import ImageFont
 
 if len(sys.argv) < 2:
@@ -75,9 +77,14 @@ def build(family, style, file, size):
         if cp > 0x7F and m.size == missing.size and bytes(m) == bytes(missing):
             continue
         name = f"u{cp:04X}"
-        rows, off = bitmap(font, ch)
-        glyphs[name] = glyph(rows, off)
-        metrics[name] = (int(round(font.getlength(ch))) * UNIT, 0)
+        rows, (left, top) = bitmap(font, ch)
+        wide, ink = int(round(font.getlength(ch))), [x for x in range(len(rows[0]) if rows else 0) if any(row[x] for row in rows)]
+        # FreeType rounds some letters to one side, "w" and "j" by a whole pixel: "partswith". The free space is shared evenly again.
+        if ink:
+            before, after = left + ink[0], wide - left - ink[-1] - 1
+            left += int((after - before) / 2)
+        glyphs[name] = glyph(rows, (left, top))
+        metrics[name] = (wide * UNIT, 0)
         cmap[cp] = name
     fb = FontBuilder(size * UNIT, isTTF=True)
     fb.setupGlyphOrder(list(glyphs))
@@ -93,6 +100,12 @@ def build(family, style, file, size):
     fb.setupOS2(sTypoAscender=asc * UNIT, sTypoDescender=-desc * UNIT, usWinAscent=asc * UNIT, usWinDescent=desc * UNIT,
                 usWeightClass=700 if style == "Bold" else 400)
     fb.setupPost()
+    # FreeType (Linux) changes the widths of letters in a font without instructions. A program that does nothing
+    # (push 0, pop, four times) tells it to leave them alone.
+    fb.font["prep"] = newTable("prep")
+    fb.font["prep"].program = Program()
+    fb.font["prep"].program.fromBytecode([0xB0, 0x00, 0x21] * 4)
+    fb.font["maxp"].maxStackElements = 1
     fb.font.flavor = "woff2"
     path = OUT / f"{ps}{size}.woff2"
     fb.save(path)

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.2.1, 2 January 2027
+
+Fixed
+- The letters "w" and "j" of the pixel fonts stood one pixel too far to the left, "partswith" looked like one word. Now every letter stands in the middle of its width, the lengths of the lines are the same.
+- Chromium on Linux no longer changes the distances between letters when the page is enlarged.
+
 ## 2.2.0, 1 January 2027
 
 Added
