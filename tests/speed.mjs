@@ -46,8 +46,10 @@ async function visit(url) {
   await cdp.send("Network.enable");
   await cdp.send("Network.emulateNetworkConditions", { offline: false, latency: 150, downloadThroughput: 1.6e6 / 8, uploadThroughput: 750e3 / 8 });
   await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
-  let bytes = 0, before = 0, requests = 0;
-  cdp.on("Network.dataReceived", (e) => { bytes += e.encodedDataLength; });
+  const open = new Map(), bytes = () => done + [...open.values()].reduce((a, b) => a + b, 0); // a film is never finished, its parts count as they come
+  let done = 0, before = 0, requests = 0;
+  cdp.on("Network.dataReceived", (e) => open.set(e.requestId, (open.get(e.requestId) || 0) + e.dataLength));
+  cdp.on("Network.loadingFinished", (e) => { open.delete(e.requestId); done += e.encodedDataLength; });
   cdp.on("Network.requestWillBeSent", () => { requests++; });
   await page.addInitScript(() => {
     const look = () => {
@@ -60,12 +62,12 @@ async function visit(url) {
   });
   await page.goto(url, { waitUntil: "commit" });
   await page.waitForFunction(() => window.t1, null, { timeout: 60000 });
-  before = bytes;
+  before = bytes();
   await page.waitForFunction(() => window.t2, null, { timeout: 60000 });
   const [paint, desk, film] = await page.evaluate(() => [performance.getEntriesByName("first-contentful-paint")[0]?.startTime || 0, window.t1, window.t2]);
-  for (let last = -1, n = 0; last !== bytes && n < 20; n++) { last = bytes; await page.waitForTimeout(800); }
+  for (let last = -1, n = 0; last !== bytes() && n < 20; n++) { last = bytes(); await page.waitForTimeout(800); }
   await context.close();
-  return { paint, desktop: desk, film, before: before / 1024, KB: bytes / 1024, requests };
+  return { paint, desktop: desk, film, before: before / 1024, KB: bytes() / 1024, requests };
 }
 const servers = folders.map(serve), runs = {}, middle = (list) => Math.round(list.sort((a, b) => a - b)[Math.floor(list.length / 2)]);
 for (let n = 0; n < +rounds; n++) for (const [i, server] of servers.entries()) for (const [mode, query] of [["start-up text", "?boot"], ["without", ""]]) (runs[`${folders[i].replace(/\/$/, "").split("/").at(-1)}, ${mode}`] ??= []).push(await visit(`https://localhost:${server.address().port}/${query}`));
