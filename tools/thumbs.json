@@ -19,6 +19,7 @@
  "sunspots": {"file": "docs/assets/banner.webp", "at": 0.95, "box": [0.341, 0.12, 0.577, 0.79], "blob": "3c9d9bac"},
  "spark-plug-fem": {"file": "docs/assets/banner.webp", "blob": "58af331b"},
  "tesla-coil": {"file": "docs/assets/banner.webp", "blob": "52142f75"},
+ "shearing-machine-3d": {"file": "docs/assets/banner.webp", "at": 0, "box": [0.297, 0.095, 0.694, 0.79], "blob": "439d7112"},
  "cbsa_2026_docker_lab_pollub": {"file": "docs/assets/banner.gif", "blob": "325241fc"},
  "electrical-installation-toolkit": {"file": "docs/assets/banner.webp", "blob": "ad336f48"},
  "dsp-labs": {"file": "docs/assets/banner.webp", "blob": "aa9c8273"},
@@ -28,8 +29,10 @@
  "car-diagnostics-papers": {"file": "docs/assets/banner.gif", "blob": "73dc4174"},
  "cctv-planner": {"file": "docs/assets/banner.webp", "blob": "93d47f3a"},
  "desktop95-films": {"file": "docs/assets/banner.webp", "blob": "2c963e31"},
+ "desktop95-web": {"file": "docs/assets/banner.webp", "blob": "5bb0b729"},
  "iot-home-lab": {"file": "docs/assets/banner.webp", "blob": "11b0e384"},
  "plc-two-tanks": {"file": "docs/assets/banner.webp", "at": 0.95, "box": [0.68, 0.13, 0.9875, 0.787], "blob": "3df76494"},
  "radio-433-lab": {"file": "docs/assets/banner.webp", "blob": "9f58e4b3"},
+ "readme-check": {"file": "docs/assets/banner.webp", "blob": "16de4d54"},
  "zigbee-button-lab": {"file": "docs/assets/banner.webp", "blob": "555baaf0"}
 }
