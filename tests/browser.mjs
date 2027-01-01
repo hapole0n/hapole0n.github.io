@@ -58,7 +58,10 @@ if (windows) for (const [name, options] of devices) {
       if (!state) { bad("did not open"); continue; }
       if (state.box[0] < -1 || state.box[1] < -1 || state.box[2] > state.box[3] + 1) bad(`leaves the screen ${state.box}`);
       if (state.cut.length) bad(`text is cut: ${state.cut.join(" | ")}`);
-      if (app.startsWith("project:") && !(await page.evaluate(() => { const w = cebularz.wm.active.body.getBoundingClientRect(); return cebularz.wm.active.node.querySelector("h2").getBoundingClientRect().bottom < w.bottom; }))) bad("the name of the project is below the edge");
+      if (app.startsWith("project:")) { // the name is in view, on a desktop the buttons too. A phone scrolls to them
+        const low = await page.evaluate(() => { const w = cebularz.wm.active, edge = w.body.getBoundingClientRect().bottom; return [...w.node.querySelectorAll(cebularz.wm.small ? "h2" : "h2, .row .btn")].filter((n) => n.getBoundingClientRect().bottom > edge).map((n) => n.textContent); });
+        if (low.length) bad(`below the edge of the window: ${low.join(" | ")}`);
+      }
       if (programs[app]) await programs[app](page, { name, language }).catch((e) => bad(e.message));
       if (shots) await page.screenshot({ path: join(shots, `${name}_${language}_${app.replace(/\W/g, "_")}.png`) });
     }
@@ -183,6 +186,42 @@ if (part("start")) { // a damaged address still opens the desktop
   page.on("pageerror", (e) => errors.push(`damaged address: ${e.message}`));
   await page.goto(url + "#%E0%A4%A");
   await page.waitForFunction(() => window.cebularz?.wm.wins.length === 4, null, { timeout: 8000 }).catch(() => errors.push("damaged address: no desktop"));
+}
+if (part("start")) for (const [width, height] of [[1280, 720], [600, 700]]) { // Escape skips the start-up text and closes nothing behind it
+  const page = await (await browser.newContext({ viewport: { width, height } })).newPage(), here = `Escape during the start-up text, ${width} x ${height}`;
+  page.on("pageerror", (e) => errors.push(`${here}: ${e.message}`));
+  await page.addInitScript(() => new MutationObserver((_, me) => { // pressed inside the page as soon as the first film lies behind the text, a slow computer is not too late
+    if (!document.querySelector("#boot") || !document.querySelector("#desk video")) return;
+    me.disconnect();
+    window.before = document.querySelectorAll(".win").length;
+    window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+  }).observe(document, { childList: true, subtree: true }));
+  await page.goto(url + "?boot");
+  await page.waitForFunction(() => window.cebularz, null, { timeout: 8000 }).catch(() => errors.push(`${here}: the page did not start`));
+  const [before, after, text] = await page.evaluate(() => [window.before, document.querySelectorAll(".win").length, document.querySelectorAll("#boot").length]);
+  if (!before || before !== after || text) errors.push(`${here}: ${before} windows before, ${after} after, ${text} texts left`);
+  await page.context().close();
+}
+if (part("start")) for (const [width, height, options] of [[1280, 720, DEVICES.desktop], [390, 780, DEVICES.phone], [780, 390, DEVICES.phone]]) for (const locale of languages) { // the start menu is on the screen from its first to its last entry, also on a phone on its side
+  const page = await (await browser.newContext({ ...options, viewport: { width, height }, locale })).newPage(), here = `start menu, ${width} x ${height} ${locale}`;
+  await page.goto(url);
+  await page.waitForFunction(() => window.cebularz);
+  await page.locator("#start").click();
+  const [top, bottom, ...lines] = await page.evaluate(() => { const r = document.querySelector(".startmenu").getBoundingClientRect(); return [r.top, r.bottom, ...[...document.querySelectorAll(".startmenu li.line")].map((n) => n.offsetHeight)]; });
+  if (top < 0 || bottom > height) errors.push(`${here}: from ${top} to ${bottom}`);
+  if (lines.length !== 2 || Math.max(...lines) > 4) errors.push(`${here}: the two separators are ${lines} pixels high`);
+  if (shots) await page.screenshot({ path: join(shots, `start_${width}_${locale.slice(0, 2)}.png`) });
+  await page.context().close();
+}
+if (part("start")) for (const [name, options] of devices) { // without JavaScript there is a plain list, and it can be scrolled to its end
+  const page = await (await browser.newContext({ ...options, javaScriptEnabled: false })).newPage();
+  await page.goto(url);
+  await page.mouse.move(200, 300);
+  let y = 0, end = 1e9;
+  for (let i = 0; i < 30 && y < end - 2; i++) { await page.mouse.wheel(0, 1000); await page.waitForTimeout(50); [y, end] = await page.evaluate(() => [scrollY + innerHeight, document.documentElement.scrollHeight]); }
+  if (y < end - 2 || end < 2 * options.viewport.height) errors.push(`no JavaScript, ${name}: the list of ${end} pixels stops at ${y}`);
+  if (shots) await page.screenshot({ path: join(shots, `plain_${name}.png`) });
+  await page.context().close();
 }
 if (part("start")) { // whoever does not want movement gets a page that stands still
   const page = await (await browser.newContext({ ...DEVICES.desktop, reducedMotion: "reduce" })).newPage();
