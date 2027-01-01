@@ -68,7 +68,7 @@ export function openProjects(ctx) {
     list.scrollTop = 0;
     // numbers beside the groups and the languages: what a click there would show
     const inGroup = (id) => find(projects, { ...now, group: id }, groups).length, all = [["", t("all"), "computer"], ...groups.map((g) => [g.id, g[lang], "folder"])].map((g) => [...g, inGroup(g[0])]);
-    tree.replaceChildren(...all.map(([id, text, icon, n]) => el("button", { class: (id === now.group ? "on" : "") + (n ? "" : " none"), "aria-pressed": String(id === now.group), "data-group": id, onclick: () => { now.group = id; show(); } }, img(icon, true), el("span", {}, text), el("small", {}, String(n)))));
+    tree.replaceChildren(...all.map(([id, text, icon, n]) => el("button", { class: (id === now.group ? "on" : "") + (n ? "" : " none"), "aria-pressed": String(id === now.group), "data-group": id, onclick: () => { now.group = id; show(); tree.querySelector(".on").focus(); } }, img(icon, true), el("span", {}, text), el("small", {}, String(n)))));
     group.replaceChildren(...all.filter(([id, , , n]) => n || id === now.group).map(([id, text, , n]) => el("option", { value: id, selected: id === now.group }, `${id ? text : t("allGroups")} (${n})`)));
     const rest = find(projects, { ...now, lang: "" }, groups), spoken = languages(rest);
     if (now.lang && !spoken.some(([l]) => l === now.lang)) spoken.push([now.lang, 0]);
@@ -92,7 +92,7 @@ export function openProjects(ctx) {
     if (e.key === "Escape" && typing && field.value) { e.stopPropagation(); field.value = now.text = ""; show(); }
     if (e.key === "Enter" && typing) here[0]?.click();
     if (typing ? e.key !== "ArrowDown" : i < 0) return;
-    const wide = i < cards.length ? cards.filter((n) => n.offsetTop === cards[0].offsetTop).length : 1, step = { ArrowDown: wide, ArrowUp: -wide, ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    const wide = i >= 0 && i < cards.length ? cards.filter((n) => n.offsetTop === cards[0].offsetTop).length : 1, step = { ArrowDown: wide, ArrowUp: -wide, ArrowRight: 1, ArrowLeft: -1 }[e.key];
     if (!step) return;
     e.preventDefault();
     const to = typing ? 0 : i < cards.length && step > 1 ? Math.min(i + step, cards.length) : i + step;
