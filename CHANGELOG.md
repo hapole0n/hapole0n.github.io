@@ -10,8 +10,12 @@ Added
 Changed
 - The list for readers without JavaScript has the same order: main projects, then the groups.
 - The window of a project shows the small picture at once, the banner covers it when it has arrived.
-- The first film is loaded while the start-up text is on the screen and runs about one second sooner on the first visit. All modules of the first view are asked for at once, the empty desktop is drawn about 0.3 s later for that.
+- The first film is loaded while the start-up text is on the screen and runs about one second sooner on the first visit. All modules of the first view are asked for at once, the plain text page before the desktop appears about 0.3 s later for that.
 - On a phone "Projects" is the first icon.
+
+Fixed
+- The window of a project is as high as its text and its buttons are in view. A long text pushed them below the edge.
+- The list for readers without JavaScript can be scrolled.
 
 ## 2.1.1, 26 December 2026
 

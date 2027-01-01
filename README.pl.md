@@ -93,7 +93,7 @@ Czego nie sprawdziłem: Safari i Firefoksa programem, prawdziwego drona przed mi
 | bez tekstu startowego: coś widać po | 1,1 s | 1,3 s |
 | rozmiar pierwszego widoku | 582 KB | 592 KB |
 
-Pierwszy film wczytuje się teraz już podczas wyświetlania tekstu startowego. Przeglądarka prosi od razu o wszystkie moduły, które dzielą łącze z arkuszem stylów, dlatego pusty pulpit pojawia się trochę później niż wcześniej. To liczby z jednego komputera, pomiaru na prawdziwym telefonie nie było.
+Pierwszy film wczytuje się teraz już podczas wyświetlania tekstu startowego. Przeglądarka prosi od razu o wszystkie moduły, które dzielą łącze z arkuszem stylów, dlatego strona z samym tekstem, którą widać przed pulpitem, pojawia się trochę później niż w 2.1.1. To liczby z jednego komputera, pomiaru na prawdziwym telefonie nie było.
 
 ## Co poszło nie tak i co zmieniłem
 
@@ -110,6 +110,6 @@ Pierwszy film wczytuje się teraz już podczas wyświetlania tekstu startowego. 
 
 ## Licencja
 
-Kod: [MIT](LICENSE). Czcionki: Liberation w zmienionym kształcie, VT323 i Jersey 10, [SIL Open Font License](assets/fonts/OFL.txt). Mapa: Natural Earth, domena publiczna. Filmy, zdjęcia i obrazki modelu 3D nie są objęte licencją kodu: należą do mnie i moich zespołów, a te z podpisem do European Defense Tech Hub, CASSINI Hackathon Wrocław, Ultrahack i PRIvE, WEiI Politechnika Lubelska. Wszelkie prawa zastrzeżone.
+Kod: [MIT](LICENSE). Czcionki: Liberation w zmienionym kształcie, VT323 i Jersey 10, [SIL Open Font License](assets/fonts/OFL.txt). Mapa: Natural Earth, domena publiczna. Małe obrazki w `assets/projects/` są wycięte z banerów repozytoriów. Na dwóch są cudze materiały na własnych licencjach: zmiany skórne z ISIC Archive (ISIC_5311130 i ISIC_3161093, Imperial College London, CC-BY, ISIC_0022214, CC-0, przycięte, z obrysem i mapą tekstury) oraz linie rzek autorów OpenStreetMap (ODbL). Filmy, zdjęcia i obrazki modelu 3D nie są objęte licencją kodu: należą do mnie i moich zespołów, a te z podpisem do European Defense Tech Hub, CASSINI Hackathon Wrocław, Ultrahack i PRIvE, WEiI Politechnika Lubelska. Wszelkie prawa zastrzeżone.
 
 Kontakt: mail@kropyva.com

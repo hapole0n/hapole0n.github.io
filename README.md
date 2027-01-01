@@ -93,7 +93,7 @@ What is not tested: Safari and Firefox by a program, a real drone in front of th
 | without the start-up text: something is visible after | 1.1 s | 1.3 s |
 | size of the first view | 582 KB | 592 KB |
 
-The first film is loaded behind the start-up text now. All modules are asked for at once and share the line with the style sheet, so the empty desktop comes a little later than before. These are numbers of one computer, a real phone was not measured.
+The first film is loaded behind the start-up text now. All modules are asked for at once and share the line with the style sheet, so the plain text page that is there before the desktop comes a little later than in 2.1.1. These are numbers of one computer, a real phone was not measured.
 
 ## What went wrong and what I changed
 
@@ -110,6 +110,6 @@ The first film is loaded behind the start-up text now. All modules are asked for
 
 ## Licence
 
-Code: [MIT](LICENSE). Fonts: Liberation, reshaped, VT323 and Jersey 10, [SIL Open Font License](assets/fonts/OFL.txt). Map: Natural Earth, public domain. Films, photos and the pictures of the 3D model are not under the licence of the code: they belong to me and my teams, those with a credit line to European Defense Tech Hub, CASSINI Hackathon Wrocław, Ultrahack and PRIvE, WEiI Politechnika Lubelska. All rights reserved.
+Code: [MIT](LICENSE). Fonts: Liberation, reshaped, VT323 and Jersey 10, [SIL Open Font License](assets/fonts/OFL.txt). Map: Natural Earth, public domain. The small pictures in `assets/projects/` are cut from the banners of the repositories. Two of them show things of others under their own licences: skin lesions from the ISIC Archive (ISIC_5311130 and ISIC_3161093, Imperial College London, CC-BY, ISIC_0022214, CC-0, cropped, with an outline and a texture map) and river lines of OpenStreetMap contributors (ODbL). Films, photos and the pictures of the 3D model are not under the licence of the code: they belong to me and my teams, those with a credit line to European Defense Tech Hub, CASSINI Hackathon Wrocław, Ultrahack and PRIvE, WEiI Politechnika Lubelska. All rights reserved.
 
 Contact: mail@kropyva.com
