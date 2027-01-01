@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.2.0, 27 December 2026
+## 2.2.0, 1 January 2027
 
 Added
 - The window "Projects" is made for about forty repositories: six main projects as cards with a short film, the others in groups, a search field, a filter by programming language, numbers beside every group.
@@ -10,7 +10,7 @@ Added
 Changed
 - The list for readers without JavaScript has the same order: main projects, then the groups.
 - The window of a project shows the small picture at once, the banner covers it when it has arrived.
-- The first film is loaded while the start-up text is on the screen, and all modules of the first view are asked for at once.
+- The first film is loaded while the start-up text is on the screen and runs about one second sooner on the first visit. All modules of the first view are asked for at once, the empty desktop is drawn about 0.3 s later for that.
 - On a phone "Projects" is the first icon.
 
 ## 2.1.1, 26 December 2026

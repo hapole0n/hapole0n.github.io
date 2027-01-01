@@ -56,7 +56,7 @@ tools/            czcionki, mapa, filmy, zdjęcia i obrazki na tej stronie
 
 Odnośnik do repozytorium pojawia się tylko wtedy, gdy repozytorium jest w `data/projects.json`: jeden wpis umieszcza je w grupie i włącza przycisk we wszystkich oknach.
 
-Pierwszy widok ma około 0,7 MB, programy i filmy wczytują się przy otwarciu. Gdy ktoś prosi w systemie o mniej ruchu, pierwszy widok stoi w miejscu. Programy ruszają się po otwarciu.
+Pierwszy widok ma około 0,7 MB na komputerze i 0,6 MB na telefonie, programy i filmy wczytują się przy otwarciu. Gdy ktoś prosi w systemie o mniej ruchu, pierwszy widok stoi w miejscu. Programy ruszają się po otwarciu.
 
 ## Testy
 
@@ -81,6 +81,20 @@ npm run serve                 # http://localhost:8770
 
 Czego nie sprawdziłem: Safari i Firefoksa programem, prawdziwego drona przed mikrofonem.
 
+## Pierwszy widok na telefonie
+
+`npm run speed` otwiera na zmianę dwie wersje strony w Chromium. Udaje przy tym telefon z ekranem 390 x 780 pikseli, cztery razy wolniejszym procesorem, łączem 1,6 Mbit/s i opóźnieniem 150 ms. Środkowa wartość z siedmiu wizyt, 1 stycznia 2027:
+
+| | 2.1.1 | 2.2.0 |
+|---|---|---|
+| pierwsza wizyta z tekstem startowym: film rusza po | 4,6 s | 3,6 s |
+| bez tekstu startowego: film rusza po | 2,9 s | 2,7 s |
+| bez tekstu startowego: pulpit jest gotowy po | 1,7 s | 1,7 s |
+| bez tekstu startowego: coś widać po | 1,1 s | 1,3 s |
+| rozmiar pierwszego widoku | 582 KB | 592 KB |
+
+Pierwszy film wczytuje się teraz już podczas wyświetlania tekstu startowego. Przeglądarka prosi od razu o wszystkie moduły, które dzielą łącze z arkuszem stylów, dlatego pusty pulpit pojawia się trochę później niż wcześniej. To liczby z jednego komputera, pomiaru na prawdziwym telefonie nie było.
+
 ## Co poszło nie tak i co zmieniłem
 
 | Problem | Teraz |
@@ -91,6 +105,7 @@ Czego nie sprawdziłem: Safari i Firefoksa programem, prawdziwego drona przed mi
 | na tablecie litery były o połowę za małe | rozmiar zależy od rodzaju wskaźnika |
 | tekst obok filmu był ucięty na niektórych ekranach | test mierzy go na dziewięciu rozmiarach |
 | w konsoli był błąd, gdy telefon zmienił rozmiar strony w trakcie wczytywania | strona czeka, aż będzie gotowa, test wysyła listę projektów z opóźnieniem i obraca telefon |
+| pierwszy film czekał, aż skończy się tekst startowy | wczytuje się w tym samym czasie i rusza o sekundę wcześniej |
 | pod dwoma filmami był przycisk, który donikąd nie prowadził | jest ukryty, test sprawdza każdy film |
 
 ## Licencja

@@ -56,7 +56,7 @@ tools/            fonts, map, films, photos and the pictures on this page
 
 A repository is linked only when it is in `data/projects.json`: one line there puts it into its group and switches on the button in every window.
 
-The first view is about 0.7 MB, programs and films are loaded when they are opened. For somebody who has asked the system for less movement the first view stands still. Programs move after they are opened.
+The first view is about 0.7 MB on a desktop and 0.6 MB on a phone, programs and films are loaded when they are opened. For somebody who has asked the system for less movement the first view stands still. Programs move after they are opened.
 
 ## Tests
 
@@ -81,6 +81,20 @@ npm run serve                 # http://localhost:8770
 
 What is not tested: Safari and Firefox by a program, a real drone in front of the microphone.
 
+## First view on a phone
+
+`npm run speed` opens two versions in turn in Chromium, as a phone with 390 x 780 pixels, a processor four times slower, 1.6 Mbit/s and 150 ms to the server. The middle of seven visits on 1 January 2027:
+
+| | 2.1.1 | 2.2.0 |
+|---|---|---|
+| first visit with the start-up text: the film runs after | 4.6 s | 3.6 s |
+| without the start-up text: the film runs after | 2.9 s | 2.7 s |
+| without the start-up text: the desktop is there after | 1.7 s | 1.7 s |
+| without the start-up text: something is visible after | 1.1 s | 1.3 s |
+| size of the first view | 582 KB | 592 KB |
+
+The first film is loaded behind the start-up text now. All modules are asked for at once and share the line with the style sheet, so the empty desktop comes a little later than before. These are numbers of one computer, a real phone was not measured.
+
 ## What went wrong and what I changed
 
 | Problem | Now |
@@ -91,6 +105,7 @@ What is not tested: Safari and Firefox by a program, a real drone in front of th
 | on a tablet the letters were half as large as planned | the size depends on the kind of pointer |
 | the text beside the film was cut on some screens | a test measures it on nine sizes |
 | an error in the console when a phone changed the size of the page while it was still loading | the page waits until it is ready, a test sends the list of projects late and turns the phone |
+| the first film waited until the start-up text was over | it is loaded behind the text and runs one second sooner |
 | under two films there was a button that led nowhere | it is hidden, a test looks at every film |
 
 ## Licence
