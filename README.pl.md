@@ -30,7 +30,7 @@
 
 W oknie [Projekty](https://hapole0n.github.io/#projects) są wszystkie publiczne repozytoria. Sześć głównych stoi na początku, na kartach z krótkim filmem. Pozostałe są podzielone na grupy, każde w jednym wierszu. Wyszukiwarka przegląda nazwy, tematy, języki i opisy po polsku i po angielsku, nawet jeśli ktoś pisze bez polskich znaków. Z listy można wybrać język programowania, a liczby obok grup zmieniają się razem z wyszukiwaniem i filtrem. Wystarczy klawiatura: wpisz słowo i naciśnij Enter albo przejdź do projektu strzałkami.
 
-Okno jest przygotowane na około czterdzieści projektów i test otwiera je z taką listą. Każdy projekt ma mały obrazek z banera swojego repozytorium, od 2 do 17 KB. Wczytuje się on dopiero wtedy, gdy jego miejsce pojawia się na ekranie: z czterdziestu obrazków telefon pobiera na początku 8, a komputer 10.
+Okno jest przygotowane na około czterdzieści projektów i test otwiera je z taką listą. Każdy projekt ma mały obrazek z banera swojego repozytorium, od 2 do 17 KB. Wczytuje się on dopiero wtedy, gdy jego miejsce pojawia się na ekranie: z czterdziestu obrazków telefon i komputer pobierają na początku od 8 do 10.
 
 ## Co jest prawdziwe, a co jest modelem
 
