@@ -26,6 +26,8 @@ const DEVICES = { desktop: { viewport: { width: 1280, height: 720 } }, phone: { 
 const PARTS = ["screens", "forty", "start"], chosen = (all) => (all.some((x) => args.includes(x)) ? all.filter((x) => args.includes(x)) : all);
 const languages = chosen(["en", "pl"]).map((x) => ({ en: "en-US", pl: "pl-PL" })[x]), devices = chosen(Object.keys(DEVICES)).map((x) => [x, DEVICES[x]]), only = args.filter((x) => !(x in DEVICES) && x !== "en" && x !== "pl");
 const part = (name) => !args.length || only.includes(name), windows = !only.length || only.some((x) => !PARTS.includes(x));
+/** Runs in the page: the name and the buttons of the project in front that lie below the edge of its window. A phone scrolls to the buttons. */
+const below = () => { const w = cebularz.wm.active, edge = w.body.getBoundingClientRect().bottom; return [...w.node.querySelectorAll(cebularz.wm.small ? "h2" : "h2, .row .btn")].filter((n) => n.getBoundingClientRect().bottom > edge).map((n) => n.textContent); };
 const browser = await chromium.launch({ args: ["--autoplay-policy=no-user-gesture-required", "--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"], executablePath: process.env.CHROME || undefined });
 if (windows) for (const [name, options] of devices) {
   for (const locale of languages) {
@@ -58,10 +60,8 @@ if (windows) for (const [name, options] of devices) {
       if (!state) { bad("did not open"); continue; }
       if (state.box[0] < -1 || state.box[1] < -1 || state.box[2] > state.box[3] + 1) bad(`leaves the screen ${state.box}`);
       if (state.cut.length) bad(`text is cut: ${state.cut.join(" | ")}`);
-      if (app.startsWith("project:")) { // the name is in view, on a desktop the buttons too. A phone scrolls to them
-        const low = await page.evaluate(() => { const w = cebularz.wm.active, edge = w.body.getBoundingClientRect().bottom; return [...w.node.querySelectorAll(cebularz.wm.small ? "h2" : "h2, .row .btn")].filter((n) => n.getBoundingClientRect().bottom > edge).map((n) => n.textContent); });
-        if (low.length) bad(`below the edge of the window: ${low.join(" | ")}`);
-      }
+      const low = app.startsWith("project:") ? await page.evaluate(below) : [];
+      if (low.length) bad(`below the edge of the window: ${low.join(" | ")}`);
       if (programs[app]) await programs[app](page, { name, language }).catch((e) => bad(e.message));
       if (shots) await page.screenshot({ path: join(shots, `${name}_${language}_${app.replace(/\W/g, "_")}.png`) });
     }
@@ -156,6 +156,13 @@ if (part("forty")) { // forty projects: the main ones first, nothing is cut, and
     if (pictures.size !== 40) errors.push(`${here}: ${pictures.size} pictures after scrolling to the end`);
     if (films.size > 6) errors.push(`${here}: ${films.size} films`);
     if (shots) await page.screenshot({ path: join(shots, `forty_end_${name}_${locale.slice(0, 2)}.png`) });
+    if (name === "desktop") { // a laptop that shows everything 1.25 times larger has the lowest desktop, the buttons of every project are in view there too
+      await page.setViewportSize({ width: 960, height: 456 });
+      for (const p of real) {
+        const low = await page.evaluate((id) => { cebularz.wm.closeAll(); return cebularz.run("project:" + id).then(() => 0); }, p.id).then(() => page.evaluate(below));
+        if (low.length) errors.push(`${here}, low screen: ${p.id}: ${low.join(" | ")}`);
+      }
+    }
     console.log(here, `${first} pictures at first, ${pictures.size} after scrolling to the end, ${films.size} films`);
     await context.close();
   }
