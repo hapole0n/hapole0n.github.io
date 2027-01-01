@@ -261,9 +261,9 @@ button.line small span { display: block; }
 .nothing > img { width: 32px; height: 32px; }
 
 /* project window */
-.project .shot { padding: 2px; width: 424px; max-width: 100%; background: #008080; overflow: hidden; position: relative; }
+.project .shot { padding: 2px; width: 424px; max-width: 100%; aspect-ratio: 424 / 144; background: #008080; overflow: hidden; position: relative; }
 .project .shot .large { position: absolute; left: 2px; top: 2px; width: calc(100% - 4px); height: calc(100% - 4px); background: #008080; }
-.project .shot img { width: 100%; height: auto; aspect-ratio: 3 / 1; display: block; image-rendering: auto; object-fit: contain; }
+.project .shot img { width: 100%; height: 100%; display: block; image-rendering: auto; object-fit: contain; }
 .project .shot .icon { image-rendering: pixelated; padding: 38px 0; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
 .pair figure { margin: 0; }

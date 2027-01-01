@@ -120,15 +120,18 @@ export function openProject(ctx, id) {
     if (!navigator.connection?.saveData) next();
     top = el("div", { class: "shot down" }, picture(p), shot);
   }
-  const body = el("div", { class: "project pad scroll", style: { height: "100%" } }, top, el("h2", {}, p.name), el("p", {}, d.text),
-    d.facts.length ? el("div", { class: "down", style: { padding: "2px" } }, el("table", {}, d.facts.map(([k, v]) => el("tr", {}, el("td", {}, k), el("td", {}, v))))) : null,
-    el("div", { class: "row wrap", style: { marginTop: "8px" } }, p.repo ? el("a", { class: "btn", href: `https://github.com/hapole0n/${p.repo}`, target: "_blank", rel: "noopener" }, img("globe", true), t("openRepo")) : null,
+  const buttons = el("div", { class: "row wrap", style: { marginTop: "8px" } }, p.repo ? el("a", { class: "btn", href: `https://github.com/hapole0n/${p.repo}`, target: "_blank", rel: "noopener" }, img("globe", true), t("openRepo")) : null,
       ctx.has(app) ? el("button", { class: "btn", onclick: () => run(app) }, img("joystick", true), t("runDemo")) : null,
-      films.map((c) => el("button", { class: "btn", title: c[lang()], onclick: () => run("clip:" + c.id) }, img("player", true), films.length > 1 ? c.file : t("watch")))),
+      films.map((c) => el("button", { class: "btn", title: c[lang()], onclick: () => run("clip:" + c.id) }, img("player", true), films.length > 1 ? c.file : t("watch"))));
+  const body = el("div", { class: "project pad scroll", style: { height: "100%" } }, top, el("h2", {}, p.name), el("p", {}, d.text),
+    d.facts.length ? el("div", { class: "down", style: { padding: "2px" } }, el("table", {}, d.facts.map(([k, v]) => el("tr", {}, el("td", {}, k), el("td", {}, v))))) : null, buttons,
     pictures.length ? el("div", { class: "pair" }, pictures.map((q) => el("figure", {}, el("button", { class: "down", "aria-label": `${t("open")}: ${q[lang()]}`, onclick: () => run("photo:" + q.id) }, el("img", { class: "smooth", src: `assets/photos/${q.id}.webp`, alt: "" })), el("figcaption", {}, q[lang()])))) : null,
     [...new Set(pictures.map(ctx.credit))].filter(Boolean).map((x) => el("p", { class: "credit" }, x)));
   const win = wm.open({ id: "project:" + p.id, title: p.name, icon: p.icon, w: 448, h: wm.small ? undefined : Math.min(!pictures.length ? 410 : p.banner ? 590 : 504, wm.desk.offsetHeight - 6), x: 260, y: 8, body, status: [p.date, p.repo ? "hapole0n/" + p.repo : t("codePrivate")] });
-  const more = body.scrollHeight - body.clientHeight; // 0 for a window that was open already, it has its own body
-  if (!wm.small && more > 0) win.node.style.height = Math.min(win.node.offsetHeight + more, wm.desk.offsetHeight - win.node.offsetTop) + "px"; // a long text does not push the buttons out of the window
+  if (!wm.small && body.isConnected) { // a long text does not push the buttons out of the window: it grows, and on a low screen the picture gets smaller. A window that was open already has a body of its own and keeps its size
+    win.node.style.height = Math.min(win.node.offsetHeight + body.scrollHeight - body.clientHeight, wm.desk.offsetHeight - win.node.offsetTop) + "px";
+    const low = buttons.offsetTop + buttons.offsetHeight + 8 - body.clientHeight;
+    if (top && low > 0) top.style.height = Math.max(96, top.offsetHeight - low) + "px";
+  }
   return win;
 }

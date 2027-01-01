@@ -14,7 +14,7 @@ Changed
 - On a phone "Projects" is the first icon.
 
 Fixed
-- The window of a project is as high as its text and its buttons are in view. A long text pushed them below the edge.
+- A long text pushed the buttons of a project below the edge of its window. The window is as high as its text now, on a low screen the picture gets smaller.
 - The list for readers without JavaScript can be scrolled.
 
 ## 2.1.1, 26 December 2026
