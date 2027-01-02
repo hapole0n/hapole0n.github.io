@@ -83,7 +83,7 @@ export const TEXTS = {
       ["Inżynierka: stanowisko z modułem", "Opla Astry J na magistrali CAN.", "Obudziłem go bez samochodu.", "Stoi na uczelni,", "studenci się na nim uczą."],
       ["TrashDrop: zakładasz okulary,", "ściskasz palce, ramię słucha.", "Dwa małe ramiona sortują śmieci.", "Moja część: okulary", "i strojenie ramion."],
       ["Nokia Arena w Finlandii:", "małe drony na filmie. 2. miejsce", "w zadaniu Counter UAS.", "Rzeszów: DDDS, 2. z 16.", "Wrocław: mapa powodzi, 5. z 21."],
-      ["Atak na AES: klucz układu", "z 600 przebiegów mocy, symulacja.", "Bus Lock: UART, SPI, CAN, Modbus,", "cztery zamki otwarte z napięć.", "Oba działają na tej stronie."],
+      ["Atak na AES: klucz układu", "z 600 przebiegów mocy, symulacja.", "Bus Lock: UART, SPI, CAN, Modbus,", "cztery zamki, kody z przebiegów.", "Oba działają na tej stronie."],
       ["Prowadzę PRIvE, koło naukowe", "elektroniki samochodowej:", "zajęcia, wyjazdy, targi.", "Współautor rozdziału w książce", "o diagnostyce aut, 2025."],
       ["Magisterka: ramię robota,", "VLM kontra VLA.", "A w pasku zadań mieszka zając.", "Napisz do mnie:", "mail@kropyva.com"]],
     aboutMe: ["Buduję sprzęt, roboty i oprogramowanie, które nimi steruje. Jestem na studiach magisterskich na Politechnice Lubelskiej i prowadzę koło naukowe PRIvE. Przez cztery lata naprawiałem też elektronikę samochodową.",
