@@ -24,7 +24,7 @@ OUTRO = """<h2>Hackathons in 2026</h2>
 <li>EUDIS Defence Hackathon, Kraków, March: DDDS</li>
 <li>CASSINI, Space for Water, Wrocław, April: Municipal Water Disaster Copilot, 5th place of 21</li>
 <li>Hackology II, Lublin, May: ShelfSight</li>
-<li>Drone Innovation Hackathon 2, Tampere, June: AeroRozum Detect, 2nd place of 18</li>
+<li>Drone Innovation Hackathon 2, Tampere, June: AeroRozum Detect, 2nd place, counter-UAS challenge</li>
 <li>European Defense Tech Hackathon, Warsaw, June: DDDS</li>
 <li>Alien Bazaar, Warsaw, September: TrashDrop, 4th place of 20</li>
 <li>HackNation, Bydgoszcz, November: KROPKA</li>

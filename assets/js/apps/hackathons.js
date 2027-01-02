@@ -33,8 +33,8 @@ export function openHackathons(ctx, first) {
       [...strip.children].forEach((b, i) => b.classList.toggle("on", i === pic));
     };
     strip.append(...h.photos.map((x, i) => el("button", { "aria-label": ctx.photos.find((q) => q.id === x)[lang()], onclick: () => turn(i) }, el("img", { src: `assets/photos/${x}-t.webp`, alt: "", loading: "lazy" }))));
-    const team = h.team.map((x, i) => (i ? x : `${x} (${h.captain ? t("captainOf")(h.captain) : t("captain")})`)).join(", ");
-    const facts = [[t("where"), `${h.city[n]}, ${h.days[n]}`], [t("place"), h.place ? t("placeOf")(h.place, h.of) : null], [t("project"), name], [t("team"), h.team.length > 1 ? team : h.team.length ? t("solo") : null]];
+    const team = h.team.map((x, i) => (i ? x : `${x} (${h.captain ? t("captainOf")(h.captain) : t("captain")})`)).join(", ") + (h.others ? t("andOthers") : "");
+    const facts = [[t("where"), `${h.city[n]}, ${h.days[n]}`], [t("place"), h.place ? t("placeOf")(h.place, h.of, h.task?.[n]) : null], [t("project"), name], [t("team"), h.team.length > 1 ? team : h.team.length ? t("solo") : null]];
     detail.replaceChildren(
       h.photos.length ? el("button", { class: "view down", title: t("next"), "aria-label": t("next"), onclick: () => turn(pic + 1) }, photo) : el("div", { class: "view none down" }, img("camera_photo"), t("noPhotos")),
       h.photos.length ? note : "", h.photos.length > 1 ? strip : "",

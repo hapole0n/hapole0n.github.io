@@ -26,6 +26,7 @@ const PLANNED = ["3D model, planned, not built yet", "punkt nasłuchowy, w plana
 
 const EDTH = "Photo: European Defense Tech Hub", CASSINI = "Photo: CASSINI Hackathon Wrocław", ULTRA = "Photo: Ultrahack", PRIVE = "Photo: PRIvE, WEiI Politechnika Lubelska";
 
+/** place: with "of" teams or in one "task" of the event. others: the team was larger, the other names are not known. */
 export const HACKATHONS = [
   { id: "rzeszow", place: 2, of: 16, event: "Detect and Defend", host: "European Defense Tech Hub", city: ["Rzeszów", "Rzeszów"], at: [22.0, 50.04], label: [5, 9], date: "03.2026", days: ["6-8 March 2026", "6-8 marca 2026"], project: "DDDS", repo: "ddds", team: ["Oleh Kropyva", "Denys Kril", "Karol Skroban"],
     en: "The first showing of DDDS. A phone played the sound of a drone, the laptop heard it with its microphones and the radar on the screen turned from blue to magenta.",
@@ -41,13 +42,13 @@ export const HACKATHONS = [
     pl: "Zespół Irrigator: mapa, która pokazuje miastu, gdzie pieniądze na ochronę przed powodzią pomogą najpierw. Kapibara udzieliła wywiadu.",
     photos: ["cassini-stage", "cassini-interview", "cassini-pitch", "cassini-all", "cassini-capybara", "cassini-snacks", "cassini-hall"], clips: ["cassini", "selfie"],
     links: [["weii.pollub.pl", "https://weii.pollub.pl/aktualnosci/cassini-hackathons-space-for-water-we-wroclawiu-884.html"], ["wroclaw.pl", "https://www.wroclaw.pl/przedsiebiorczy-wroclaw/we-wroclawiu-ruszyl-cassini-hackathon-stworza-innowacyjne-rozwiazania-dla-przyszlosci"], ["YouTube", "https://www.youtube.com/watch?v=VRYYEZ5DVx0"]] },
-  { id: "lublin", event: "Hackology II", city: ["Lublin", "Lublin"], at: [22.57, 51.25], label: [6, -1], date: "05.2026", days: ["weekend of 23 May 2026", "weekend 23 maja 2026"], project: "ShelfSight", repo: "shelfsight", team: ["Oleh Kropyva", "Dmytro Verheles"],
+  { id: "lublin", event: "Hackology II", city: ["Lublin", "Lublin"], at: [22.57, 51.25], label: [6, -1], date: "05.2026", days: ["weekend of 23 May 2026", "weekend 23 maja 2026"], project: "ShelfSight", repo: "shelfsight", team: ["Oleh Kropyva", "Dmytro Verheles"], others: true,
     en: "ShelfSight finds products on photos of shop shelves. The only one at home in Lublin. Nobody took a photo.",
     pl: "ShelfSight znajduje produkty na zdjęciach sklepowych półek. Jedyny u siebie, w Lublinie. Nikt nie zrobił zdjęcia.",
     photos: [], clips: [], links: [] },
-  { id: "tampere", place: 2, of: 18, event: "Drone Innovation Hackathon 2", host: "Ultrahack", city: ["Tampere, Finland", "Tampere, Finlandia"], at: [23.76, 61.5], label: [6, 3], short: "Tampere", date: "06.2026", days: ["9-11 June 2026", "9-11 czerwca 2026"], project: "AeroRozum Detect", repo: "ddds", captain: "DDDS", team: ["Oleh Kropyva", "Dmytro Verheles", "Illia Lipsha", "Yehor Tereshchenko", "Vladyslav Stadnichuk"],
-    en: "DDDS joined the team AeroRozum. Together we found small drones on video in Nokia Arena, 2nd of 18 teams in the counter-UAS challenge.",
-    pl: "DDDS połączył siły z zespołem AeroRozum. Razem znajdowaliśmy małe drony na filmie z Nokia Arena, 2. miejsce z 18 zespołów w zadaniu counter-UAS.",
+  { id: "tampere", place: 2, task: ["counter-UAS challenge", "zadanie Counter UAS"], event: "Drone Innovation Hackathon 2", host: "Ultrahack", city: ["Tampere, Finland", "Tampere, Finlandia"], at: [23.76, 61.5], label: [6, 3], short: "Tampere", date: "06.2026", days: ["9-11 June 2026", "9-11 czerwca 2026"], project: "AeroRozum Detect", repo: "ddds", captain: "DDDS", team: ["Oleh Kropyva", "Dmytro Verheles", "Illia Lipsha", "Yehor Tereshchenko", "Vladyslav Stadnichuk"],
+    en: "DDDS joined the team AeroRozum. Together we found small drones on video in Nokia Arena, 2nd place in the counter-UAS challenge.",
+    pl: "DDDS połączył siły z zespołem AeroRozum. Razem znajdowaliśmy małe drony na filmie z Nokia Arena, 2. miejsce w zadaniu Counter UAS.",
     photos: ["tampere-award", "tampere-detectors", "tampere-wall", "tampere-team", "nokia-arena", "tampere-pilots"], clips: ["arena", "arena_night"], links: [] },
   { id: "warsaw-edth", event: "European Defense Tech Hackathon", brief: "European Defense Tech", city: ["Warsaw", "Warszawa"], at: [21.0, 52.23], label: [6, -7], date: "06.2026", days: ["19-21 June 2026", "19-21 czerwca 2026"], project: "DDDS", repo: "ddds", captain: "DDDS", team: ["Oleh Kropyva", "Kateryna Zinchuk", "AeroRozum"],
     en: "With AeroRozum again, 3D design by Kateryna Zinchuk. The detectors were also tried on a range near Warsaw with controlled explosions.",
@@ -120,7 +121,7 @@ export const PHOTOS = [
   ["rebot", "The reBot B601 arm that we drove from the glasses.", "Ramię reBot B601, którym sterowaliśmy z okularów."],
   ["alien-table", "TrashDrop, 4th place of 20.", "TrashDrop, 4. miejsce z 20."],
   ["alien-flags", "All teams of Alien Bazaar.", "Wszystkie zespoły Alien Bazaar."],
-  ["tampere-award", "2nd place of 18 in Tampere, June 2026.", "2. miejsce z 18 w Tampere, czerwiec 2026.", ULTRA],
+  ["tampere-award", "2nd place in the counter-UAS challenge, Tampere, June 2026.", "2. miejsce w zadaniu Counter UAS, Tampere, czerwiec 2026.", ULTRA],
   ["tampere-detectors", "What the detectors saw in Nokia Arena.", "Co widziały detektory w Nokia Arena."],
   ["tampere-wall", "Three of us in Tampere.", "Trzech z nas w Tampere."],
   ["tampere-team", "The joint team in Tampere.", "Połączony zespół w Tampere."],
