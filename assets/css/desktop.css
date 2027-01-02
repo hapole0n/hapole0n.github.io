@@ -269,6 +269,7 @@ button.line small span { display: block; }
 .pair figure { margin: 0; }
 .pair button { display: block; width: 100%; border: 0; padding: 2px; }
 .pair img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.pair img[src$="ddds-box.webp"] { object-position: 30% 50%; } /* the label "3D model: planned, not built yet" is whole */
 .pair figcaption { margin: 3px 2px 0; }
 .project .credit { color: #505050; font: 11px/13px "Okna Small", Arial, sans-serif; margin: 6px 2px 0; }
 .project h2 { font: 700 22px/26px "Okna Head", Arial, sans-serif; margin: 8px 0 3px; color: var(--navy); }

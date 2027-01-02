@@ -81,7 +81,8 @@ export const programs = {
     }
     await page.locator(".photos .row .btn").nth(2).click(); // back to the usual size
     assert.ok(await page.evaluate(() => { const p = document.querySelector(".photos .pic img").getBoundingClientRect(), v = document.querySelector(".photos .view").getBoundingClientRect(); return p.width <= v.width && p.height <= v.height; }), "the picture is larger than its window");
-    await page.evaluate(() => { cebularz.wm.closeAll(); cebularz.run("project:ddds"); });
+    await page.evaluate(() => { cebularz.wm.closeAll(); return Promise.resolve(cebularz.run("project:ddds")).then(() => 0); });
+    await page.waitForFunction(() => { const all = [...document.querySelectorAll(".win.active .pair img")]; return all.length === 2 && all.every((n) => n.naturalWidth); });
   },
   async bcm(page) {
     await page.locator(".spot").nth(0).click(); // turn signals

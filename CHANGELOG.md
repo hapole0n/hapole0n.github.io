@@ -12,7 +12,7 @@ Changed
 Fixed
 - DDDS: "Microphones, a direction, a radar". The map was shown only with simulated nodes and drones.
 - The motion detector in the film from Nokia Arena is the work of AeroRozum. The sentence about a missing cable under the film of the robot arms is gone, the glasses were on a cable.
-- The label "3D model: planned, not built yet" beside the film of the listening post was cut on many screens. The browser test looks at it on nine of them.
+- The label "3D model: planned, not built yet" was cut beside the film of the listening post on many screens, and a little in the window of DDDS. The browser test looks at it wherever the photo is shown.
 - The window of the power attack says that the power is simulated.
 - Hackology II: the team was larger than two people.
 - Simpler sentences in English and Polish, "akumulator" in the drawing of the car, a comma in Polish numbers, 71 tests in the project about a smart home.

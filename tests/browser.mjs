@@ -28,6 +28,12 @@ const languages = chosen(["en", "pl"]).map((x) => ({ en: "en-US", pl: "pl-PL" })
 const part = (name) => !args.length || only.includes(name), windows = !only.length || only.some((x) => !PARTS.includes(x));
 /** Runs in the page: the name and the buttons of the project in front that lie below the edge of its window. A phone scrolls to the buttons. */
 const below = () => { const w = cebularz.wm.active, edge = w.body.getBoundingClientRect().bottom; return [...w.node.querySelectorAll(cebularz.wm.small ? "h2" : "h2, .row .btn")].filter((n) => n.getBoundingClientRect().bottom > edge).map((n) => n.textContent); };
+/** Runs in the page: the photo of the 3D model has the words "3D model: planned, not built yet" at 120 to 500 and 618 to 664 of its 1200 x 675 pixels. They are whole wherever it is shown. */
+const labels = () => [...document.querySelectorAll('img[src$="ddds-box.webp"]')].filter((n) => n.offsetWidth).flatMap((n) => {
+  const look = getComputedStyle(n), [x, y] = look.objectPosition.split(" ").map((v) => parseFloat(v) / 100), w = n.offsetWidth, h = n.offsetHeight;
+  const k = Math[look.objectFit === "cover" ? "max" : "min"](w / 1200, h / 675), left = (1200 * k - w) * x, top = (675 * k - h) * y;
+  return 120 * k < left || 500 * k > left + w || 618 * k < top || 664 * k > top + h ? [`the label of the 3D model is cut: ${w} x ${h}`] : [];
+});
 const browser = await chromium.launch({ args: ["--autoplay-policy=no-user-gesture-required", "--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"], executablePath: process.env.CHROME || undefined });
 if (windows) for (const [name, options] of devices) {
   for (const locale of languages) {
@@ -62,6 +68,7 @@ if (windows) for (const [name, options] of devices) {
       if (state.cut.length) bad(`text is cut: ${state.cut.join(" | ")}`);
       const low = app.startsWith("project:") ? await page.evaluate(below) : [];
       if (low.length) bad(`below the edge of the window: ${low.join(" | ")}`);
+      for (const x of await page.evaluate(labels)) bad(x);
       if (programs[app]) await programs[app](page, { name, language }).catch((e) => bad(e.message));
       if (shots) await page.screenshot({ path: join(shots, `${name}_${language}_${app.replace(/\W/g, "_")}.png`) });
     }
@@ -112,14 +119,10 @@ if (part("screens")) { // the first view on many screens: nothing is cut, nothin
         for (const id of ["bcm", "spectacles", "model"]) { cebularz.ctx.player()?.win.load(id); for (const n of document.querySelectorAll(".rows span, .rows b")) if (n.scrollWidth > n.clientWidth + 1) out.push("cut: " + n.textContent); }
         const status = cebularz.wm.wins.find((w) => w.id === "photo")?.status.lastChild; // the 3D model: the words that it is only planned have to be there
         if (status && (status.scrollWidth > status.clientWidth + 1 || !/planned|w planach/.test(status.textContent))) out.push("status of the photo: " + status.textContent);
-        const pic = document.querySelector("button.shot > img");
-        if (pic) { // and the same words in the picture, 120 to 500 and 618 to 664 of its 1200 x 675 pixels, are whole
-          const [x, y] = getComputedStyle(pic).objectPosition.split(" ").map((v) => parseFloat(v) / 100), w = pic.offsetWidth, h = pic.offsetHeight, k = Math.max(w / 1200, h / 675), left = (1200 * k - w) * x, top = (675 * k - h) * y;
-          if (!pic.src.endsWith("ddds-box.webp") || 120 * k < left || 500 * k > left + w || 618 * k < top || 664 * k > top + h) out.push(`the label of the 3D model is cut: ${w} x ${h}`);
-        }
+        if (document.querySelector("button.shot > img")?.src.endsWith("ddds-box.webp") === false) out.push("another photo stands beside the film of the 3D model");
         return out;
       });
-      for (const x of [...wrong, ...rows]) errors.push(`${here}: ${x}`);
+      for (const x of [...wrong, ...rows, ...await page.evaluate(labels)]) errors.push(`${here}: ${x}`);
       if (shots) await page.screenshot({ path: join(shots, `first_${width}_${locale.slice(0, 2)}.png`) });
       await context.close();
     }
