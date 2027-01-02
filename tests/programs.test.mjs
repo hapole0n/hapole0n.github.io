@@ -93,6 +93,25 @@ test("every film knows its photo and its event", () => {
   for (const x of [...PHOTOS.map((q) => q.id), ...Object.keys(DRAWINGS)]) assert.ok(has(`assets/photos/${x}.webp`) && has(`assets/photos/${x}-t.webp`), x);
 });
 
+test("nothing that was made in December 2026 has an older date", () => {
+  const month = (d) => d.split(".").reverse().join("-"), old = (d) => month(d) < "2026-12";
+  for (const c of CLIPS.filter((x) => x.photo in DRAWINGS)) { // a film with a drawing beside it comes from a program of that month
+    const date = c.date || WORKS.find((w) => w.id === c.work).date;
+    assert.ok(!old(date), `${c.file}: ${date}`);
+  }
+  // here the thing itself is older, not only the coursework before it: the stand, and what was shown at the events
+  assert.deepEqual(projects.filter((p) => old(p.date)).map((p) => p.repo), ["bcm-can-stand", "trashdrop", "ddds", "hacknation_2026_bydgoszcz_cebularz_team"]);
+});
+
+test("a place says among how many teams or in which task of the event", () => {
+  for (const h of HACKATHONS.filter((x) => x.place)) {
+    assert.ok(h.of ? !h.task : h.task.length === 2, h.id);
+    for (const [n, l] of ["en", "pl"].entries()) assert.ok(!/undefined/.test(TEXTS[l].placeOf(h.place, h.of, h.task?.[n])), h.id);
+  }
+  assert.equal(TEXTS.en.placeOf(2, 16), "2nd of 16");
+  assert.equal(TEXTS.pl.placeOf(2, undefined, "zadanie Counter UAS"), "2. miejsce, zadanie Counter UAS");
+});
+
 test("every caption of the 3D model says that the listening post is planned and not built yet", () => {
   const model = [...PHOTOS.filter((p) => p.id.startsWith("ddds-")), ...CLIPS.filter((c) => c.photo.startsWith("ddds-"))];
   assert.equal(model.length, 5);

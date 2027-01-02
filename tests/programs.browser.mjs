@@ -13,6 +13,11 @@ export const programs = {
     const items = page.locator(".finder .card, .finder .line"), cards = page.locator(".finder .card"), last = page.locator(".finder .line").last(), all = await page.evaluate(() => cebularz.ctx.projects.length);
     assert.equal(await cards.count(), 6);
     assert.equal(await items.count(), all);
+    const twice = await page.evaluate(() => { // a name that stands on the left and above a part of the list has the same number in both places
+      const words = (n) => [...n.querySelectorAll("span, small")].map((x) => x.textContent), left = Object.fromEntries([...document.querySelectorAll(".finder .tree button")].map(words));
+      return [...document.querySelectorAll(".finder h3")].map(words).filter(([title, n]) => title in left && left[title] !== n);
+    });
+    assert.deepEqual(twice, [], "one name with two numbers");
     await page.waitForFunction(() => document.querySelector(".finder .card img")?.naturalWidth === 372);
     assert.equal(await last.locator("img").count(), 0, "a picture is loaded that nobody sees");
     await page.waitForFunction(() => document.querySelector(".finder .card video.on")?.currentTime > .1); // a short film runs in the first card

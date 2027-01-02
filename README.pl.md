@@ -62,7 +62,7 @@ Pierwszy widok ma około 0,7 MB na komputerze i 0,6 MB na telefonie, programy i 
 
 ```bash
 npm ci
-npm test                      # 35 testów bez przeglądarki
+npm test                      # 37 testów bez przeglądarki
 npx playwright install chromium
 npm run test:browser          # każde okno na komputerze i na telefonie, w obu językach
 npm run speed                 # pierwsza wizyta z telefonu, w milisekundach i KB

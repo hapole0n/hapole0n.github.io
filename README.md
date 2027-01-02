@@ -11,7 +11,7 @@
 
 | Program | What it does |
 |---|---|
-| `bcm stand` | the panel of my engineer's thesis: turn the lamps on, break a circuit and look for the change on two CAN buses and on an oscilloscope |
+| `bcm stand` | the panel of my engineering thesis: turn the lamps on, break a circuit and look for the change on two CAN buses and on an oscilloscope |
 | `lock.exe` | four locks, UART, SPI, CAN and Modbus. Read the bits from the wave, type the byte. New codes every time |
 | `drone ear` | a spectrogram and a comb of harmonics that finds a drone, in computed sounds or with your microphone |
 | `room.exe` | write to a lamp: `party for 4 seconds`, `#ffb347`, `sunset in 10 seconds`, also in Polish |
@@ -62,7 +62,7 @@ The first view is about 0.7 MB on a desktop and 0.6 MB on a phone, programs and 
 
 ```bash
 npm ci
-npm test                      # 35 tests without a browser
+npm test                      # 37 tests without a browser
 npx playwright install chromium
 npm run test:browser          # every window on a desktop and on a phone, in both languages
 npm run speed                 # the first visit of a phone, in milliseconds and KB
