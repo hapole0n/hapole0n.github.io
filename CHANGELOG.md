@@ -7,6 +7,7 @@ Changed
 - Tampere: "2nd place, counter-UAS challenge", without a number of teams.
 - In the window "Projects" a group that has main projects above it is called "Hardware and robots, others". Before, one name stood on the screen with two numbers.
 - The card of the skin lesions says that the network also used the camera.
+- ShelfSight was made by two people, and the photo from the stage in Rzeszów names the organiser of the hackathon.
 - The picture for links and the three pictures in the README show the corrected page.
 
 Fixed
