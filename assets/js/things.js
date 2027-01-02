@@ -1,21 +1,21 @@
 // Films, photos, hackathons, talks and work. Every sentence is here in English and Polish.
 // A film or a hackathon may name a repository (repo). The link to it appears by itself as soon as data/projects.json has that repository.
 
-/** The rows of projects.txt on the first view. */
+/** The rows of projects.txt on the first view. date: when the thing in the film was made. A program that was written in December 2026 never gets the date of the coursework before it. */
 export const WORKS = [
   { id: "bcm", repo: "bcm-can-stand", date: "11.2025", en: ["BCM stand", "a real car module on CAN"], pl: ["Stanowisko BCM", "moduł z auta na CAN"], app: "bcm" },
   { id: "aes", repo: "aes128-power-attack", date: "12.2026", en: ["AES attack", "key from 600 simulated traces"], pl: ["Atak na AES", "klucz z 600 symulacji"], app: "aes" },
-  { id: "lock", repo: "bus-lock", date: "11.2026", en: ["Bus Lock", "UART, SPI, CAN, Modbus"], pl: ["Bus Lock", "UART, SPI, CAN, Modbus"], app: "lock" },
+  { id: "lock", repo: "bus-lock", date: "12.2026", en: ["Bus Lock", "UART, SPI, CAN, Modbus"], pl: ["Bus Lock", "UART, SPI, CAN, Modbus"], app: "lock" },
   { id: "ddds", repo: "ddds", icon: "radar", date: "06.2026", en: ["DDDS", "hears small drones"], pl: ["DDDS", "słyszy małe drony"], clips: ["radar", "model"], photos: ["ddds-box", "ddds-exploded"],
     page: { // the window of DDDS until its repository is in data/projects.json
       en: { text: "My own development: microphones and a neural network recognise a drone by its sound and show the direction on a radar. 2nd of 16 in Rzeszów, 2nd place in the counter-UAS challenge in Tampere together with AeroRozum. I am looking for people for sound and neural networks, for hardware and circuit boards, for C and C++, and for investors.", facts: [["Rzeszów", "2nd of 16"], ["Tampere, with AeroRozum", "2nd of 18"]] },
       pl: { text: "Moja własna praca: mikrofony i sieć neuronowa rozpoznają drona po dźwięku i pokazują kierunek na radarze. 2. miejsce z 16 w Rzeszowie, 2. miejsce w zadaniu counter-UAS w Tampere razem z AeroRozum. Szukam ludzi do dźwięku i sieci neuronowych, do sprzętu i płytek, do C i C++, a także inwestorów.", facts: [["Rzeszów", "2. z 16"], ["Tampere, z AeroRozum", "2. z 18"]] },
     } },
-  { id: "motor", repo: "motor-control-labs", date: "12.2024", en: ["Motor lab", "H bridge, cascade"], pl: ["Silnik", "mostek H, kaskada"], app: "motor" },
+  { id: "motor", repo: "motor-control-labs", date: "12.2026", en: ["Motor lab", "H bridge, cascade"], pl: ["Silnik", "mostek H, kaskada"], app: "motor" },
   { id: "skin", repo: "npz-zmiany-skorne", date: "12.2026", en: ["Skin lesions", "5 classes, 17 features"], pl: ["Zmiany skórne", "pięć klas, 17 cech"] },
   { id: "petryk", repo: "petryk", date: "12.2026", en: ["Petryk", "a hare in the taskbar"], pl: ["Petryk", "zając w pasku zadań"] },
-  { id: "lamp", repo: "telegram-lamp-bot", date: "06.2026", en: ["Lamp bot", "a lamp run from Telegram"], pl: ["Bot lampy", "lampa z Telegrama"], app: "room" },
-  { id: "games", repo: "java-swing-games", date: "06.2025", en: ["Swing games", "five games, one desktop"], pl: ["Gry w Swingu", "pięć gier, jeden pulpit"] },
+  { id: "lamp", repo: "telegram-lamp-bot", date: "12.2026", en: ["Lamp bot", "a Telegram bot for lamps"], pl: ["Bot lampy", "bot na Telegramie"], app: "room" },
+  { id: "games", repo: "java-swing-games", date: "12.2026", en: ["Swing games", "five games, one desktop"], pl: ["Gry w Swingu", "pięć gier, jeden pulpit"] },
   { id: "tesla", repo: "tesla-coil", date: "06.2025", en: ["Tesla coil", "light without wires"], pl: ["Cewka Tesli", "świeci bez kabli"] },
 ];
 
@@ -77,7 +77,7 @@ export const CLIPS = [
   { id: "arena", file: "nokia_arena.avi", icon: "camera", photo: "tampere-detectors", event: "tampere", en: "A small drone in Nokia Arena, found by the motion detector of the joint team.", pl: "Mały dron w Nokia Arena, znaleziony przez detektor ruchu połączonego zespołu." },
   { id: "kropka", file: "kropka.avi", icon: "kropka", photo: "stage", event: "bydgoszcz", en: "KROPKA at work: from a name to addresses and back, on invented data.", pl: "KROPKA przy pracy: od nazwy do adresów i z powrotem, na wymyślonych danych." },
   { id: "aes", file: "aes.avi", icon: "key", photo: "aes", work: "aes", en: "256 guesses for one byte of a key, the right one grows out of the noise. Simulated power traces.", pl: "256 hipotez dla bajtu klucza, właściwa wyrasta ponad szum. Symulacja." },
-  { id: "bus_lock", file: "bus_lock.avi", icon: "lock", photo: "launchpads", work: "lock", en: "Four locks opened one after another from nothing but voltages.", pl: "Cztery zamki otwarte po kolei, tylko z przebiegów napięć." },
+  { id: "bus_lock", file: "bus_lock.avi", icon: "lock", photo: "launchpads", work: "lock", date: "11.2026", en: "Four simulated locks opened one after another from nothing but voltages.", pl: "Cztery zamki z symulacji otwarte po kolei, tylko z przebiegów napięć." },
   { id: "motor", file: "motor.avi", icon: "motor", photo: "motor", work: "motor", en: "An H bridge drives a DC motor, every switching of the transistors is computed.", pl: "Mostek H napędza silnik prądu stałego, policzone jest każde przełączenie tranzystorów." },
   { id: "skin", file: "skin.avi", icon: "skin", photo: "skin", work: "skin", en: "Borders between five kinds of skin lesions while the network gets more features.", pl: "Granice między pięcioma rodzajami zmian skórnych, gdy sieć dostaje kolejne cechy." },
   { id: "petryk", file: "petryk.avi", icon: "hare", photo: "petryk", work: "petryk", en: "Petryk lives next to the clock and reacts to his name.", pl: "Petryk mieszka obok zegara i reaguje na swoje imię." },
@@ -88,7 +88,7 @@ export const CLIPS = [
   { id: "selfie", file: "wroclaw.avi", icon: "camera_photo", photo: "cassini-interview", event: "wroclaw", en: "Wrocław, after three days indoors. This is the sun.", pl: "Wrocław, po trzech dniach w hali. To jest słońce." },
   { id: "range", file: "test_range.avi", icon: "warning", photo: "edth-lobby", event: "warsaw-edth", en: "A range near Warsaw, June 2026: a thermal camera and an ordinary one see a controlled explosion.", pl: "Poligon pod Warszawą, czerwiec 2026: kamera termowizyjna i zwykła widzą kontrolowany wybuch." },
   { id: "hacknation", file: "hacknation.avi", icon: "slides", photo: "hacknation-lectern", event: "bydgoszcz", en: "HackNation in Bydgoszcz, November 2026.", pl: "HackNation w Bydgoszczy, listopad 2026." },
-  { id: "games", file: "games.avi", icon: "joystick", photo: "games", work: "games", en: "My Java programs from 2025 play themselves.", pl: "Moje programy w Javie z 2025 roku grają same." },
+  { id: "games", file: "games.avi", icon: "joystick", photo: "games", work: "games", en: "Five Java programs from class in 2025, new versions of December 2026. They play themselves.", pl: "Pięć programów z zajęć z Javy z 2025 roku, nowe wersje z grudnia 2026. Grają same." },
   { id: "tesla", file: "coil.avi", icon: "tesla", photo: "tesla-team", work: "tesla", en: "A small Tesla coil lights a tube without a wire.", pl: "Mała cewka Tesli zapala świetlówkę bez kabla." },
   { id: "scope", file: "oscilloscope.avi", icon: "scope", photo: "bcm-can", work: "bcm", en: "One frame of the CAN bus on the oscilloscope.", pl: "Jedna ramka magistrali CAN na oscyloskopie." },
   { id: "robot", file: "humanoid.avi", icon: "humanoid", photo: "alien-selfie", event: "alien", en: "Alien Bazaar: the humanoid of an electronics shop, next to our table.", pl: "Alien Bazaar: humanoid sklepu z elektroniką, obok naszego stołu." },
