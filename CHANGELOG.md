@@ -3,7 +3,7 @@
 ## 2.2.2, 2 January 2027
 
 Changed
-- What was written or drawn in December 2026 has that date in every list, also where the coursework before it is older: Motor lab, Bus Lock, Lamp bot and Swing games on the first view, thirteen projects in the window "Projects". A test looks after it.
+- What was written or drawn in December 2026 has that date in every list, also where the coursework before it is older: Motor lab, Bus Lock, Lamp bot and Swing games on the first view, thirteen projects in the window "Projects". The planned post of DDDS, a 3D model of December, has a row of its own. A test looks after it.
 - Tampere: "2nd place, counter-UAS challenge", without a number of teams.
 - In the window "Projects" a group that has main projects above it is called "Hardware and robots, others". Before, one name stood on the screen with two numbers.
 - The card of the skin lesions says that the network also used the camera.
@@ -12,7 +12,8 @@ Changed
 Fixed
 - DDDS: "Microphones, a direction, a radar". The map was shown only with simulated nodes and drones.
 - The motion detector in the film from Nokia Arena is the work of AeroRozum. The sentence about a missing cable under the film of the robot arms is gone, the glasses were on a cable.
-- The label "3D model: planned, not built yet" beside the film of the listening post was cut.
+- The label "3D model: planned, not built yet" beside the film of the listening post was cut on many screens. The browser test looks at it on nine of them.
+- The window of the power attack says that the power is simulated.
 - Hackology II: the team was larger than two people.
 - Simpler sentences in English and Polish, "akumulator" in the drawing of the car, a comma in Polish numbers, 71 tests in the project about a smart home.
 
