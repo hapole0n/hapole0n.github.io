@@ -53,7 +53,7 @@ function openPhoto(ctx, place) {
     const drawing = DRAWINGS[c.photo], p = ctx.photos.find((x) => x.id === c.photo), n = lang() === "pl" ? 1 : 0;
     const name = drawing ? drawing[0] : p.file || `photo_${String(i + 1).padStart(2, "0")}.jpg`, h = ctx.hackathons.find((x) => x.id === c.event), w = ctx.works.find((x) => x.id === c.work);
     pic.src = `assets/photos/${c.photo}.webp`;
-    pic.style.objectPosition = c.photo === "ddds-box" ? "12% 42%" : ""; // its words stand on the left edge, they have to be whole
+    pic.style.objectPosition = c.photo === "ddds-box" ? "12% 100%" : ""; // its words stand in the lower left corner and have to be whole on every screen
     pic.alt = drawing ? drawing[n + 1] : p[lang()];
     button.classList.toggle("drawing", !!drawing);
     win.rename(name, "photos");

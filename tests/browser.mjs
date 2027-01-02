@@ -112,6 +112,11 @@ if (part("screens")) { // the first view on many screens: nothing is cut, nothin
         for (const id of ["bcm", "spectacles", "model"]) { cebularz.ctx.player()?.win.load(id); for (const n of document.querySelectorAll(".rows span, .rows b")) if (n.scrollWidth > n.clientWidth + 1) out.push("cut: " + n.textContent); }
         const status = cebularz.wm.wins.find((w) => w.id === "photo")?.status.lastChild; // the 3D model: the words that it is only planned have to be there
         if (status && (status.scrollWidth > status.clientWidth + 1 || !/planned|w planach/.test(status.textContent))) out.push("status of the photo: " + status.textContent);
+        const pic = document.querySelector("button.shot > img");
+        if (pic) { // and the same words in the picture, 120 to 500 and 618 to 664 of its 1200 x 675 pixels, are whole
+          const [x, y] = getComputedStyle(pic).objectPosition.split(" ").map((v) => parseFloat(v) / 100), w = pic.offsetWidth, h = pic.offsetHeight, k = Math.max(w / 1200, h / 675), left = (1200 * k - w) * x, top = (675 * k - h) * y;
+          if (!pic.src.endsWith("ddds-box.webp") || 120 * k < left || 500 * k > left + w || 618 * k < top || 664 * k > top + h) out.push(`the label of the 3D model is cut: ${w} x ${h}`);
+        }
         return out;
       });
       for (const x of [...wrong, ...rows]) errors.push(`${here}: ${x}`);
