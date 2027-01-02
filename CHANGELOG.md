@@ -4,6 +4,7 @@
 
 Changed
 - The windows of four hackathons say which part was mine. Two jobs have exact months.
+- "About me" says that the work in car electronics ran beside the studies.
 
 ## 2.2.2, 2 January 2027
 

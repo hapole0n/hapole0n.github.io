@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://hapole0n.github.io/"
 INTRO = """<h1>Oleh Kropyva</h1>
-<p>I build hardware, robots and the software that runs them. I am a master's student at Lublin University of Technology and I lead the student research group PRIvE. For four years I also repaired car electronics. In 2026 I went to nine hackathons and founded DDDS, a system that finds small drones by sound.</p>
+<p>I build hardware, robots and the software that runs them. I am a master's student at Lublin University of Technology and I lead the student research group PRIvE. Alongside my studies I repaired car electronics for four years. In 2026 I went to nine hackathons and founded DDDS, a system that finds small drones by sound.</p>
 <p>This page is a desktop with windows and programs, it needs JavaScript. Here is the same content as a list.</p>
 <h2>Projects</h2>"""
 OUTRO = """<h2>Hackathons in 2026</h2>
