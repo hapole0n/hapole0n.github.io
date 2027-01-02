@@ -59,18 +59,18 @@ export const HACKATHONS = [
     pl: "Zakładasz okulary, ściskasz palce w powietrzu i ramię robota idzie za ręką. Dwa małe ramiona sortują śmieci. Sąsiedzi mieli humanoida.",
     photos: ["alien-humanoid", "trashdrop-team", "alien-glasses", "alien-robot-team", "alien-selfie", "workbench", "rebot", "alien-table", "alien-flags"], clips: ["spectacles", "arm", "robot", "humanoid"], links: [] },
   { id: "bydgoszcz", event: "HackNation", city: ["Bydgoszcz", "Bydgoszcz"], at: [18.0, 53.12], label: [6, -3], date: "11.2026", days: ["21-22 November 2026", "21-22 listopada 2026"], project: "KROPKA", repo: "hacknation_2026_bydgoszcz_cebularz_team", team: ["Oleh Kropyva"],
-    en: "Alone this time. KROPKA collects open traces of a cryptocurrency address. I showed it on the big stage.",
+    en: "Alone this time. KROPKA collects public traces of a cryptocurrency address. I showed it on the big stage.",
     pl: "Tym razem w pojedynkę. KROPKA zbiera jawne ślady adresu kryptowaluty. Pokazałem ją na dużej scenie.",
     photos: ["stage", "hacknation-lectern", "hacknation-mascot", "hacknation-hall"], clips: ["hacknation", "hall", "kropka"], links: [] },
   { id: "hohoho", event: "Ho Ho Hack", city: ["Warsaw", "Warszawa"], at: [21.0, 52.23], label: null, date: "12.2026", days: ["12 December 2026", "12 grudnia 2026"], project: ["AI safety and agents", "Bezpieczeństwo AI i agentów"], team: [],
-    en: "Protection for the agents of online shops, so that they do not give away API keys. With a team.",
-    pl: "Ochrona agentów sklepów internetowych, żeby nie zdradzali kluczy API. Z zespołem.",
+    en: "Protection that keeps the AI agents of online shops from leaking API keys. With a team.",
+    pl: "Ochrona, dzięki której agenci AI sklepów internetowych nie zdradzają kluczy API. Z zespołem.",
     photos: [], clips: [], links: [["hohohack.pl", "https://hohohack.pl/"]] },
 ];
 
 /** Films in the order of the first view. photo: shown next to the film, event or work: hackathon or row of projects.txt, date: when it is not the date of that row. */
 export const CLIPS = [
-  { id: "bcm", file: "switches.avi", icon: "bcm", photo: "bcm-lamps", work: "bcm", en: "My engineer's thesis. Every switch cuts off one lamp.", pl: "Moja praca inżynierska. Każdy przełącznik odłącza jedną lampę." },
+  { id: "bcm", file: "switches.avi", icon: "bcm", photo: "bcm-lamps", work: "bcm", en: "My engineering thesis. Every switch cuts off one lamp.", pl: "Moja praca inżynierska. Każdy przełącznik odłącza jedną lampę." },
   { id: "spectacles", file: "glasses.avi", icon: "robot", photo: "alien-humanoid", event: "alien", en: "TrashDrop, the view from inside the Snap Spectacles: a pinch closes the gripper.", pl: "TrashDrop, widok z okularów Snap Spectacles: ściśnięcie palców zamyka chwytak." },
   { id: "radar", file: "radar.avi", icon: "radar", photo: "rzeszow-team", event: "rzeszow", en: "The radar of DDDS hears a drone and turns from blue to magenta.", pl: "Radar DDDS słyszy drona i zmienia kolor z niebieskiego na purpurowy." },
   { id: "model", file: "3d_model.avi", icon: "post", photo: "ddds-box", work: "ddds", date: "12.2026", en: "The listening post of DDDS. 3D model, planned, not built yet.", pl: "DDDS, model 3D: punkt nasłuchowy, w planach, jeszcze nie zbudowany." },
@@ -139,7 +139,7 @@ export const PHOTOS = [
   ["krakow", "EUDIS in Kraków. The laptop is held together by stickers.", "EUDIS w Krakowie. Laptop trzyma się na naklejkach."],
   ["krakow-work", "EUDIS in Kraków, March 2026, the first evening.", "EUDIS w Krakowie, marzec 2026, pierwszy wieczór."],
   ["krakow-hall", "The capybara watches the presentations.", "Kapibara ogląda prezentacje."],
-  ["krakow-night", "Kraków, half past one at night, still smiling.", "Kraków, wpół do drugiej w nocy, uśmiech zostaje."],
+  ["krakow-night", "Kraków, half past one in the morning, still smiling.", "Kraków, wpół do drugiej w nocy, uśmiech zostaje."],
   ["rzeszow-team", "2nd place of 16 in Rzeszów, the first prize of DDDS.", "2. miejsce z 16 w Rzeszowie, pierwsza nagroda DDDS.", EDTH],
   ["rzeszow-pitch", "The pitch in Rzeszów.", "Prezentacja w Rzeszowie.", EDTH],
   ["rzeszow-hall", "A sports hall for two days.", "Hala sportowa na dwa dni.", EDTH],
