@@ -95,9 +95,10 @@ test("every film knows its photo and its event", () => {
 
 test("nothing that was made in December 2026 has an older date", () => {
   const month = (d) => d.split(".").reverse().join("-"), old = (d) => month(d) < "2026-12";
-  for (const c of CLIPS.filter((x) => x.photo in DRAWINGS)) { // a film with a drawing beside it comes from a program of that month
-    const date = c.date || WORKS.find((w) => w.id === c.work).date;
-    assert.ok(!old(date), `${c.file}: ${date}`);
+  for (const id of ["model", "aes", "bus_lock", "motor", "skin", "petryk", "lamp", "games"]) { // films that were drawn by programs of that month: the row beside them, and a drawing has no other date either
+    const c = CLIPS.find((x) => x.id === id), row = WORKS.find((w) => w.id === c.work);
+    assert.ok(!old(row.date), `${c.file}: ${row.date}`);
+    if (c.date) assert.ok(c.photo in DRAWINGS ? !old(c.date) : PHOTOS.some((p) => p.id === c.photo), `${c.file}: ${c.date}`);
   }
   // here the thing itself is older, not only the coursework before it: the stand, and what was shown at the events
   assert.deepEqual(projects.filter((p) => old(p.date)).map((p) => p.repo), ["bcm-can-stand", "trashdrop", "ddds", "hacknation_2026_bydgoszcz_cebularz_team"]);

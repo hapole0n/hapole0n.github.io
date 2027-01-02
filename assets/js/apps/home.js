@@ -74,7 +74,7 @@ function openList(ctx, place) {
     if (kind !== (kind = event ? "event" : "work")) {
       win.rename(event ? "hackathons.txt" : "projects.txt", "term");
       box.replaceChildren(...(event ? hackathons : works).map((x) => {
-        const clip = clips.find((k) => (event ? k.event : k.work) === x.id);
+        const clip = clips.find((k) => (event ? k.event : k.work) === x.id) || clips.find((k) => k.id === x.clips?.[0]);
         return el("button", { "data-id": x.id, onclick: () => (clip ? ctx.player()?.win.load(clip.id) : ctx.run("hackathon:" + x.id)) },
           el("b", {}, event ? (x.place ? t("nth")(x.place) : "") : x[l][0]), el("span", {}, event ? `${x.brief || x.event}, ${x.short || x.city[n]}` : x[l][1]), el("small", {}, x.date));
       }));
