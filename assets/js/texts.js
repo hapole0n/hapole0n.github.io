@@ -3,7 +3,7 @@ export const TEXTS = {
   en: {
     projects: "Projects", hackathons: "Hackathons", photos: "Photos", contact: "Contact",
     all: "Everything", objects: "objects", openRepo: "Open on GitHub", runDemo: "Try it here", watch: "Watch", start: "Start", video: "Video", demos: "Programs",
-    find: "Find:", findHint: "name, topic or language", group: "Group", allGroups: "All groups", programming: "Programming language", allLanguages: "All languages", mainProjects: "Main projects", results: "Found",
+    find: "Find:", findHint: "name, topic or language", group: "Group", allGroups: "All groups", programming: "Programming language", allLanguages: "All languages", mainProjects: "Main projects", others: (name) => name + ", others", results: "Found",
     nothing: "Nothing fits. Try another word.", everything: "Show everything", found: (n, all) => (n < all ? `${n} of ${all} projects` : n === 1 ? "1 project" : `${n} projects`),
     pages: [["I build hardware, robots, software.", "Master's student in Lublin, Poland.", "4 years in car electronics.", "9 hackathons in 2026:", "2nd, 2nd, 4th and 5th place."],
       ["My project DDDS hears drones.", "Microphones, a direction, a radar.", "Shown live in Rzeszów and Kraków.", "Looking for teammates", "and for investors."],
@@ -76,7 +76,7 @@ export const TEXTS = {
     
     projects: "Projekty", hackathons: "Hackathony", photos: "Zdjęcia", contact: "Kontakt",
     all: "Wszystko", objects: "obiektów", openRepo: "Otwórz na GitHubie", runDemo: "Wypróbuj tutaj", watch: "Obejrzyj", start: "Start", video: "Wideo", demos: "Programy",
-    find: "Szukaj:", findHint: "nazwa, temat lub język", group: "Grupa", allGroups: "Wszystkie grupy", programming: "Język programowania", allLanguages: "Wszystkie języki", mainProjects: "Główne projekty", results: "Znalezione",
+    find: "Szukaj:", findHint: "nazwa, temat lub język", group: "Grupa", allGroups: "Wszystkie grupy", programming: "Język programowania", allLanguages: "Wszystkie języki", mainProjects: "Główne projekty", others: (name) => name + ", pozostałe", results: "Znalezione",
     nothing: "Nic nie pasuje. Spróbuj innego słowa.", everything: "Pokaż wszystko", found: (n, all) => (n < all ? `${n} z ${all} projektów` : n === 1 ? "1 projekt" : n % 10 > 1 && n % 10 < 5 && (n % 100 < 12 || n % 100 > 14) ? `${n} projekty` : `${n} projektów`),
     pages: [["Buduję sprzęt, roboty i programy.", "Studia magisterskie w Lublinie.", "4 lata w elektronice samochodowej.", "9 hackathonów w 2026 roku:", "miejsca 2., 2., 4. i 5."],
       ["Mój projekt DDDS słyszy drony.", "Mikrofony, kierunek, radar.", "Pokazany na żywo: Rzeszów, Kraków.", "Szukam ludzi do zespołu", "i inwestorów."],

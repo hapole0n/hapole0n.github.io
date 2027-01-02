@@ -64,7 +64,7 @@ export function openProjects(ctx) {
       : !hits.length ? [el("div", { class: "nothing" }, img("question"), el("p", {}, t("nothing")), el("button", { class: "btn", onclick: () => { win.show(""); if (mouse) field.focus(); } }, t("everything")))]
       : now.text.trim() ? part(t("results"), hits)
         : now.group ? part(name, hits)
-          : [...part(t("mainProjects"), hits.filter((p) => p.main), true), ...groups.flatMap((g) => part(g[lang], hits.filter((p) => p.group === g.id && !p.main)))]));
+          : [...part(t("mainProjects"), hits.filter((p) => p.main), true), ...groups.flatMap((g) => part(hits.some((p) => p.group === g.id && p.main) ? t("others")(g[lang]) : g[lang], hits.filter((p) => p.group === g.id && !p.main)))]));
     list.scrollTop = 0;
     // numbers beside the groups and the languages: what a click there would show
     const inGroup = (id) => find(projects, { ...now, group: id }, groups).length, all = [["", t("all"), "computer"], ...groups.map((g) => [g.id, g[lang], "folder"])].map((g) => [...g, inGroup(g[0])]);
